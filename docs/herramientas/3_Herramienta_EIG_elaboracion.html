@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramienta para la elaboración de informes de evaluación previa de impacto de género — Álava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+
+:root {
+  --purple: #7B2D8E; --magenta: #C62270; --orange: #D85A30;
+  --dark: #33303a; --gray: #6b6675; --light-purple: #D9B3E3;
+  --bg-lavender: #F6F1F8; --white: #fff;
+  --radius: 14px; --radius-sm: 9px;
+  --shadow-soft: 0 4px 24px rgba(123,45,142,0.07), 0 1px 3px rgba(0,0,0,0.04);
+  --border: #ece7f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; color: var(--dark); font-size: 14px; line-height: 1.65; background: #efe9f3; -webkit-font-smoothing: antialiased; padding: 0; }
+.container { max-width: 860px; margin: 24px auto; background: var(--white); min-height: calc(100vh - 48px); box-shadow: 0 10px 40px rgba(123,45,142,0.12); border-radius: 20px; overflow: hidden; }
+.header { background: linear-gradient(135deg, var(--purple) 0%, var(--magenta) 55%, var(--orange) 100%); padding: 26px 34px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.header h1 { font-family: 'Comfortaa', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+.header p { font-size: 12px; opacity: 0.92; font-weight: 500; }
+.lang-toggle { display: flex; gap: 4px; flex-shrink: 0; margin-left: 16px; }
+.lang-btn { padding: 4px 10px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.lang-btn.active { background: #fff; color: var(--purple); font-weight: 700; }
+.lang-btn:not(.active) { background: rgba(255,255,255,0.2); color: #fff; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px; background: var(--bg-lavender); border-bottom: 1px solid var(--border); }
+.nav-btn { padding: 7px 14px; font-size: 12px; border: 1px solid transparent; border-radius: 20px; cursor: pointer; font-family: inherit; font-weight: 600; background: #fff; color: var(--gray); transition: all 0.18s; }
+.nav-btn:hover { color: var(--purple); box-shadow: 0 2px 6px rgba(123,45,142,0.1); }
+.nav-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); font-weight: 700; box-shadow: 0 3px 10px rgba(123,45,142,0.28); }
+.content { padding: 30px 36px; }
+h2 { color: var(--purple); font-size: 19px; font-family: 'Comfortaa', sans-serif; font-weight: 700; margin-bottom: 18px; line-height: 1.35; }
+h3 { color: var(--purple); font-size: 15px; font-family: 'Comfortaa', sans-serif; font-weight: 600; margin: 20px 0 10px; }
+h4 { color: var(--magenta); font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+label.field { display: block; font-size: 13.5px; font-weight: 600; color: var(--dark); margin-bottom: 5px; margin-top: 16px; }
+input[type=text], input[type=number], textarea { width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 13.5px; font-family: inherit; color: var(--dark); background: #fdfcfe; transition: border-color 0.18s, box-shadow 0.18s; }
+input[type=text]:focus, input[type=number]:focus, textarea:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(123,45,142,0.12); background: #fff; }
+textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+.radio-group { margin: 6px 0; }
+.radio-group label { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; margin-bottom: 7px; cursor: pointer; padding: 9px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); transition: all 0.15s; }
+.radio-group label:hover { background: var(--bg-lavender); border-color: var(--light-purple); }
+.radio-group label.selected { border-color: var(--purple); background: rgba(123,45,142,0.06); }
+.radio-group label.selected-orange { border-color: var(--orange); background: rgba(216,90,48,0.06); }
+.radio-group label.selected-bold { border-color: var(--purple); background: var(--bg-lavender); font-weight: 700; }
+input[type=radio], input[type=checkbox] { margin-top: 2px; accent-color: var(--purple); width: 16px; height: 16px; cursor: pointer; }
+.btn { padding: 11px 26px; border: none; border-radius: 24px; cursor: pointer; font-size: 14px; font-weight: 700; font-family: inherit; transition: transform 0.12s, box-shadow 0.18s, opacity 0.18s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.btn-primary { background: linear-gradient(135deg, var(--purple), var(--magenta)); color: #fff; }
+.btn-secondary { background: #eee8f1; color: var(--purple); }
+.btn-dark { background: var(--dark); color: #fff; }
+.btn-magenta { background: var(--magenta); color: #fff; }
+.btn-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.collapsible { margin: 10px 0; border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.collapsible-header { width: 100%; padding: 11px 15px; background: var(--bg-lavender); border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; font-size: 13px; color: var(--purple); font-weight: 600; text-align: left; }
+.collapsible-body { padding: 14px 16px; background: #fff; font-size: 13px; line-height: 1.75; color: var(--gray); white-space: pre-line; display: none; }
+.collapsible.open .collapsible-body { display: block; }
+.collapsible.open .collapsible-header { background: #eae4ee; }
+.example-box { margin-top: 12px; padding: 10px; background: #fefcbf; border-radius: 4px; border-left: 3px solid #d69e2e; font-size: 12px; }
+.info-box { padding: 12px; background: var(--bg-lavender); border-radius: 6px; border-left: 4px solid var(--purple); font-size: 12px; line-height: 1.6; margin: 16px 0; }
+.alert-green { padding: 12px; background: #f0fff4; border-radius: 6px; border-left: 4px solid #38a169; font-size: 13px; margin: 16px 0; }
+.alert-orange { padding: 12px; background: #fff8f5; border-radius: 6px; border-left: 4px solid var(--orange); font-size: 13px; margin: 16px 0; }
+.alert-red { padding: 10px; background: #fff5f5; border: 1px solid #feb2b2; border-radius: 4px; font-size: 12px; color: #c53030; margin: 4px 0; }
+.alert-yellow { padding: 10px; background: #fffff0; border: 1px solid #fefcbf; border-radius: 4px; font-size: 12px; color: #975a16; margin: 4px 0; }
+.measures-panel { background: var(--bg-lavender); border: 1.5px solid var(--light-purple); border-radius: var(--radius); padding: 18px; margin-top: 12px; }
+.measure-group-btn { width: 100%; padding: 8px 12px; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer; text-align: left; font-size: 12px; font-weight: 500; color: var(--dark); font-family: inherit; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.measure-group-body { padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 4px 4px; display: none; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11px; }
+th { background: var(--bg-lavender); color: var(--purple); font-weight: 600; padding: 6px 8px; text-align: left; border-bottom: 2px solid var(--light-purple); }
+td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+.footer { border-top: 1px solid var(--light-purple); padding: 16px 32px; background: var(--bg-lavender); }
+.footer-logos { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.footer p { font-size: 8px; color: var(--gray); line-height: 1.4; text-align: center; }
+.section { display: none; }
+.section.active { display: block; }
+.dim-gap-row { display: flex; gap: 24px; margin-top: 12px; flex-wrap: wrap; }
+.dim-gap-row > div { flex: 1; min-width: 200px; }
+
+/* === Indicador de pasos del proceso (diagnóstico → medidas → impacto) === */
+.flow-indicator { display: flex; gap: 6px; align-items: center; margin: 4px 0 22px; flex-wrap: wrap; }
+.flow-step { padding: 5px 13px; border-radius: 18px; font-size: 11.5px; font-weight: 700; background: #f0ebf4; color: var(--gray); }
+.flow-step.s-diag { background: #EEEAF7; color: var(--purple); }
+.flow-step.s-med { background: #FBE7F1; color: var(--magenta); }
+.flow-step.s-prev { background: #FBEBE3; color: var(--orange); }
+.flow-arrow { color: var(--light-purple); font-size: 12px; font-weight: 700; }
+.phase { margin: 26px 0 6px; padding: 8px 15px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700; font-family: 'Comfortaa', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+.phase .pn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.55); font-size: 11px; }
+.phase-diag { background: #EEEAF7; color: var(--purple); }
+.phase-med { background: #FBE7F1; color: var(--magenta); }
+.phase-prev { background: #FBEBE3; color: var(--orange); }
+.step-hint { font-size: 12px; color: var(--gray); margin: 2px 0 8px; }
+
+/* === Acordeón de dimensiones (vista compacta tipo Bilbao) === */
+.dim-card { border: 1.5px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; background: #fff; transition: box-shadow .18s; }
+.dim-card.open { box-shadow: var(--shadow-soft); }
+.dim-card-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 15px 18px; background: #fff; border: none; border-left: 5px solid var(--light-purple); cursor: pointer; font-family: 'Comfortaa', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--dark); text-align: left; transition: background .15s; }
+.dim-card-head:hover, .dim-card.open .dim-card-head { background: var(--bg-lavender); }
+.dim-card-title { flex: 1; }
+.dim-card-arrow { color: var(--purple); font-size: 14px; transition: transform .25s; }
+.dim-card.open .dim-card-arrow { transform: rotate(90deg); }
+.dim-card-body { display: none; padding: 4px 18px 20px; }
+.dim-card.open .dim-card-body { display: block; }
+.dim-card.d-1 .dim-card-head { border-left-color: var(--purple); }
+.dim-card.d-2 .dim-card-head { border-left-color: #185FA5; }
+.dim-card.d-3 .dim-card-head { border-left-color: #0F6E56; }
+.dim-card.d-4 .dim-card-head { border-left-color: var(--orange); }
+.dim-card.d-5 .dim-card-head { border-left-color: var(--magenta); }
+/* fila de paso compacta: etiqueta pequeña + acceso a orientaciones */
+.step-row { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; }
+.step-tag { padding: 3px 13px; border-radius: 14px; font-size: 12px; font-weight: 700; font-family: 'Comfortaa', sans-serif; }
+.step-tag.s-diag { background:#EEEAF7; color:var(--purple); }
+.step-tag.s-med { background:#FBE7F1; color:var(--magenta); }
+.step-tag.s-prev { background:#FBEBE3; color:var(--orange); }
+.orient-btn { margin-left:auto; background:transparent; border:1.5px solid var(--border); border-radius:14px; padding:3px 12px; font-size:11.5px; font-weight:700; color:var(--purple); cursor:pointer; font-family:inherit; transition: background .15s; }
+.orient-btn:hover { background: var(--bg-lavender); border-color: var(--light-purple); }
+.orient-panel { display:none; margin:8px 0 4px; padding:13px 15px; background:#faf8fc; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12.5px; line-height:1.72; color:var(--gray); white-space:pre-line; }
+.orient-panel.open { display:block; }
+.inline-q { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin:12px 0 2px; font-size:13.5px; font-weight:600; color:var(--dark); }
+.inline-q .yn { display:flex; gap:8px; }
+.inline-q .yn label { display:flex; align-items:center; gap:5px; font-weight:600; cursor:pointer; padding:4px 12px; border:1.5px solid var(--border); border-radius:20px; transition: all .15s; }
+.inline-q .yn label:hover { border-color: var(--light-purple); background: var(--bg-lavender); }
+.muted { font-size:12px; color:var(--gray); margin-bottom:8px; }
+/* === Esquema de la evaluación (Resultado) === */
+.esquema-tabla { width:100%; border-collapse:collapse; margin:8px 0 4px; font-size:12.5px; }
+.esquema-tabla th { background:var(--purple); color:#fff; font-family:'Comfortaa',sans-serif; font-weight:600; padding:8px 10px; text-align:left; font-size:12px; }
+.esquema-tabla th:first-child { border-radius:8px 0 0 0; } .esquema-tabla th:last-child { border-radius:0 8px 0 0; }
+.esquema-tabla td { padding:8px 10px; border-bottom:1px solid var(--border); }
+.esquema-tabla tr:nth-child(even) td { background:var(--bg-lavender); }
+.est { font-weight:700; white-space:nowrap; }
+.est-ok { color:#2f855a; } .est-warn { color:#b7791f; } .est-bad { color:#c0392b; } .est-none { color:var(--gray); font-weight:500; }
+.norm-cols { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+.norm-col { flex:1; min-width:230px; border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; }
+.norm-col h5 { font-family:'Comfortaa',sans-serif; font-size:12.5px; margin-bottom:8px; }
+.norm-col.ok h5 { color:#2f855a; } .norm-col.pend h5 { color:#c0392b; }
+.norm-col ul { list-style:none; margin:0; padding:0; }
+.norm-col li { font-size:11.5px; padding:3px 0; color:var(--dark); border-bottom:1px dashed var(--border); }
+.norm-col li:last-child { border-bottom:none; }
+.norm-col .art { font-weight:700; color:var(--purple); }
+
+/* === Barra de guardado de borrador === */
+.draftbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 20px; background:#fff; border-bottom:1px solid var(--border); }
+.draft-info { color:var(--gray); font-weight:600; font-size:11.5px; }
+.draft-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.draft-btn { background:var(--bg-lavender); border:1.5px solid var(--border); border-radius:16px; padding:5px 13px; font-size:11.5px; font-weight:700; color:var(--purple); cursor:pointer; font-family:inherit; transition: background .15s; display:inline-flex; align-items:center; }
+.draft-btn:hover { background:#eee4f2; border-color:var(--light-purple); }
+.draft-clear { color:#b03050; }
+/* === Aviso de borrador sin terminar === */
+#restore-banner { align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:13px 20px; background:#FBEBE3; border-bottom:1px solid #f0d2c2; font-size:13px; font-weight:700; color:var(--orange); }
+#restore-banner .rb-actions { display:flex; gap:8px; flex-shrink:0; }
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div>
+    <h1 id="hdr-title" data-t="title">Herramienta para la elaboración de informes de evaluación previa de impacto de género</h1>
+    <p id="hdr-subtitle" data-t="subtitle">Entidades locales del Territorio Histórico de Álava</p>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+    <button class="lang-btn" onclick="setLang('eu')" id="btn-eu">EU</button>
+  </div>
+</div>
+
+<div class="nav" id="nav-bar"></div>
+
+<div id="restore-banner" style="display:none">
+  <span data-t="restoreMsg">📂 Tienes un borrador sin terminar. ¿Quieres continuar donde lo dejaste?</span>
+  <span class="rb-actions">
+    <button class="btn btn-primary" style="padding:7px 18px;font-size:13px" onclick="continueRestore()" data-t="continuar">Continuar</button>
+    <button class="btn btn-secondary" style="padding:7px 18px;font-size:13px" onclick="discardDraft()" data-t="descartar">Empezar de nuevo</button>
+  </span>
+</div>
+
+<div class="draftbar">
+  <span class="draft-info" data-t="autosaveOn">💾 Se guarda automáticamente en este navegador</span>
+  <span class="draft-actions">
+    <button class="draft-btn" onclick="exportDraft()" data-t="guardarBorrador">⬇ Guardar borrador (archivo)</button>
+    <label class="draft-btn"><span data-t="cargarBorrador">⬆ Cargar borrador</span><input type="file" accept="application/json,.json" style="display:none" onchange="loadDraftFile(this)"></label>
+    <button class="draft-btn draft-clear" onclick="if(confirm(t('confirmClear')))clearSavedState()" data-t="empezarNuevo">🗑 Empezar de nuevo</button>
+  </span>
+</div>
+
+<div class="section active content" id="sec-1">
+  <h2 data-t="datosTitle">Datos del proyecto</h2>
+  <label class="field" data-t="q1">1. Denominación del proyecto normativo o acto administrativo</label>
+  <input type="text" id="f-denom" data-ph="phDenom" placeholder="Nombre completo de la norma o acto">
+  <label class="field" data-t="q2">2. Área o departamento que lo promueve</label>
+  <input type="text" id="f-area" data-ph="phArea" placeholder="Ej: Urbanismo, Servicios Sociales...">
+  <label class="field" data-t="q3">3. Persona responsable (nombre y cargo)</label>
+  <input type="text" id="f-resp">
+  <label class="field" data-t="q4">4. Objetivos del proyecto</label>
+  <textarea id="f-obj" data-ph="phObj" placeholder="Describa los objetivos principales"></textarea>
+  <label class="field" data-t="q5">5. Objetivos relacionados con la igualdad</label>
+  <textarea id="f-obj-eq" data-ph="phObjEq" placeholder="Si no los contempla, indíquelo también"></textarea>
+  <label class="field" data-t="q6">6. Consignación presupuestaria (€)</label>
+  <input type="number" id="f-budget" style="width:200px" placeholder="0">
+  <label class="field" data-t="q7">7. Momento procedimental</label>
+  <div class="radio-group" id="rg-timing">
+    <label><input type="radio" name="timing" value="t1"> <span data-t="timing1">Aspectos fundamentales perfilados, texto no redactado</span></label>
+    <label><input type="radio" name="timing" value="t2"> <span data-t="timing2">Durante la redacción</span></label>
+    <label><input type="radio" name="timing" value="t3"> <span data-t="timing3">Texto redactado, antes de aprobación</span></label>
+    <label><input type="radio" name="timing" value="t4"> <span data-t="timing4">Tras aprobación inicial</span></label>
+  </div>
+  <label class="field" data-t="logoLabel">Logo de la entidad para el informe (opcional)</label>
+  <input type="file" id="f-logo" accept="image/png,image/jpeg,image/svg+xml" onchange="onLogoUpload(this)">
+  <p class="muted" data-t="logoHint" style="margin-top:4px">El logo se ajusta automáticamente a la altura del encabezado, sea cual sea el tamaño del archivo. Se recomienda PNG con fondo transparente y al menos 600 px de ancho, para que no se vea pixelado.</p>
+  <div id="logo-preview" style="margin-top:6px"></div>
+  <h3 data-t="verifTitle" style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border)">Verificación de aplicabilidad</h3>
+  <label class="field" data-t="q8">8. ¿Qué tipo de instrumento se va a desarrollar?</label>
+  <div class="radio-group">
+    <label><input type="radio" name="instr" value="norma" onchange="onInstrChange('norma')"> <span data-t="norma">Norma</span></label>
+    <label><input type="radio" name="instr" value="acto" onchange="onInstrChange('acto')"> <span data-t="actoAdmin">Acto administrativo</span></label>
+  </div>
+
+  <div id="cascade-norma" style="display:none; margin-top:16px; padding:16px; background:var(--bg-lavender); border-radius:8px; border:1px solid var(--light-purple)">
+    <label class="field" data-t="q9" style="margin-top:0">9. ¿Su norma se acoge a la exención?</label>
+    <div class="radio-group" id="rg-exempt">
+      <label><input type="radio" name="exempt" value="org" onchange="onExemptChange(this.value)"> <span data-t="exempt1">Tiene un carácter esencialmente organizativo</span></label>
+      <label><input type="radio" name="exempt" value="refund" onchange="onExemptChange(this.value)"> <span data-t="exempt2">Su objeto es refundir normas ya vigentes, siempre y cuando la norma anterior llevase EPIG</span></label>
+      <label><input type="radio" name="exempt" value="modif" onchange="onExemptChange(this.value)"> <span data-t="exempt3">Modificar normas vigentes sin cambio sustancial, siempre y cuando la norma anterior llevase EPIG</span></label>
+      <label><input type="radio" name="exempt" value="sinrel" onchange="onExemptChange(this.value)"> <span data-t="exempt4">Carece de relevancia de género</span></label>
+      <label><input type="radio" name="exempt" value="NO" onchange="onExemptChange(this.value)"> <span data-t="noExempt" style="font-weight:600;color:var(--purple)">No se acoge a ninguna exención — requiere evaluación completa</span></label>
+    </div>
+  </div>
+
+  <div id="cascade-normtype" style="display:none; margin-top:16px; padding:16px; background:#fff; border-radius:8px; border:1px solid var(--light-purple)">
+    <label class="field" data-t="q10" style="margin-top:0">10. ¿Qué tipo de norma es?</label>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:8px" data-t="catGeneral">Categoría general:</p>
+    <div class="radio-group" id="rg-normcat">
+      <label><input type="radio" name="normcat" value="ord"> <span data-t="catOrdenanza">Ordenanza</span></label>
+      <label><input type="radio" name="normcat" value="reg"> <span data-t="catReglamento">Reglamento</span></label>
+      <label><input type="radio" name="normcat" value="pres"> <span data-t="catPresup">Norma presupuestaria</span></label>
+      <label><input type="radio" name="normcat" value="urb"> <span data-t="catUrban">Norma urbanística</span></label>
+      <label><input type="radio" name="normcat" value="plan"> <span data-t="catPlan">Plan o programa con carácter normativo</span></label>
+      <label><input type="radio" name="normcat" value="subv"> <span data-t="catSubv">Bases reguladoras de subvenciones</span></label>
+      <label><input type="radio" name="normcat" value="modif"> <span data-t="catModif">Modificación sustancial</span></label>
+      <label><input type="radio" name="normcat" value="otro"> <span data-t="catOtro">Otro instrumento normativo</span></label>
+    </div>
+    <label class="field" data-t="denomConc">Denominación concreta de la norma:</label>
+    <input type="text" id="f-normname" data-ph="denomPh">
+  </div>
+
+  <div id="cascade-acto" style="display:none; margin-top:16px">
+    <label class="field" data-t="q11">11. ¿Se trata de alguno de los siguientes?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="acttype" value="empleo" onchange="onActChange(this.value)"> <span data-t="actEmpleo">Convocatoria de oferta pública de empleo</span></label>
+      <label><input type="radio" name="acttype" value="traslado" onchange="onActChange(this.value)"> <span data-t="actTraslado">Concurso de traslados</span></label>
+      <label><input type="radio" name="acttype" value="otro" onchange="onActChange(this.value)"> <span data-t="actOtro">Otro acto administrativo</span></label>
+    </div>
+  </div>
+
+  <div id="verif-result" style="display:none"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-next-verif" style="display:none" onclick="nextAfterVerif()" data-t="siguiente">Siguiente →</button>
+  </div>
+</div>
+<div class="section content" id="sec-3">
+  <h2 data-t="exencionTitle">Informe de exención</h2>
+  <div class="info-box" id="exempt-model-box" data-t="exemptModelDefault">Esta norma se acoge a una exención de la evaluación previa.</div>
+  <label class="field" data-t="vistoBuenoLabel">Documento de visto bueno de la Dirección de Igualdad (Word o PDF) — obligatorio</label>
+  <p class="muted" data-t="vistoBuenoHelp">Sin este documento no podrá generarse el informe de exención.</p>
+  <input type="file" id="f-exempt-doc" accept=".pdf,.doc,.docx" onchange="onExemptDoc(this)">
+  <div id="exempt-doc-status" class="muted" style="margin-top:6px"></div>
+  <label class="field" data-t="justifiqueOpc">Observaciones (opcional)</label>
+  <textarea id="f-exempt-just" style="min-height:80px"></textarea>
+  <div class="info-box" style="margin-top:16px">
+    <strong data-t="recordatorio">RECORDATORIO:</strong><br>
+    — <span data-t="recLeng">Uso inclusivo y no sexista del lenguaje (art. 19.4 DL 1/2023)</span><br>
+    — <span data-t="recTerc">Exigencia de lenguaje no sexista a terceras partes (art. 19.4)</span><br>
+    — <span data-t="recDatos">Perspectiva de género en estudios y estadísticas (art. 17)</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(1)" data-t="anterior">← Anterior</button>
+    <button class="btn btn-primary" id="btn-exempt-next" onclick="goTo(7)" data-t="irResultado" disabled style="opacity:.5;cursor:not-allowed">Ir a Resultado →</button>
+  </div>
+</div>
+<div class="section content" id="sec-eval">
+  <h2 data-t="evalTitle">Evaluación del impacto de género</h2>
+  <p style="color:var(--gray);margin:-8px 0 18px;font-size:13px" data-t="evalIntro">Despliegue cada dimensión y cumpliméntela siguiendo la secuencia diagnóstico → medidas → impacto.</p>
+
+  <div class="dim-card d-1" id="card-d1">
+    <button type="button" class="dim-card-head" onclick="toggleCard('d1')">
+      <span class="dim-card-title" data-t="d1Title">1.1. Presencia de mujeres y hombres</span>
+      <span class="dim-card-arrow">▶</span>
+    </button>
+    <div class="dim-card-body">
+      <div class="step-row">
+        <span class="step-tag s-diag" data-t="flowDiag">Diagnóstico</span>
+        <button type="button" class="orient-btn" onclick="toggleOrient('d1')">ℹ <span data-t="verOrient">Orientaciones</span></button>
+      </div>
+      <div class="orient-panel" id="orient-wrap-d1"><div id="orient-d1"></div><div class="example-box" id="example-d1"></div></div>
+      <textarea id="f-d1-diag" class="ph-diag" style="min-height:90px" placeholder="Describa la situación actual..."></textarea>
+      <div class="inline-q"><span data-t="brechaQ">¿Se detecta brecha o desigualdad?</span>
+        <span class="yn"><label><input type="radio" name="gap-d1" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="gap-d1" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <div class="step-row"><span class="step-tag s-med" data-t="flowMed">Medidas</span></div>
+      <div class="measures-panel"><p style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:8px" data-t="identMedidas">Identifique las medidas</p><div id="measures-d1"></div></div>
+      <div class="step-row"><span class="step-tag s-prev" data-t="flowPrev">Impacto</span></div>
+      <div class="inline-q"><span data-t="previsionQ">¿La norma contribuirá a disminuir las desigualdades?</span>
+        <span class="yn"><label><input type="radio" name="prev-d1" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="prev-d1" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <label class="field" data-t="explique">¿Qué impacto tendrán las medidas descritas? Explique cómo contribuirán a reducir las desigualdades detectadas (o por qué no lo harán):</label>
+      <textarea id="f-d1-expl" class="ph-expl" placeholder="Describa el impacto esperado de las medidas sobre las desigualdades detectadas..."></textarea>
+      <div id="coh-d1"></div>
+    </div>
+  </div>
+  <div class="dim-card d-2" id="card-d2">
+    <button type="button" class="dim-card-head" onclick="toggleCard('d2')">
+      <span class="dim-card-title" data-t="d2Title">1.2. Participación en la toma de decisiones</span>
+      <span class="dim-card-arrow">▶</span>
+    </button>
+    <div class="dim-card-body">
+      <div class="step-row">
+        <span class="step-tag s-diag" data-t="flowDiag">Diagnóstico</span>
+        <button type="button" class="orient-btn" onclick="toggleOrient('d2')">ℹ <span data-t="verOrient">Orientaciones</span></button>
+      </div>
+      <div class="orient-panel" id="orient-wrap-d2"><div id="orient-d2"></div><div class="example-box" id="example-d2"></div></div>
+      <textarea id="f-d2-diag" class="ph-diag" style="min-height:90px" placeholder="Describa la situación actual..."></textarea>
+      <div class="inline-q"><span data-t="brechaQ">¿Se detecta brecha o desigualdad?</span>
+        <span class="yn"><label><input type="radio" name="gap-d2" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="gap-d2" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <div class="step-row"><span class="step-tag s-med" data-t="flowMed">Medidas</span></div>
+      <div class="measures-panel"><p style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:8px" data-t="identMedidas">Identifique las medidas</p><div id="measures-d2"></div></div>
+      <div class="step-row"><span class="step-tag s-prev" data-t="flowPrev">Impacto</span></div>
+      <div class="inline-q"><span data-t="previsionQ">¿La norma contribuirá a disminuir las desigualdades?</span>
+        <span class="yn"><label><input type="radio" name="prev-d2" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="prev-d2" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <label class="field" data-t="explique">¿Qué impacto tendrán las medidas descritas? Explique cómo contribuirán a reducir las desigualdades detectadas (o por qué no lo harán):</label>
+      <textarea id="f-d2-expl" class="ph-expl" placeholder="Describa el impacto esperado de las medidas sobre las desigualdades detectadas..."></textarea>
+      <div id="coh-d2"></div>
+    </div>
+  </div>
+  <div class="dim-card d-3" id="card-d3">
+    <button type="button" class="dim-card-head" onclick="toggleCard('d3')">
+      <span class="dim-card-title" data-t="d3Title">1.3. Acceso y uso de los recursos</span>
+      <span class="dim-card-arrow">▶</span>
+    </button>
+    <div class="dim-card-body">
+      <div class="step-row">
+        <span class="step-tag s-diag" data-t="flowDiag">Diagnóstico</span>
+        <button type="button" class="orient-btn" onclick="toggleOrient('d3')">ℹ <span data-t="verOrient">Orientaciones</span></button>
+      </div>
+      <div class="orient-panel" id="orient-wrap-d3"><div id="orient-d3"></div><div class="example-box" id="example-d3"></div></div>
+      <textarea id="f-d3-diag" class="ph-diag" style="min-height:90px" placeholder="Describa la situación actual..."></textarea>
+      <div class="inline-q"><span data-t="brechaQ">¿Se detecta brecha o desigualdad?</span>
+        <span class="yn"><label><input type="radio" name="gap-d3" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="gap-d3" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <div class="step-row"><span class="step-tag s-med" data-t="flowMed">Medidas</span></div>
+      <div class="measures-panel"><p style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:8px" data-t="identMedidas">Identifique las medidas</p><div id="measures-d3"></div></div>
+      <div class="step-row"><span class="step-tag s-prev" data-t="flowPrev">Impacto</span></div>
+      <div class="inline-q"><span data-t="previsionQ">¿La norma contribuirá a disminuir las desigualdades?</span>
+        <span class="yn"><label><input type="radio" name="prev-d3" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="prev-d3" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <label class="field" data-t="explique">¿Qué impacto tendrán las medidas descritas? Explique cómo contribuirán a reducir las desigualdades detectadas (o por qué no lo harán):</label>
+      <textarea id="f-d3-expl" class="ph-expl" placeholder="Describa el impacto esperado de las medidas sobre las desigualdades detectadas..."></textarea>
+      <div id="coh-d3"></div>
+    </div>
+  </div>
+  <div class="dim-card d-4" id="card-d4">
+    <button type="button" class="dim-card-head" onclick="toggleCard('d4')">
+      <span class="dim-card-title" data-t="d4Title">1.4. Reconocimiento (roles, estereotipos, mirada androcéntrica)</span>
+      <span class="dim-card-arrow">▶</span>
+    </button>
+    <div class="dim-card-body">
+      <div class="step-row">
+        <span class="step-tag s-diag" data-t="flowDiag">Diagnóstico</span>
+        <button type="button" class="orient-btn" onclick="toggleOrient('d4')">ℹ <span data-t="verOrient">Orientaciones</span></button>
+      </div>
+      <div class="orient-panel" id="orient-wrap-d4"><div id="orient-d4"></div><div class="example-box" id="example-d4"></div></div>
+      <textarea id="f-d4-diag" class="ph-diag" style="min-height:90px" placeholder="Describa la situación actual..."></textarea>
+      <div class="inline-q"><span data-t="brechaQ">¿Se detecta brecha o desigualdad?</span>
+        <span class="yn"><label><input type="radio" name="gap-d4" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="gap-d4" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <div class="step-row"><span class="step-tag s-med" data-t="flowMed">Medidas</span></div>
+      <div class="measures-panel"><p style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:8px" data-t="identMedidas">Identifique las medidas</p><div id="measures-d4"></div></div>
+      <div class="step-row"><span class="step-tag s-prev" data-t="flowPrev">Impacto</span></div>
+      <div class="inline-q"><span data-t="previsionQ">¿La norma contribuirá a disminuir las desigualdades?</span>
+        <span class="yn"><label><input type="radio" name="prev-d4" value="si"> <span data-t="si">Sí</span></label><label><input type="radio" name="prev-d4" value="no"> <span data-t="no">No</span></label></span>
+      </div>
+      <label class="field" data-t="explique">¿Qué impacto tendrán las medidas descritas? Explique cómo contribuirán a reducir las desigualdades detectadas (o por qué no lo harán):</label>
+      <textarea id="f-d4-expl" class="ph-expl" placeholder="Describa el impacto esperado de las medidas sobre las desigualdades detectadas..."></textarea>
+      <div id="coh-d4"></div>
+    </div>
+  </div>
+
+  <div class="dim-card d-5" id="card-d5">
+    <button type="button" class="dim-card-head" onclick="toggleCard('d5')">
+      <span class="dim-card-title" data-t="normTitle">1.5. Igualdad en la normativa</span>
+      <span class="dim-card-arrow">▶</span>
+    </button>
+    <div class="dim-card-body">
+      <p class="muted" data-t="normIntro">Identifique qué mandatos legales aplican.</p>
+      <h4 data-t="mandTrans">Mandatos transversales</h4>
+      <p class="muted" data-t="mandTransDesc">Aplican a cualquier norma.</p>
+      <div id="mandates-trans"></div>
+      <h4 data-t="mandSect" style="margin-top:18px">Mandatos sectoriales</h4>
+      <p class="muted" data-t="mandSectDesc">Seleccione los que correspondan.</p>
+      <div id="mandates-sect"></div>
+      <label class="field" data-t="cumplimiento">Explique cómo se garantiza el cumplimiento</label>
+      <textarea id="f-legal-expl" style="min-height:90px"></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo('1')" data-t="anterior">← Anterior</button>
+    <button class="btn btn-primary" onclick="goTo('7')" data-t="irResultado">Ir a Resultado →</button>
+  </div>
+</div>
+<div class="section content" id="sec-7">
+  <h2 data-t="resultadoTitle">Resultado de la evaluación</h2>
+  <div id="esquema-block"></div>
+  <div id="summary-block">
+    <h3 data-t="resumenTitle">Resumen de medidas identificadas</h3>
+    <p class="muted" data-t="resumenDesc">Resumen generado automáticamente.</p>
+    <div id="summary-content"></div>
+    <div id="summary-alerts"></div>
+  </div>
+  <label class="field" data-t="valoracionQ" style="margin-top:24px">Valoración global del impacto de género</label>
+  <div class="radio-group">
+    <label style="border:2px solid #e2e8f0"><input type="radio" name="result" value="POS"> <span data-t="positivo" style="color:#38a169">POSITIVO: Contribuye a eliminar desigualdades</span></label>
+    <label style="border:2px solid #e2e8f0"><input type="radio" name="result" value="NEG_O"> <span data-t="negOmision" style="color:#dd6b20">NEGATIVO POR OMISIÓN: No contribuye</span></label>
+    <label style="border:2px solid #e2e8f0"><input type="radio" name="result" value="NEG_A"> <span data-t="negAdverso" style="color:#e53e3e">NEGATIVO POR IMPACTO ADVERSO: Puede incrementar desigualdades</span></label>
+  </div>
+  <label class="field" data-t="justificacionR">Justificación del resultado</label>
+  <textarea id="f-result-just" style="min-height:100px"></textarea>
+  <label class="field" data-t="firmante">Persona firmante (nombre, cargo y fecha)</label>
+  <input type="text" id="f-signatory">
+  <div class="alert-orange" style="margin-top:20px;font-weight:600" data-t="reminderEnvio">📧 Recuerde enviar este documento (especialmente el Excel) a su técnica de igualdad.</div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(isExempt?'3':'eval')" data-t="anterior">← Anterior</button>
+    <button class="btn btn-dark" onclick="generateExcel()" data-t="descargarExcel">📊 Descargar Excel</button>
+    <button class="btn btn-primary" onclick="generatePDF()" data-t="descargarPDF">📄 Descargar PDF</button>
+    <button class="btn" style="background:#2b579a;color:#fff" onclick="generateWord()">📝 Descargar Word</button>
+  </div>
+</div>
+</div>
+<div class="footer">
+  <div class="footer-logos">
+    <img src="data:image/png;base64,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" alt="Diputación Foral de Álava" style="height:44px">
+    <img src="data:image/png;base64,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" alt="Red Kuorum" style="height:32px">
+  </div>
+  <p data-t="footerText">Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.</p>
+  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">Versión 3.0 · julio 2026 — esquema de resultado · visto bueno de exención · logo de entidad · aviso de envío a igualdad</p>
+</div>
+</div>
+<script>
+
+// ===== TRANSLATIONS =====
+const T = {
+  es: {
+    title:"Herramienta para la elaboración de informes de evaluación previa de impacto de género",subtitle:"Entidades locales del Territorio Histórico de Álava",
+    navDatos:"Datos",navVerif:"Verificación",navDatosVerif:"Datos y verificación",navExencion:"Exención",navEval:"Evaluación",navPresencia:"Presencia",navParticipacion:"Participación",navRecursos:"Recursos",navReconocimiento:"Reconocimiento",navNormativa:"Normativa",navResumen:"Resumen",navResultado:"Resultado",
+    evalTitle:"Evaluación del impacto de género",evalIntro:"Despliegue cada dimensión y cumpliméntela siguiendo la secuencia diagnóstico → medidas → impacto.",verOrient:"Orientaciones",
+    autosaveOn:"💾 Se guarda automáticamente en este navegador",guardarBorrador:"⬇ Guardar borrador (archivo)",cargarBorrador:"⬆ Cargar borrador",empezarNuevo:"🗑 Empezar de nuevo",confirmClear:"¿Seguro que quiere borrar todo y empezar de nuevo? Se perderá lo no descargado.",draftError:"No se ha podido leer el archivo de borrador.",restoreMsg:"📂 Tienes un borrador sin terminar. ¿Quieres continuar donde lo dejaste?",continuar:"Continuar",descartar:"Empezar de nuevo",
+    siguiente:"Siguiente →",anterior:"← Anterior",descargarExcel:"📊 Descargar Excel",descargarPDF:"📄 Descargar informe (imprimir a PDF)",
+    datosTitle:"Datos del proyecto",verifTitle:"Verificación de aplicabilidad",exencionTitle:"Informe de exención",resultadoTitle:"Resultado final",
+    q1:"1. Denominación del proyecto normativo o acto administrativo",q2:"2. Área o departamento que lo promueve",q3:"3. Persona responsable (nombre y cargo)",q4:"4. Objetivos del proyecto",q5:"5. Objetivos relacionados con la igualdad",q6:"6. Consignación presupuestaria (€)",q7:"7. Momento procedimental",
+    timing1:"Aspectos fundamentales perfilados, texto no redactado",timing2:"Durante la redacción",timing3:"Texto redactado, antes de aprobación",timing4:"Tras aprobación inicial",
+    q8:"8. ¿Qué tipo de instrumento se va a desarrollar?",norma:"Norma",actoAdmin:"Acto administrativo",
+    q9:"9. ¿Su norma se acoge a la exención de realizar la evaluación completa por alguno de estos motivos?",
+    exempt1:"Tiene un carácter esencialmente organizativo (decretos de estructura, órganos consultivos de personal público, registros administrativos, u otra norma organizativa sin participación ciudadana)",exempt2:"Su objeto es refundir normas ya vigentes, siempre y cuando la norma anterior llevase EPIG",exempt3:"Su objeto es modificar normas vigentes sin que la modificación resulte sustancial respecto a la situación de mujeres y hombres, siempre y cuando la norma anterior llevase EPIG",exempt4:"Carece de relevancia desde el punto de vista del género",noExempt:"No se acoge a ninguna exención — requiere evaluación completa",
+    q10:"10. ¿Qué tipo de norma es?",catGeneral:"Categoría general:",denomConc:"Denominación concreta de la norma:",denomPh:"Ej: Reglamento de participación ciudadana...",
+    catOrdenanza:"Ordenanza",catReglamento:"Reglamento",catPresup:"Norma presupuestaria",catUrban:"Norma urbanística",catPlan:"Plan o programa con carácter normativo",catSubv:"Bases reguladoras de subvenciones",catModif:"Modificación sustancial",catOtro:"Otro instrumento normativo",
+    q11:"11. ¿Se trata de alguno de los siguientes?",actEmpleo:"Convocatoria de oferta pública de empleo",actTraslado:"Concurso de traslados",actOtro:"Otro acto administrativo",
+    resultExempt:"→ Esta norma se acoge a la exención. Se requiere informe justificativo.",resultEval:"→ Esta norma requiere evaluación completa del impacto de género.",
+    justifique:"Justifique la ausencia de pertinencia",recordatorio:"RECORDATORIO: Aunque el proyecto esté exento, deben incorporarse:",recLeng:"Uso inclusivo y no sexista del lenguaje (art. 19.4 DL 1/2023)",recTerc:"Exigencia de lenguaje no sexista a terceras partes (art. 19.4)",recDatos:"Perspectiva de género en estudios y estadísticas (art. 17)",irResultado:"Ir a Resultado →",
+    brechaQ:"¿Se detecta brecha o desigualdad?",previsionQ:"¿La norma contribuirá a disminuir las desigualdades?",si:"Sí",no:"No",explique:"¿Qué impacto tendrán las medidas descritas? Explique cómo contribuirán a reducir las desigualdades detectadas (o por qué no lo harán):",identMedidas:"Identifique las medidas que la norma incorpora o debería incorporar",
+    flowDiag:"Diagnóstico",flowMed:"Medidas",flowPrev:"Impacto",paso1:"Diagnóstico de la situación",paso2:"Medidas",paso3:"Previsión de impacto",
+    brechaHint:"A partir del análisis anterior, indique si existe una brecha o desigualdad de género.",medHint:"A la luz de la brecha detectada, seleccione las medidas que la norma incorpora o debería incorporar. Para cada una, indique el artículo donde se recoge.",prevHint:"Valore ahora el impacto previsto de la norma, a la luz de las medidas seleccionadas.",
+    artHint:"Indique solo dónde se recoge en la norma (artículo y/o página). No es necesario reescribir la medida.",artPh:"Ej.: art. 12 · pág. 4",
+    cohGapNoMed:"Has detectado una brecha pero no has identificado ninguna medida en esta dimensión. Revisa la coherencia entre diagnóstico y medidas.",cohMedNoImp:"Has identificado medidas pero indicas que la norma no contribuirá a reducir las desigualdades. Revisa la coherencia entre medidas e impacto.",cohNoGapMed:"Has identificado medidas sin haber detectado brecha. Si no hay desigualdad, valora si las medidas son necesarias.",
+    phDenom:"Nombre completo de la norma o acto",phArea:"Ej: Urbanismo, Servicios Sociales...",phObj:"Describa los objetivos principales",phObjEq:"Si no los contempla, indíquelo también",
+    alertBrechaSinMed:"Brecha detectada sin medidas ni contribución prevista.",alertPrevSinMed:"Contribución prevista pero sin medidas identificadas.",
+    d1Title:"1.1. Presencia de mujeres y hombres",d2Title:"1.2. Participación en la toma de decisiones",d3Title:"1.3. Acceso y uso de los recursos",d4Title:"1.4. Reconocimiento (roles, estereotipos, mirada androcéntrica)",
+    d1Orient:"Cómo analizar la presencia",d2Orient:"Cómo analizar la participación",d3Orient:"Cómo analizar el acceso a recursos",d4Orient:"Cómo analizar el reconocimiento",
+    normTitle:"1.5. Igualdad en la normativa",normIntro:"Identifique qué mandatos legales en materia de igualdad aplican al ámbito de su norma y si la norma los recoge.",
+    mandTrans:"Mandatos transversales",mandTransDesc:"Aplican a cualquier norma. Pulse sobre cada mandato para ver su contenido.",mandSect:"Mandatos sectoriales",mandSectDesc:"Seleccione los que correspondan al ámbito de su norma.",cumplimiento:"Explique cómo se garantiza el cumplimiento de la legislación en materia de igualdad",
+    resumenTitle:"Resumen de medidas identificadas",resumenDesc:"Resumen generado automáticamente a partir de las medidas identificadas en cada dimensión.",sinMedidas:"No se ha identificado ninguna medida.",alertasTitle:"Alertas de verificación",
+    valoracionQ:"Valoración global del impacto de género previsto",positivo:"POSITIVO: La norma contribuye a eliminar desigualdades y promover la igualdad",negOmision:"NEGATIVO POR OMISIÓN: La norma no contribuye a eliminar desigualdades",negAdverso:"NEGATIVO POR IMPACTO ADVERSO: La norma puede incrementar las desigualdades",justificacionR:"Justificación del resultado",firmante:"Persona firmante (nombre, cargo y fecha)",
+    example_d1:"Si la norma regula el servicio de ayuda domiciliaria, analice la distribución de mujeres y hombres entre las personas beneficiarias del servicio (quiénes requieren cuidados y quiénes son cuidadoras informales), así como entre quienes prestan el servicio (plantilla del ayuntamiento y personal de las empresas contratadas). Un dato relevante: las personas cuidadoras informales son mayoritariamente mujeres, y el personal de las empresas de ayuda domiciliaria también lo es, con un alto porcentaje de mujeres migrantes en condiciones de precariedad laboral.",
+    example_d2:"Si la norma regula un consejo municipal de cultura, analice quién integra actualmente los jurados de premios culturales, las comisiones artísticas y la dirección del área. Si la composición es mayoritariamente masculina, identifique las causas (redes profesionales masculinizadas, horarios incompatibles con cuidados, criterios que priorizan trayectorias ininterrumpidas) y si la norma introduce correcciones.",
+    example_d3:"Si la norma regula el transporte público urbano, analice quiénes disponen de vehículo privado; quiénes se desplazan por cuidados (acompañar menores o personas mayores); en qué sectores se emplean mujeres y hombres; y la percepción de seguridad. Analice si al diseñar rutas y horarios se prioriza el desplazamiento al trabajo productivo sobre los de cuidados.",
+    example_d4:"Si la norma regula una ordenanza deportiva, analice si los espacios, horarios y actividades reproducen estereotipos de género, si los recursos se distribuyen proporcionalmente, si los criterios de acceso penalizan a quienes cuidan (horarios incompatibles), y si promueve activamente la práctica deportiva de mujeres y chicas.",
+    footerText:"Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.",
+    grupo:"Grupo",verContenido:"Ver contenido",diagLabel:"Análisis de situación",phDiag:"Describa la situación actual...",phExpl:"Describa el impacto esperado de las medidas sobre las desigualdades detectadas...",
+    repInforme:"Informe EPIG",repTitulo:"Informe de evaluación previa de impacto de género",repDatos:"Datos del proyecto",repDenom:"Denominación:",repArea:"Área/Departamento:",repResp:"Persona responsable:",repObj:"Objetivos del proyecto:",repObjEq:"Objetivos de igualdad:",repPres:"Consignación presupuestaria:",repTipoNorma:"Tipo de norma:",repNoInd:"No indicado",repNoIdent:"No se han identificado",repNoConsig:"No consignada",
+    repExenc:"Exención",repMotivo:"Motivo de exención:",repJustif:"Justificación:",repNota:"Nota:",repNotaEx:"Aun siendo norma exenta, debe incorporar uso inclusivo del lenguaje (art. 19.4 DL 1/2023) y perspectiva de género en datos y estadísticas cuando proceda (art. 17).",
+    repAnalisis:"Análisis del impacto en función del género",repDiag:"Diagnóstico de situación:",repBrechaQ:"¿Brecha detectada?",repContribQ:"¿Contribuye a disminuir?",repImpacto:"Impacto previsto de las medidas:",repNoCumpl:"No cumplimentado",
+    repGrupo:"Grupo",repMedida:"Medida",repArticulo:"Artículo",repDimension:"Dimensión",repTipoCol:"Tipo",repMandato:"Mandato",repTransversal:"Transversal",repSectorial:"Sectorial",
+    repMandatos:"Mandatos normativos incorporados",repNoMand:"No se han marcado mandatos normativos.",repCumpl:"Cumplimiento normativo:",repResumenMed:"Resumen de medidas identificadas",
+    repResultado:"Resultado de la evaluación",repSinValorar:"Sin valorar",repJustResult:"Justificación:",repNoJust:"No cumplimentada",repFirmante:"Persona firmante:",repSinMedidas:"Sin medidas",
+    resPos:"POSITIVO",resNegO:"NEGATIVO POR OMISIÓN",resNegA:"NEGATIVO POR IMPACTO ADVERSO",
+    repDim1:"Presencia de mujeres y hombres",repDim2:"Participación en la toma de decisiones",repDim3:"Acceso y uso de los recursos",repDim4:"Reconocimiento (roles, estereotipos, mirada androcéntrica y ceguera de género)",
+    logoLabel:"Logo de la entidad para el informe (opcional)",logoHint:"El logo se ajusta automáticamente a la altura del encabezado, sea cual sea el tamaño del archivo. Se recomienda PNG con fondo transparente y al menos 600 px de ancho, para que no se vea pixelado.",vistoBuenoLabel:"Documento de visto bueno de la Dirección de Igualdad (Word o PDF) — obligatorio",vistoBuenoHelp:"Sin este documento no podrá generarse el informe de exención.",justifiqueOpc:"Observaciones (opcional)",docCargado:"Documento aportado:",exemptModelPrefix:"Esta norma se acoge a la exención:",exemptModelDefault:"Esta norma se acoge a una exención de la evaluación previa.",reminderEnvio:"📧 Recuerde enviar este documento (especialmente el Excel) a su técnica de igualdad.",gateExentoDL:"Para generar el informe de exención debe adjuntar antes el documento de visto bueno de la Dirección de Igualdad (pestaña Exención).",repVistoBueno:"Visto bueno de la Dirección de Igualdad:",repConsta:"documento aportado",repNoConsta:"no consta documento de visto bueno",repObs:"Observaciones:",
+    esquemaTitle:"Esquema de la evaluación",colDimension:"Dimensión",colDiag:"Diagnóstico",colBrecha:"Brecha",colMedidas:"Medidas",colCoherencia:"Coherencia",estRealizado:"Realizado",estSinCompletar:"Sin completar",estConBrecha:"Con brecha",estSinBrecha:"Sin brecha",estMedidasN:"medidas",estCoherente:"Coherente",estRevisar:"Revisar",estMedidaN:"medida",esquemaNorm:"Normativa",normIncorporados:"Incorporados",normPendientes:"Pendientes",repPendientes:"Mandatos pendientes de incorporar"
+  },
+  eu: {
+    title:"Genero-eraginaren aurretiko ebaluazio txostenak egiteko tresna",subtitle:"Arabako Lurralde Historikoko toki-erakundeak",
+    navDatos:"Datuak",navVerif:"Egiaztapena",navDatosVerif:"Datuak eta egiaztapena",navExencion:"Salbuespena",navEval:"Ebaluazioa",navPresencia:"Presentzia",navParticipacion:"Partaidetza",navRecursos:"Baliabideak",navReconocimiento:"Aintzatespena",navNormativa:"Araudia",navResumen:"Laburpena",navResultado:"Emaitza",
+    evalTitle:"Genero-eraginaren ebaluazioa",evalIntro:"Zabaldu dimentsio bakoitza eta bete ezazu diagnostikoa → neurriak → eragina sekuentzia jarraituz.",verOrient:"Orientabideak",
+    autosaveOn:"💾 Automatikoki gordetzen da nabigatzaile honetan",guardarBorrador:"⬇ Zirriborroa gorde (fitxategia)",cargarBorrador:"⬆ Zirriborroa kargatu",empezarNuevo:"🗑 Hasi berriz",confirmClear:"Ziur dena ezabatu eta berriro hasi nahi duzula? Deskargatu gabea galduko da.",draftError:"Ezin izan da zirriborro-fitxategia irakurri.",restoreMsg:"📂 Amaitu gabeko zirriborroa duzu. Utzitako tokitik jarraitu nahi duzu?",continuar:"Jarraitu",descartar:"Hasi berriz",
+    siguiente:"Hurrengoa →",anterior:"← Aurrekoa",descargarExcel:"📊 Excel-a deskargatu",descargarPDF:"📄 Txostena deskargatu (PDF gisa inprimatu)",
+    datosTitle:"Proiektuaren datuak",verifTitle:"Aplikagarritasunaren egiaztapena",exencionTitle:"Salbuespen-txostena",resultadoTitle:"Azken emaitza",
+    q1:"1. Arau-proiektuaren edo administrazio-egintzaren izendapena",q2:"2. Sustatzaile den area edo saila",q3:"3. Pertsona arduraduna (izena eta kargua)",q4:"4. Proiektuaren helburuak",q5:"5. Berdintasunarekin lotutako helburuak",q6:"6. Aurrekontu-esleipena (€)",q7:"7. Prozedura-unea",
+    timing1:"Oinarrizko alderdiak zehaztuta, testua idatzi gabe",timing2:"Idazketa-fasean",timing3:"Testua idatzita, onarpena baino lehen",timing4:"Hasierako onarpena egin ostean",
+    q8:"8. Zer tresna-mota garatuko da?",norma:"Araua",actoAdmin:"Administrazio-egintza",
+    q9:"9. Zure arauak ebaluazio osoa egitetik salbuetsia izateko arrazoiren bat al du?",
+    exempt1:"Funtsean antolamendu-izaera du",exempt2:"Indarrean dauden arauak birfunditzea du xede, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt3:"Indarrean dauden arauak aldatzea du xede, aldaketa funtsezkorik gabe, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt4:"Genero-ikuspegiaren aldetik garrantzirik ez du",noExempt:"Ez da salbuespen batera atxikitzen — ebaluazio osoa behar du",
+    q10:"10. Zer arau-mota da?",catGeneral:"Kategoria orokorra:",denomConc:"Arauaren izendapen zehatza:",denomPh:"Ad.: Herritarren parte-hartzearen erregelamendua...",
+    catOrdenanza:"Ordenantza",catReglamento:"Erregelamendua",catPresup:"Aurrekontu-araua",catUrban:"Hirigintza-araua",catPlan:"Izaera arau-emaileko plana",catSubv:"Diru-laguntzen oinarri arautzaileak",catModif:"Funtsezko aldaketa",catOtro:"Beste arau-tresna bat",
+    q11:"11. Hauetakoren bat al da?",actEmpleo:"Enplegu publikoko eskaintza-deialdia",actTraslado:"Lekualdatze-lehiaketa",actOtro:"Beste administrazio-egintza bat",
+    resultExempt:"→ Arau hau salbuespenera atxikitzen da. Justifikazio-txostena behar da.",resultEval:"→ Arau honek genero-eraginaren ebaluazio osoa behar du.",
+    justifique:"Justifikatu pertinentzia eza",recordatorio:"GOGORARAZPENA: Proiektua salbuetsita egon arren, hauek sartu behar dira:",recLeng:"Hizkera inklusiboa eta ez-sexista (1/2023 LD, 19.4 art.)",recTerc:"Hirugarrenei hizkera ez-sexista eskatzea (19.4 art.)",recDatos:"Genero-ikuspegia estatistiketan (17. art.)",irResultado:"Emaitzara joan →",
+    brechaQ:"Arrakalarik edo desberdintasunik hautematen al da?",previsionQ:"Arauak desberdintasunak murrizten lagunduko al du?",si:"Bai",no:"Ez",explique:"Zer eragin izango dute deskribatutako neurriek? Azaldu nola lagunduko duten hautemandako desberdintasunak murrizten (edo zergatik ez):",identMedidas:"Identifikatu arauak jasotzen dituen edo jaso beharko lituzkeen neurriak",
+    flowDiag:"Diagnostikoa",flowMed:"Neurriak",flowPrev:"Eragina",paso1:"Egoeraren diagnostikoa",paso2:"Neurriak",paso3:"Eraginaren aurreikuspena",
+    brechaHint:"Aurreko analisitik abiatuta, adierazi genero-arrakalarik edo desberdintasunik dagoen.",medHint:"Hautemandako arrakalaren arabera, hautatu arauak jasotzen dituen edo jaso beharko lituzkeen neurriak. Bakoitzeko, adierazi zein artikulutan jasotzen den.",prevHint:"Baloratu orain arauaren eragin aurreikusia, hautatutako neurrien arabera.",
+    artHint:"Adierazi soilik non jasotzen den arauan (artikulua eta/edo orrialdea). Ez da beharrezkoa neurria berridaztea.",artPh:"Adib.: 12. art. · 4. or.",
+    cohGapNoMed:"Arrakala bat hauteman duzu baina ez duzu neurririk identifikatu dimentsio honetan. Berrikusi diagnostikoaren eta neurrien arteko koherentzia.",cohMedNoImp:"Neurriak identifikatu dituzu baina arauak desberdintasunak murrizten lagunduko ez duela adierazi duzu. Berrikusi neurrien eta eraginaren arteko koherentzia.",cohNoGapMed:"Neurriak identifikatu dituzu arrakalarik hauteman gabe. Desberdintasunik ez badago, baloratu neurriak beharrezkoak diren.",
+    phDenom:"Arauaren edo egintzaren izen osoa",phArea:"Adib.: Hirigintza, Gizarte Zerbitzuak...",phObj:"Deskribatu helburu nagusiak",phObjEq:"Kontuan hartzen ez badira, adierazi ere",
+    alertBrechaSinMed:"Arrakala hautemana, neurririk eta ekarpen-aurreikuspenik gabe.",alertPrevSinMed:"Ekarpena aurreikusia baina neurririk identifikatu gabe.",
+    d1Title:"1.1. Emakumeen eta gizonen presentzia",d2Title:"1.2. Erabakiak hartzeko parte-hartzea",d3Title:"1.3. Baliabideak eskuratzea eta erabiltzea",d4Title:"1.4. Aintzatespena (rolak, estereotipoak, begirada androzentrikoa)",
+    d1Orient:"Presentzia nola aztertu",d2Orient:"Parte-hartzea nola aztertu",d3Orient:"Baliabideetarako sarbidea nola aztertu",d4Orient:"Aintzatespena nola aztertu",
+    normTitle:"1.5. Berdintasuna araudian",normIntro:"Identifikatu zein agindu diren zure arauaren esparrurako.",
+    mandTrans:"Zeharkako aginduak",mandTransDesc:"Edozein arauri aplikatzen zaizkio.",mandSect:"Sektore-aginduak",mandSectDesc:"Hautatu zure arauaren esparruari dagozkionak.",cumplimiento:"Azaldu nola bermatzen den berdintasun-araudiaren betetzea",
+    resumenTitle:"Identifikatutako neurrien laburpena",resumenDesc:"Automatikoki sortutako laburpena.",sinMedidas:"Ez da neurririk identifikatu.",alertasTitle:"Egiaztapen-alertak",
+    valoracionQ:"Aurreikusitako genero-eraginaren balorazio orokorra",positivo:"POSITIBOA: Arauak desberdintasunak ezabatzen laguntzen du",negOmision:"NEGATIBOA HUTSEGITEAGATIK: Arauak ez du laguntzen",negAdverso:"NEGATIBOA ERAGIN KALTEGARRIAGATIK: Desberdintasunak areagotu ditzake",justificacionR:"Emaitzaren justifikazioa",firmante:"Sinatzailea (izena, kargua eta data)",
+    example_d1:"Arauak etxez etxeko laguntza-zerbitzua arautzen badu, aztertu emakumeen eta gizonen banaketa zerbitzuaren pertsona onuradunen artean (nor behar duen zainketa eta nor den zaintzaile informala), baita zerbitzua ematen dutenen artean ere (udaleko plantilla eta kontratatutako enpresen langileak). Datu esanguratsua: zaintzaile informalak gehienbat emakumeak dira, eta etxez etxeko laguntza-enpresetako langileak ere bai, emakume etorkin kopuru handi batekin lan-prekarietate egoeretan.",
+    example_d2:"Arauak udal kultura-kontseilu bat arautzen badu, aztertu nor dagoen gaur egun kultura-sarien epaimahaietan, arte-batzordeetan eta arloko zuzendaritzan. Osaera gehienbat maskulinoa bada, identifikatu arrazoiak (sare profesional maskulinizatuak, zaintzekin bateraezineko ordutegiak, ibilbide etengabeak lehenesten dituzten irizpideak) eta arauak zuzenketak sartzen dituen.",
+    example_d3:"Arauak hiri-garraio publikoa arautzen badu, aztertu nork duen ibilgailu pribatua; nork egiten dituen zainketa-desplazamenduak (adingabeak edo adinekoak laguntzea); zein sektoretan lan egiten duten emakumeek eta gizonek; eta segurtasun-pertzepzioa. Aztertu ibilbideak eta ordutegiak diseinatzean lan produktibora joateko desplazamendua lehenetsi den zainketa-desplazamenduen gainetik.",
+    example_d4:"Arauak kirol-ordenantza bat arautzen badu, aztertu espazioek, ordutegiek eta jarduerek genero-estereotipoak erreproduzitzen dituzten, baliabideak proportzionalki banatzen diren, sarbide-irizpideek zaintza-ardura dutenei zigortzen dieten (bateraezineko ordutegiak), eta emakumeen eta nesken kirol-praktika aktiboki sustatzen duen.",
+    footerText:"Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.",
+    grupo:"Taldea",verContenido:"Edukia ikusi",diagLabel:"Egoeraren analisia",phDiag:"Deskribatu egungo egoera...",phExpl:"Deskribatu neurrien eragin espero dena hautemandako desberdintasunen gainean...",
+    repInforme:"EPIG txostena",repTitulo:"Genero-eraginaren aurretiko ebaluazio txostena",repDatos:"Proiektuaren datuak",repDenom:"Izendapena:",repArea:"Area/Saila:",repResp:"Pertsona arduraduna:",repObj:"Proiektuaren helburuak:",repObjEq:"Berdintasun-helburuak:",repPres:"Aurrekontu-esleipena:",repTipoNorma:"Arau-mota:",repNoInd:"Adierazi gabe",repNoIdent:"Ez dira identifikatu",repNoConsig:"Esleitu gabe",
+    repExenc:"Salbuespena",repMotivo:"Salbuespen-arrazoia:",repJustif:"Justifikazioa:",repNota:"Oharra:",repNotaEx:"Salbuetsita egon arren, hizkera inklusiboa (19.4 art., 1/2023 LD) eta genero-ikuspegia datu eta estatistiketan (17. art.) txertatu behar ditu, dagokionean.",
+    repAnalisis:"Genero-eraginaren analisia",repDiag:"Egoeraren diagnostikoa:",repBrechaQ:"Arrakala hautemana?",repContribQ:"Murrizten laguntzen du?",repImpacto:"Neurrien eragin aurreikusia:",repNoCumpl:"Bete gabe",
+    repGrupo:"Taldea",repMedida:"Neurria",repArticulo:"Artikulua",repDimension:"Dimentsioa",repTipoCol:"Mota",repMandato:"Agindua",repTransversal:"Zeharkakoa",repSectorial:"Sektoriala",
+    repMandatos:"Txertatutako arau-aginduak",repNoMand:"Ez da arau-agindurik markatu.",repCumpl:"Arau-betetzea:",repResumenMed:"Identifikatutako neurrien laburpena",
+    repResultado:"Ebaluazioaren emaitza",repSinValorar:"Baloratu gabe",repJustResult:"Justifikazioa:",repNoJust:"Bete gabe",repFirmante:"Sinatzailea:",repSinMedidas:"Neurririk ez",
+    resPos:"POSITIBOA",resNegO:"NEGATIBOA HUTSEGITEAGATIK",resNegA:"NEGATIBOA ERAGIN KALTEGARRIAGATIK",
+    repDim1:"Emakumeen eta gizonen presentzia",repDim2:"Erabakiak hartzeko parte-hartzea",repDim3:"Baliabideak eskuratzea eta erabiltzea",repDim4:"Aintzatespena (rolak, estereotipoak, begirada androzentrikoa eta genero-itsutasuna)",
+    logoLabel:"Erakundearen logotipoa txostenerako (aukerakoa)",logoHint:"Logotipoa automatikoki egokitzen da goiburuaren altuerara, fitxategiaren tamaina edozein dela ere. PNG gomendatzen da, atzeko plano gardenarekin eta gutxienez 600 px zabal, pixelatuta ez ikusteko.",vistoBuenoLabel:"Berdintasun Zuzendaritzaren oniritzi-dokumentua (Word edo PDF) — nahitaezkoa",vistoBuenoHelp:"Dokumentu hori gabe ezingo da salbuespen-txostena sortu.",justifiqueOpc:"Oharrak (aukerakoa)",docCargado:"Aportatutako dokumentua:",exemptModelPrefix:"Arau hau salbuespen honetara atxikitzen da:",exemptModelDefault:"Arau hau aurretiko ebaluaziotik salbuetsita dago.",reminderEnvio:"📧 Gogoratu dokumentu hau (bereziki Excel-a) zure berdintasun-teknikariari bidaltzea.",gateExentoDL:"Salbuespen-txostena sortzeko, lehenik Berdintasun Zuzendaritzaren oniritzi-dokumentua erantsi behar duzu (Salbuespena fitxa).",repVistoBueno:"Berdintasun Zuzendaritzaren oniritzia:",repConsta:"dokumentua aportatuta",repNoConsta:"ez dago oniritzi-dokumenturik",repObs:"Oharrak:",
+    esquemaTitle:"Ebaluazioaren eskema",colDimension:"Dimentsioa",colDiag:"Diagnostikoa",colBrecha:"Arrakala",colMedidas:"Neurriak",colCoherencia:"Koherentzia",estRealizado:"Eginda",estSinCompletar:"Osatu gabe",estConBrecha:"Arrakalarekin",estSinBrecha:"Arrakalarik gabe",estMedidasN:"neurri",estCoherente:"Koherentea",estRevisar:"Berrikusi",estMedidaN:"neurri",esquemaNorm:"Araudia",normIncorporados:"Txertatuta",normPendientes:"Falta direnak",repPendientes:"Txertatzeke dauden aginduak"
+  }
+};
+
+let lang = "es";
+
+let currentSection = "1";
+let isExempt = false;
+let pathResolved = false; // true cuando la verificación ya ha determinado el camino (exención o evaluación)
+
+function t(key) { return T[lang]?.[key] || T.es[key] || key; }
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("btn-es").className = "lang-btn" + (l==="es"?" active":"");
+  document.getElementById("btn-eu").className = "lang-btn" + (l==="eu"?" active":"");
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-t"));
+  });
+  document.querySelectorAll("[data-ph]").forEach(el => {
+    el.placeholder = t(el.getAttribute("data-ph"));
+  });
+  updateOrientations();
+  updateExamples();
+  buildMandates();
+  ["d1","d2","d3","d4"].forEach(buildMeasuresPanel);
+  document.querySelectorAll(".ph-diag").forEach(el => el.placeholder = t("phDiag"));
+  document.querySelectorAll(".ph-expl").forEach(el => el.placeholder = t("phExpl"));
+  // Re-traducir los textos que se inyectan por JS
+  refreshVerifResult();
+  checkCoherence();
+  if(currentSection === "7") { buildSummary(); if(!isExempt) buildEsquema(); }
+  updateNav();
+}
+
+// Re-renderiza el resultado de la verificación en el idioma actual (texto inyectado)
+function refreshVerifResult() {
+  const box = document.getElementById("verif-result");
+  if(!box || box.style.display === "none") return;
+  box.innerHTML = isExempt ? t("resultExempt") : t("resultEval");
+}
+
+// ===== v3.0: LOGO DE ENTIDAD, VISTO BUENO DE EXENCIÓN =====
+let entityLogo = "";      // data URL (base64) del logo de la entidad
+let exemptDocName = "";   // nombre del documento de visto bueno aportado
+
+function onLogoUpload(input) {
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = e => { entityLogo = e.target.result; renderLogoPreview(); saveState(); };
+  reader.readAsDataURL(f);
+}
+function renderLogoPreview() {
+  const p = document.getElementById("logo-preview");
+  if(!p) return;
+  p.innerHTML = entityLogo
+    ? `<img src="${entityLogo}" style="height:48px;width:auto;max-width:160px;object-fit:contain;object-position:left center;border:1px solid var(--border);border-radius:6px;padding:4px;background:#fff;vertical-align:middle"> <button type="button" class="draft-btn" onclick="clearLogo()">✕</button>`
+    : "";
+}
+function clearLogo() {
+  entityLogo = "";
+  const inp = document.getElementById("f-logo"); if(inp) inp.value = "";
+  renderLogoPreview(); saveState();
+}
+
+function onExemptDoc(input) {
+  const f = input.files && input.files[0];
+  exemptDocName = f ? f.name : "";
+  refreshExemptDoc(); saveState();
+}
+function refreshExemptDoc() {
+  const st = document.getElementById("exempt-doc-status");
+  const btn = document.getElementById("btn-exempt-next");
+  const has = !!exemptDocName;
+  if(st) { st.textContent = has ? "✓ " + t("docCargado") + " " + exemptDocName : ""; st.style.color = has ? "#38a169" : ""; }
+  if(btn) { btn.disabled = !has; btn.style.opacity = has ? "1" : ".5"; btn.style.cursor = has ? "pointer" : "not-allowed"; }
+}
+// Rellena la caja "se acoge a la exención: [modelo]"
+function updateExemptModel() {
+  const box = document.getElementById("exempt-model-box");
+  if(!box) return;
+  const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  const modelo = codeLabel("exempt", r("exempt")) || codeLabel("acttype", r("acttype"));
+  box.innerHTML = modelo ? `<strong>${t("exemptModelPrefix")}</strong> ${modelo}` : t("exemptModelDefault");
+}
+// Refresca los controles de subida tras restaurar un borrador (los inputs file no se pueden repoblar)
+function refreshUploads() { renderLogoPreview(); refreshExemptDoc(); }
+
+function goTo(sec) {
+  sec = String(sec);
+  currentSection = sec;
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  const el = document.getElementById("sec-"+sec);
+  if(el) el.classList.add("active");
+  if(sec==="3") { updateExemptModel(); refreshExemptDoc(); }
+  if(sec==="7") {
+    buildSummary();
+    if(!isExempt) buildEsquema();
+    const sb = document.getElementById("summary-block");
+    if(sb) sb.style.display = isExempt ? "none" : "block";
+    const eb = document.getElementById("esquema-block");
+    if(eb) eb.style.display = isExempt ? "none" : "block";
+  }
+  updateNav();
+  window.scrollTo(0,0);
+}
+
+function updateNav() {
+  const nav = document.getElementById("nav-bar");
+  const exemptSecs = ["1","3","7"];
+  const fullSecs = ["1","eval","7"];
+  const secLabels = {
+    "1":"navDatosVerif","3":"navExencion","eval":"navEval","7":"navResultado"
+  };
+  // Hasta que la verificación no resuelve el camino, solo se muestra la primera pestaña
+  const secs = !pathResolved ? ["1"] : (isExempt ? exemptSecs : fullSecs);
+  nav.innerHTML = secs.map(s =>
+    `<button class="nav-btn${s===currentSection?' active':''}" onclick="goTo('${s}')"><span>${t(secLabels[s])}</span></button>`
+  ).join("");
+}
+
+function onInstrChange(val) {
+  document.getElementById("cascade-norma").style.display = val==="norma"?"block":"none";
+  document.getElementById("cascade-acto").style.display = val==="acto"?"block":"none";
+  document.getElementById("cascade-normtype").style.display = "none";
+  document.getElementById("verif-result").style.display = "none";
+  document.getElementById("btn-next-verif").style.display = "none";
+  // Limpiar la rama no elegida para evitar estado cruzado (p. ej. acttype huérfano)
+  if(val==="norma") { document.querySelectorAll('input[name="acttype"]').forEach(r=>r.checked=false); }
+  else { document.querySelectorAll('input[name="exempt"], input[name="normcat"]').forEach(r=>r.checked=false); }
+  isExempt = false;
+  pathResolved = false; // aún no se ha elegido exención/tipo: ocultar Evaluación y Resultado
+  updateNav();
+}
+
+function onExemptChange(val) {
+  const isEx = val !== "NO";
+  isExempt = isEx;
+  document.getElementById("cascade-normtype").style.display = isEx?"none":"block";
+  document.getElementById("verif-result").style.display = "block";
+  document.getElementById("verif-result").className = isEx ? "alert-orange" : "alert-green";
+  document.getElementById("verif-result").innerHTML = isEx ? t("resultExempt") : t("resultEval");
+  document.getElementById("btn-next-verif").style.display = "inline-block";
+  pathResolved = true; // ya se conoce el camino: mostrar Evaluación/Exención y Resultado
+  updateNav();
+}
+
+function onActChange(val) {
+  const isEx = val === "otro";
+  isExempt = isEx;
+  document.getElementById("verif-result").style.display = "block";
+  document.getElementById("verif-result").className = isEx ? "alert-orange" : "alert-green";
+  document.getElementById("verif-result").innerHTML = isEx ? t("resultExempt") : t("resultEval");
+  document.getElementById("btn-next-verif").style.display = "inline-block";
+  pathResolved = true; // ya se conoce el camino: mostrar Evaluación/Exención y Resultado
+  updateNav();
+}
+
+function nextAfterVerif() {
+  goTo(isExempt ? "3" : "eval");
+}
+
+function toggleCard(dk) {
+  document.getElementById("card-"+dk).classList.toggle("open");
+}
+function toggleOrient(dk) {
+  const p = document.getElementById("orient-wrap-"+dk);
+  if(p) p.classList.toggle("open");
+}
+
+const ORIENT_D1 = `¿Qué se analiza en este apartado?
+
+Se trata de conocer si mujeres y hombres están presentes de forma diferenciada en el contexto donde intervendrá la norma: como personas destinatarias, beneficiarias, afectadas, usuarias o como personal que trabaja en ese ámbito. El objetivo es identificar si existe una distribución desigual y dimensionarla con datos.
+
+¿Qué hay que hacer?
+
+Aportar datos desagregados por sexo sobre la distribución de mujeres y hombres en el ámbito de aplicación de la norma. Recoger las fuentes (Eustat, registros municipales, memorias de servicios, padrón, etc.). Si no existen datos desagregados, eso ya es un hallazgo relevante.
+
+El análisis debe abarcar tanto a las personas que se beneficiarán de la norma como a las que participan en su gestión o prestación. Si hay antecedentes (convocatorias anteriores, servicios en funcionamiento), recoger en qué proporción han estado presentes mujeres y hombres.
+
+Incorporar variables interseccionales cuando sean relevantes: edad, origen nacional, discapacidad, situación socioeconómica, ruralidad. No se trata de analizar todas, sino de identificar cuáles son pertinentes.
+
+A partir de los datos, describir las desigualdades detectadas: no basta con cifras, es necesario interpretar qué nos dicen sobre la situación de mujeres y hombres.
+
+¿Cuándo se considera que hay un impacto positivo?
+
+Cuando la norma contribuye a disminuir las desigualdades detectadas: incrementando la presencia del sexo infrarrepresentado, eliminando barreras o visibilizando una presencia oculta.`;
+const ORIENT_D2 = `¿Qué se analiza en este apartado?
+
+Se analiza la participación de mujeres y hombres en las decisiones que afectan al ámbito de la norma. Esto incluye dos niveles: el ámbito interno (quién participa en la elaboración y gestión de la norma dentro de la administración) y el ámbito externo (quién tiene poder de decisión en las estructuras y organismos implicados fuera de la administración).
+
+¿Qué hay que hacer?
+
+Ámbito interno: analizar la estructura jerárquica en la gestión del proyecto. ¿Quién dirige el departamento? ¿Quién redacta la norma? ¿Quién la aprueba? Si hay procesos de participación ciudadana, analizar la composición por sexo y las razones de la desigualdad si la hay.
+
+Ámbito externo: analizar dónde están mujeres y hombres en los puestos de decisión de las estructuras que la norma crea, regula o financia. Si establece un órgano consultivo, un jurado o una comisión, identificar su composición actual por sexo.
+
+Identificar los motivos de la participación desigual: barreras de tiempo (cuidados), de acceso (horarios, ubicación), de reconocimiento (quién es considerada persona experta) o de cultura organizativa.
+
+Analizar cómo influye la norma en modificar (o no) la estructura de toma de decisiones: ¿prevé la composición equilibrada? ¿Incluye mecanismos para garantizar la participación de mujeres?
+
+¿Cuándo se considera que hay un impacto positivo?
+
+Cuando la norma contribuye a una representación equilibrada (al menos 40% de cada sexo en órganos de más de cuatro miembros), o al menos a un incremento significativo de la presencia de mujeres donde están infrarrepresentadas.`;
+const ORIENT_D3 = `¿Qué se analiza en este apartado?
+
+Se trata de analizar cómo están repartidos los recursos entre mujeres y hombres en el ámbito de la norma, para comprobar si existen desigualdades. "Recursos" se entiende en sentido amplio: no solo dinero, sino todo aquello que las personas necesitan para desarrollar su vida en condiciones de igualdad.
+
+Hay dos cuestiones diferenciadas. Primera: cómo van a acceder mujeres y hombres al recurso objeto de la norma (servicio, subvención, espacio). Segunda: cómo es la situación de partida respecto a los recursos que condicionan su capacidad de acceso.
+
+¿Qué recursos hay que considerar?
+
+• Dinero y recursos económicos: renta, patrimonio, salario, pensiones, acceso al crédito.
+• Tiempo: disponibilidad de tiempo libre, carga de trabajo de cuidados no remunerado.
+• Espacio: acceso al espacio público, movilidad, seguridad.
+• Empleo: tasa de actividad, tipo de contrato, segregación horizontal y vertical, brecha salarial.
+• Educación e información: nivel educativo, formación continua, brecha digital.
+• Trabajo doméstico y de cuidados: distribución de los cuidados de menores, mayores y personas con dependencia.
+• Vivienda: acceso, titularidad, sinhogarismo.
+• Salud: salud percibida, acceso a servicios sanitarios, salud mental.
+• Transporte: acceso a vehículo privado, uso del transporte público, movilidad de cuidados.
+• Ocio: disponibilidad, tipo de actividades, participación cultural y deportiva.
+
+No es necesario analizar todos — identificar cuáles son relevantes para el ámbito concreto.
+
+¿Qué preguntas hacerse?
+
+¿Quién genera el derecho? ¿Están en igualdad de condiciones? ¿Cómo se distribuye el uso de los recursos? ¿Quiénes tienen mayor probabilidad de absorber los fondos públicos (tanto beneficiarias finales como quienes prestan el servicio)? ¿A qué recursos tiene acceso cada sexo? ¿Por qué? ¿Los medios de difusión facilitan el acceso por igual?
+
+¿Cuándo se considera que hay un impacto positivo?
+
+Cuando se prevé la eliminación o reducción de las diferencias detectadas, siempre que esa reducción amplíe la autonomía de las mujeres y afecte a los recursos más importantes.`;
+const ORIENT_D4 = `¿Qué se analiza en este apartado?
+
+Esta dimensión es distinta a las tres anteriores. Mientras aquellas analizan datos (cuántas personas, qué recursos, quién decide), esta analiza los porqués. Busca identificar qué factores culturales, simbólicos y valorativos explican las desigualdades detectadas en las tres dimensiones previas.
+
+Dicho de otra manera: presencia, participación y recursos miden las desigualdades; reconocimiento explica cómo se producen y mantienen.
+
+¿Qué mecanismos generan desigualdad?
+
+1. La división sexual del trabajo: el reparto desigual entre trabajos productivos (remunerados, espacio público) y reproductivos (no remunerados, ámbito doméstico y de cuidados). Asigna a las mujeres la responsabilidad principal de los cuidados, limitando su tiempo, empleo, participación y autonomía.
+
+2. Los estereotipos de género: las ideas preconcebidas sobre qué es propio de mujeres y qué de hombres. Operan en todos los ámbitos: deporte (qué deportes son "femeninos"), empleo (qué profesiones son "de mujeres"), participación (quién es "líder"), cultura (quién es "genio creador").
+
+3. La mirada androcéntrica y la ceguera de género: considerar como universal lo que responde a la experiencia masculina. Una norma sin perspectiva de género no es "neutra": refleja las necesidades, horarios, usos del espacio y prioridades de quienes han ocupado los puestos de decisión, mayoritariamente hombres.
+
+¿Qué hay que hacer?
+
+Analizar cómo influyen estos tres mecanismos en el ámbito concreto de la norma:
+• ¿Qué roles tradicionales operan? ¿La norma los refuerza o cuestiona?
+• ¿Se tiene en cuenta la disponibilidad diferente de tiempo por los cuidados?
+• ¿La norma presupone que sus destinatarias son hombres (androcentrismo)?
+• ¿Las imágenes, lenguaje o ejemplos reproducen estereotipos?
+• ¿Los criterios de valoración premian trayectorias que penalizan los cuidados?
+• ¿Se incluyen medidas para romper estereotipos y visibilizar a las mujeres?
+
+¿Cuándo se considera que hay un impacto positivo?
+
+Cuando la norma contribuye a superar las normas sociales que mantienen la desigualdad: cuestiona estereotipos, visibiliza el trabajo de cuidados, rompe con la mirada androcéntrica, reconoce las experiencias y aportaciones de las mujeres.`;
+const ORIENT_D1_EU = `Zer aztertzen da atal honetan?
+
+Arauak esku hartuko duen testuinguruan emakumeak eta gizonak modu bereizian dauden jakin nahi da: hartzaile, onuradun, kaltetu, erabiltzaile edo arlo horretan lan egiten duten langile gisa. Helburua da banaketa desorekaturik dagoen identifikatzea eta datuekin dimentsionatzea.
+
+Zer egin behar da?
+
+Arauaren aplikazio-eremuko emakumeen eta gizonen banaketari buruzko datuak ematea, sexuaren arabera bereizita. Iturriak jasotzea (Eustat, udal-erregistroak, zerbitzu-memoriak, errolda, etab.). Datu bereizirik ez badago, aurkikuntza garrantzitsua da hori.
+
+Analisiak arauaren onura jasoko duten pertsonak nahiz haren kudeaketan edo prestazioan parte hartzen dutenak hartu behar ditu. Aurrekaririk badago (aurreko deialdiak, martxan dauden zerbitzuak), adierazi zer proportziotan egon diren emakumeak eta gizonak.
+
+Aldagai intersekzionalak sartzea, garrantzitsuak direnean: adina, jatorri nazionala, desgaitasuna, egoera sozioekonomikoa, landatartasuna. Kontua ez da denak aztertzea, zeintzuk diren egokiak identifikatzea baizik.
+
+Datuetatik abiatuta, antzemandako desberdintasunak deskribatzea: ez da nahikoa zifrekin, emakume eta gizonen egoerari buruz zer esaten diguten interpretatu behar da.
+
+Noiz jotzen da eragin positibotzat?
+
+Arauak antzemandako desberdintasunak murrizten laguntzen duenean: behar baino gutxiago aurkezten den sexuaren presentzia areagotuz, oztopoak kenduz edo ezkutuko presentzia bat ikusaraziz.`;
+const ORIENT_D2_EU = `Zer aztertzen da atal honetan?
+
+Arauaren eremuari eragiten dioten erabakietan emakumeen eta gizonen parte-hartzea aztertzen da. Horrek bi maila hartzen ditu barnean: barne-eremua (nork parte hartzen duen araua egiten eta kudeatzen administrazio barruan) eta kanpo-eremua (nork duen erabakitzeko ahalmena administraziotik kanpo inplikatutako egitura eta erakundeetan).
+
+Zer egin behar da?
+
+Barne-eremua: egitura hierarkikoa aztertzea proiektuaren kudeaketan. Nork zuzentzen du saila? Nork idazten du araua? Nork gainditzen du? Herritarrek parte hartzeko prozesuak badaude, aztertu sexuaren araberako konposizioa eta desberdintasunaren arrazoiak, baldin badaude.
+
+Kanpo-eremua: arauak sortzen, arautzen edo finantzatzen dituen egituren erabaki-postuetan emakumeak eta gizonak non dauden aztertzea. Organo aholku-emaile bat, epaimahai bat edo batzorde bat ezartzen badu, egungo osaera sexuaren arabera identifikatu.
+
+Parte-hartze desorekatuaren arrazoiak identifikatzea: denbora-hesiak (zainketak), sartzeko oztopoak (ordutegiak, kokapena), ezagutzeko oztopoak (nor jotzen den aditutzat) edo antolamendu-kulturakoak.
+
+Aztertu nola eragiten duen arauak erabakiak hartzeko egitura aldatzeko (edo ez aldatzeko): aurreikusten al du konposizio orekatua? Emakumeen parte-hartzea bermatzeko mekanismoak biltzen ditu?
+
+Noiz jotzen da eragin positibotzat?
+
+Arauak ordezkaritza orekatua lortzen laguntzen duenean (sexu bakoitzaren % 40 gutxienez lau kide baino gehiagoko organoetan), edo, gutxienez, ordezkaritza txikia duten emakumeen kopurua nabarmen handitzen denean.`;
+const ORIENT_D3_EU = `Zer aztertzen da atal honetan?
+
+Arauaren esparruan emakume eta gizonen artean baliabideak nola banatuta dauden aztertu nahi da, desberdintasunak dauden egiaztatzeko. "Baliabideak" zentzu zabalean ulertzen da: ez bakarrik dirua, baizik eta pertsonek beren bizitza berdintasunean garatzeko behar duten guztia.
+
+Bi kontu ezberdin daude. Lehena: nola eskuratuko duten emakumeek eta gizonek arauaren xede den baliabidea (zerbitzua, diru-laguntza, espazioa). Bigarrena: nolakoa den abiapuntuko egoera bere sarbide-gaitasuna baldintzatzen duten baliabideei dagokienez.
+
+Zer baliabide hartu behar dira kontuan?
+
+\• Dirua eta baliabide ekonomikoak: errenta, ondarea, soldata, pentsioak, kreditua eskuratzea.
+\• Denbora: denbora librea, ordaindu gabeko zaintza lanen zama.
+\• Espazioa: espazio publikorako sarbidea, mugikortasuna, segurtasuna.
+\• Enplegua: jarduera-tasa, kontratu-mota, bereizketa horizontala eta bertikala, soldata-arrakala.
+\• Hezkuntza eta informazioa: hezkuntza maila, etengabeko prestakuntza, eten digitala.
+\• Etxeko eta zaintzako lana: adingabeen, adinekoen eta mendekotasuna duten pertsonen zainketen banaketa.
+\• Etxebizitza: sarbidea, titulartasuna, etxegabetasuna.
+\• Osasuna: hautemandako osasuna, osasun-zerbitzuetarako sarbidea, osasun mentala.
+\• Garraioa: ibilgailu pribaturako sarbidea, garraio publikoaren erabilera, zainketen mugikortasuna.
+\• Aisia: erabilgarritasuna, jarduera-motak, kultura- eta kirol-partaidetza.
+
+Ez da beharrezkoa guztiak aztertzea \— identifikatu zeintzuk diren garrantzitsuak esparru zehatzerako.
+
+Zer galdera egin?
+
+Nork sortzen du eskubidea? Baldintza berdinetan daude? Nola banatzen da baliabideen erabilera? Nork du funts publikoak bereganatzeko aukera handiagoa (bai azken onuradunek, bai zerbitzua ematen dutenek)? Zer baliabide ditu eskura sexu bakoitzak? Zergatik? Hedabideek berdin errazten dute sarbidea?
+
+Noiz jotzen da eragin positibotzat?
+
+Antzemandako ezberdintasunak ezabatzea edo murriztea aurreikusten denean, baldin eta murrizketa horrek emakumeen autonomia handitzen badu eta baliabide garrantzitsuenei eragiten badie.`;
+const ORIENT_D4_EU = `Zer aztertzen da atal honetan?
+
+Dimentsio hori ez da aurreko hirurena bezalakoa. Haiek datuak aztertzen dituzten bitartean (zenbat pertsona, zer baliabide, nork erabakitzen duen), honek zergatiak aztertzen ditu. Aurreko hiru dimentsioetan hautemandako desberdintasunak zer faktore kultural, sinboliko eta baloratibok azaltzen dituzten identifikatu nahi du.
+
+Beste era batera esanda: presentziak, parte-hartzeak eta baliabideek desberdintasunak neurtzen dituzte; onarpenak azaltzen du nola sortzen eta mantentzen diren.
+
+Zer mekanismok sortzen dute desberdintasuna?
+
+1. Lanaren banaketa sexuala: produkzio-lanen (ordainduak, espazio publikoa) eta ugalketa-lanen (ordaindu gabeak, etxeko lanak eta zaintza-lanak) arteko banaketa desorekatua. Emakumeei esleitzen die zainketen ardura nagusia, haien denbora, enplegua, parte-hartzea eta autonomia mugatuz.
+
+2. Genero-estereotipoak: emakumeen eta gizonen berezkotasunari buruzko aldez aurreko ideiak. Esparru guztietan jarduten dute: kirola (zein kirol diren "emakumeenak"), enplegua (zein lanbide diren "emakumeenak"), parte-hartzea (nor den "liderra"), kultura (nor den "jeinu sortzailea").
+
+3. Begirada androzentrikoa eta genero itsutasuna: esperientzia maskulinoari erantzuten diona unibertsaltzat hartzea. Genero ikuspegirik gabeko arau bat ez da "neutroa": erabaki postuak bete dituztenen beharrak, ordutegiak, espazioaren erabilerak eta lehentasunak islatzen ditu, gehienak gizonezkoak.
+
+Zer egin behar da?
+
+Hiru mekanismo horiek arauaren esparru zehatzean nola eragiten duten aztertzea:
+\• Zer rol tradizional jokatzen dute? Arauak indartu edo zalantzan jartzen ditu?
+\• Zainketengatik denbora desberdina izatea kontuan hartzen da?
+\• Arauaren arabera, hartzaileak gizonezkoak dira (androzentrismoa)?
+\• Irudiek, hizkuntzak edo adibideek estereotipoak erreproduzitzen dituzte?
+\• Balorazio irizpideek zainketak zigortzen dituzten ibilbideak saritzen dituzte?
+\• Estereotipoak apurtzeko eta emakumeak ikusarazteko neurriak sartzen dira?
+
+Noiz jotzen da eragin positibotzat?
+
+Arauak desberdintasuna mantentzen duten arau sozialak gainditzen laguntzen duenean: estereotipoak zalantzan jartzen ditu, zaintza lana ikusarazten du, begirada androzentrikoarekin hausten du, emakumeen esperientziak eta ekarpenak aitortzen ditu.`;
+
+function updateExamples() {
+  ["d1","d2","d3","d4"].forEach(dk => {
+    const el = document.getElementById("example-"+dk);
+    if(el) {
+      const label = lang==="eu" ? "ADIBIDEA" : "EJEMPLO";
+      el.innerHTML = "<strong>"+label+":</strong> " + t("example_"+dk);
+    }
+  });
+}
+
+function updateOrientations() {
+  const map = {d1:lang==="eu"?ORIENT_D1_EU:ORIENT_D1, d2:lang==="eu"?ORIENT_D2_EU:ORIENT_D2, d3:lang==="eu"?ORIENT_D3_EU:ORIENT_D3, d4:lang==="eu"?ORIENT_D4_EU:ORIENT_D4};
+  for(const [k,v] of Object.entries(map)) {
+    const el = document.getElementById("orient-"+k);
+    if(el) el.textContent = v;
+  }
+}
+
+// ===== MEASURES =====
+const MEASURE_GROUPS_ES = {
+  A:{label:"Medidas para promover la incorporación de la perspectiva de género",options:["Mejora del conocimiento diferencial","Incorporación de la igualdad como principio","Uso no sexista del lenguaje","Participación de personas con formación en género","Igualdad como criterio en procesos","Otras"]},
+  B:{label:"Medidas para promover una participación equilibrada",options:["En tribunales de selección","En jurados","En órganos consultivos","En órganos directivos","Otras"]},
+  C:{label:"Medidas de acción positiva",options:["Para las mujeres","Para la implicación de los hombres","Otras"]},
+  D:{label:"Medidas neutras con impacto positivo",options:["Víctimas de violencia","Familias monomarentales","Personas cuidadoras","Otras"]},
+  E:{label:"Medidas por discriminación múltiple",options:["Edad","Nivel de renta","Orientación sexual","Discapacidad","Etnia","Origen nacional","Zona rural","Otras"]},
+  F:{label:"Medidas prohibitivas o sancionadoras",options:["Discriminación por sexo","Uso sexista del lenguaje","Otras"]},
+  G:{label:"Medidas complementarias",options:["Difusión","Seguimiento y evaluación","Estadísticas","Sensibilización y formación","Planes de igualdad","Estructuras o servicios","Otras"]}
+};
+const MEASURE_GROUPS_EU = {
+  A:{label:"Genero-ikuspegia txertatzeko neurriak",options:["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"]},
+  B:{label:"Partaidetza orekatua sustatzeko neurriak",options:["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"]},
+  C:{label:"Ekintza positiboko neurriak",options:["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"]},
+  D:{label:"Genero-eragin positibodun neurri neutroak",options:["Indarkeria-biktimak","Familia gurasobakarrak","Zaintzaileak","Beste batzuk"]},
+  E:{label:"Diskriminazio anitzagatiko neurriak",options:["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"]},
+  F:{label:"Debeku edo zehapen neurriak",options:["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"]},
+  G:{label:"Neurri osagarriak",options:["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]}
+};
+function getMG() { return lang==="eu" ? MEASURE_GROUPS_EU : MEASURE_GROUPS_ES; }
+
+const selectedMeasures = {};
+
+function buildMeasuresPanel(dimKey) {
+  const container = document.getElementById("measures-"+dimKey);
+  if(!container) return;
+  let html = "";
+  for(const [gk, gv] of Object.entries(getMG())) {
+    html += `<div style="margin-bottom:4px">
+      <button class="measure-group-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">${t("grupo")} ${gk}: ${gv.label} <span>▶</span></button>
+      <div class="measure-group-body">`;
+    gv.options.forEach((opt,oi) => {
+      const mkey = dimKey+"_"+gk+"_"+oi;
+      html += `<div style="margin-bottom:6px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer">
+        <input type="checkbox" onchange="toggleMeasure('${mkey}','${dimKey}','${gk}',${oi})" ${selectedMeasures[mkey]?"checked":""}>
+        <span>${opt}</span></label>
+        <div id="art-${mkey}" style="display:${selectedMeasures[mkey]?"block":"none"};margin:5px 0 0 24px">
+          <div style="font-size:11px;color:#9a93a6;margin-bottom:3px">${t("artHint")}</div>
+          <input type="text" style="width:100%;font-size:11.5px;padding:7px 9px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit" placeholder="${t("artPh")}" value="${(selectedMeasures[mkey]?.article||"").replace(/"/g,'&quot;')}" oninput="updateMeasureArt('${mkey}',this.value)">
+        </div></div>`;
+    });
+    html += `</div></div>`;
+  }
+  container.innerHTML = html;
+}
+
+function toggleMeasure(mkey,dim,group,optIdx) {
+  if(selectedMeasures[mkey]) { delete selectedMeasures[mkey]; }
+  else { selectedMeasures[mkey] = {dim,group,optIdx,article:""}; }
+  document.getElementById("art-"+mkey).style.display = selectedMeasures[mkey]?"block":"none";
+  checkCoherence();
+}
+function updateMeasureArt(mkey,val) { if(selectedMeasures[mkey]) selectedMeasures[mkey].article = val; }
+// Etiqueta de la medida en el idioma actual (a partir del grupo y el índice de opción)
+function measureLabel(m) {
+  const g = getMG()[m.group];
+  if(g && typeof m.optIdx === "number" && g.options[m.optIdx] != null) return g.options[m.optIdx];
+  return m.option || "";
+}
+
+// Avisos de coherencia por dimensión (diagnóstico ↔ medidas ↔ impacto)
+function checkCoherence() {
+  ["d1","d2","d3","d4"].forEach(dk => {
+    const box = document.getElementById("coh-"+dk);
+    if(!box) return;
+    const gap = document.querySelector(`input[name="gap-${dk}"]:checked`)?.value;
+    const prev = document.querySelector(`input[name="prev-${dk}"]:checked`)?.value;
+    const hasMeasures = Object.values(selectedMeasures).some(m => m.dim === dk);
+    let msg = "";
+    if(gap==="si" && !hasMeasures) msg = t("cohGapNoMed");
+    else if(hasMeasures && prev==="no") msg = t("cohMedNoImp");
+    else if(gap==="no" && hasMeasures) msg = t("cohNoGapMed");
+    box.innerHTML = msg ? `<div class="alert-yellow" style="margin-top:10px">⚠ ${msg}</div>` : "";
+  });
+}
+document.addEventListener("change", checkCoherence);
+
+// ===== MANDATES =====
+const TRANS_MANDATES_ES = [
+  {id:"A1",art:"Art. 3",short:"Principios generales de igualdad",detail:"La norma debe incorporar la igualdad de trato, perspectiva de género, acción positiva, eliminación de estereotipos, representación equilibrada."},
+  {id:"A2",art:"Art. 15",short:"Presupuestos con perspectiva de género",detail:"Los presupuestos deben integrar la perspectiva de género en su diseño."},
+  {id:"A3",art:"Art. 16",short:"Planificación para la igualdad",detail:"Aprobar periódicamente planes con objetivos, medidas, calendario y presupuesto."},
+  {id:"A4",art:"Art. 17",short:"Datos desagregados por sexo",detail:"Incluir variable sexo en estadísticas, encuestas y recogida de datos."},
+  {id:"A5",art:"Art. 18",short:"Formación del personal en igualdad",detail:"Formación básica, progresiva, permanente y obligatoria en igualdad."},
+  {id:"A6",art:"Art. 19.4",short:"Lenguaje inclusivo y no sexista",detail:"Uso no sexista de todo tipo de lenguaje en documentos y soportes."},
+  {id:"A7",art:"Art. 22",short:"Cláusulas en contratación pública",detail:"Criterios de adjudicación (mín. 5%), condiciones de ejecución, prohibiciones."},
+  {id:"A8",art:"Art. 23",short:"Cláusulas en subvenciones",detail:"Criterios de valoración de igualdad, prohibiciones, lenguaje no sexista."},
+  {id:"A9",art:"Art. 2.5",short:"Cláusulas en convenios",detail:"Cláusulas para la igualdad cuyo incumplimiento puede dar lugar a resolución."},
+  {id:"A10",art:"Art. 25",short:"PG en planes sectoriales",detail:"Diagnóstico con datos desagregados, objetivos de igualdad, medidas y seguimiento."},
+  {id:"A11",art:"Art. 3.10",short:"Representación equilibrada",detail:"Al menos 40% de cada sexo en órganos de más de cuatro miembros."},
+  {id:"A12",art:"Arts. 76-83",short:"Infracciones y sanciones",detail:"Régimen de infracciones por discriminación, lenguaje sexista o incumplimiento."}
+];
+const TRANS_MANDATES_EU = [
+  {id:"A1",art:"3. art.",short:"Berdintasunaren printzipio orokorrak",detail:"Arauak tratu-berdintasuna, genero-ikuspegia, ekintza positiboa, estereotipoen ezabapena, ordezkaritza orekatua sartu behar ditu."},
+  {id:"A2",art:"15. art.",short:"Genero-ikuspegidun aurrekontuak",detail:"Aurrekontuek genero-ikuspegia integratu behar dute haien diseinuan."},
+  {id:"A3",art:"16. art.",short:"Berdintasunerako plangintza",detail:"Aldian-aldian planak onartzea helburu, neurri, egutegi eta aurrekontuekin."},
+  {id:"A4",art:"17. art.",short:"Sexuaren arabera bereizitako datuak",detail:"Sexu-aldagaia sartzea estatistika, inkesta eta datu-bilketetan."},
+  {id:"A5",art:"18. art.",short:"Langilegoaren prestakuntza berdintasunean",detail:"Oinarrizko, progresibo, iraunkor eta nahitaezko prestakuntza berdintasunean."},
+  {id:"A6",art:"19.4 art.",short:"Hizkera inklusiboa eta ez-sexista",detail:"Hizkera ez-sexista erabiltzea dokumentu eta euskarri guztietan."},
+  {id:"A7",art:"22. art.",short:"Klausulak kontratazio publikoan",detail:"Adjudikazio-irizpideak (gut. %5), exekuzio-baldintzak, debekuak."},
+  {id:"A8",art:"23. art.",short:"Klausulak diru-laguntzetan",detail:"Berdintasun-balorazio irizpideak, debekuak, hizkera ez-sexista."},
+  {id:"A9",art:"2.5 art.",short:"Klausulak hitzarmenetan",detail:"Berdintasunerako klausulak, ez-betetzeak ebazpena ekar dezake."},
+  {id:"A10",art:"25. art.",short:"GI sektore-planetan",detail:"Datu bereizidun diagnostikoa, berdintasun-helburuak, neurriak eta jarraipena."},
+  {id:"A11",art:"3.10 art.",short:"Ordezkaritza orekatua",detail:"Sexu bakoitzaren gutxienez %40 lau kide baino gehiagoko organoetan."},
+  {id:"A12",art:"76-83 art.",short:"Arau-hausteak eta zehapenak",detail:"Diskriminazio, hizkera sexista edo ez-betetzeagatiko arau-hauste erregimena."}
+];
+const SECT_MANDATES_ES = [
+  {id:"B1",art:"Arts. 28-30",short:"Cultura, comunicación y publicidad"},
+  {id:"B2",art:"Arts. 31-36",short:"Educación y coeducación"},
+  {id:"B3",art:"Arts. 37-47",short:"Trabajo, empleo e igualdad retributiva"},
+  {id:"B4",art:"Arts. 48-49",short:"Derechos sociales e inclusión"},
+  {id:"B5",art:"Art. 50",short:"Territorio, urbanismo, vivienda y transporte"},
+  {id:"B6",art:"Arts. 51-53",short:"Conciliación y cuidados"},
+  {id:"B7",art:"Arts. 54-66",short:"Violencia machista"},
+  {id:"B8",art:"Arts. 26-27",short:"Participación sociopolítica"},
+  {id:"B9",art:"Arts. 67-75",short:"Sector privado"}
+];
+const SECT_MANDATES_EU = [
+  {id:"B1",art:"28-30 art.",short:"Kultura, komunikazioa eta publizitatea"},
+  {id:"B2",art:"31-36 art.",short:"Hezkuntza eta hezkidetzea"},
+  {id:"B3",art:"37-47 art.",short:"Lana, enplegua eta ordainsari-berdintasuna"},
+  {id:"B4",art:"48-49 art.",short:"Eskubide sozialak eta inklusioa"},
+  {id:"B5",art:"50. art.",short:"Lurraldea, hirigintza, etxebizitza eta garraioa"},
+  {id:"B6",art:"51-53 art.",short:"Kontziliazioa eta zainketak"},
+  {id:"B7",art:"54-66 art.",short:"Emakumeen aurkako indarkeria matxista"},
+  {id:"B8",art:"26-27 art.",short:"Partaidetza soziopolitikoa"},
+  {id:"B9",art:"67-75 art.",short:"Sektore pribatua"}
+];
+function getMandates() { return lang==="eu" ? {trans:TRANS_MANDATES_EU,sect:SECT_MANDATES_EU} : {trans:TRANS_MANDATES_ES,sect:SECT_MANDATES_ES}; }
+const TRANS_MANDATES = [
+  {id:"A1",art:"Art. 3",short:"Principios generales de igualdad",detail:"La norma debe incorporar la igualdad de trato, perspectiva de género, acción positiva, eliminación de estereotipos, representación equilibrada."},
+  {id:"A2",art:"Art. 15",short:"Presupuestos con perspectiva de género",detail:"Los presupuestos deben integrar la perspectiva de género en su diseño."},
+  {id:"A3",art:"Art. 16",short:"Planificación para la igualdad",detail:"Aprobar periódicamente planes con objetivos, medidas, calendario y presupuesto."},
+  {id:"A4",art:"Art. 17",short:"Datos desagregados por sexo",detail:"Incluir variable sexo en estadísticas, encuestas y recogida de datos."},
+  {id:"A5",art:"Art. 18",short:"Formación del personal en igualdad",detail:"Formación básica, progresiva, permanente y obligatoria en igualdad."},
+  {id:"A6",art:"Art. 19.4",short:"Lenguaje inclusivo y no sexista",detail:"Uso no sexista de todo tipo de lenguaje en documentos y soportes."},
+  {id:"A7",art:"Art. 22",short:"Cláusulas en contratación pública",detail:"Criterios de adjudicación (mín. 5%), condiciones de ejecución, prohibiciones."},
+  {id:"A8",art:"Art. 23",short:"Cláusulas en subvenciones",detail:"Criterios de valoración de igualdad, prohibiciones, lenguaje no sexista."},
+  {id:"A9",art:"Art. 2.5",short:"Cláusulas en convenios",detail:"Cláusulas para la igualdad cuyo incumplimiento puede dar lugar a resolución."},
+  {id:"A10",art:"Art. 25",short:"PG en planes sectoriales",detail:"Diagnóstico con datos desagregados, objetivos de igualdad, medidas y seguimiento."},
+  {id:"A11",art:"Art. 3.10",short:"Representación equilibrada",detail:"Al menos 40% de cada sexo en órganos de más de cuatro miembros."},
+  {id:"A12",art:"Arts. 76-83",short:"Infracciones y sanciones",detail:"Régimen de infracciones por discriminación, lenguaje sexista o incumplimiento."}
+];
+const SECT_MANDATES = [
+  {id:"B1",art:"Arts. 28-30",short:"Cultura, comunicación y publicidad"},
+  {id:"B2",art:"Arts. 31-36",short:"Educación y coeducación"},
+  {id:"B3",art:"Arts. 37-47",short:"Trabajo, empleo e igualdad retributiva"},
+  {id:"B4",art:"Arts. 48-49",short:"Derechos sociales e inclusión"},
+  {id:"B5",art:"Art. 50",short:"Territorio, urbanismo, vivienda y transporte"},
+  {id:"B6",art:"Arts. 51-53",short:"Conciliación y cuidados"},
+  {id:"B7",art:"Arts. 54-66",short:"Violencia machista"},
+  {id:"B8",art:"Arts. 26-27",short:"Participación sociopolítica"},
+  {id:"B9",art:"Arts. 67-75",short:"Sector privado"}
+];
+
+const checkedMandates = {};
+
+function buildMandates() {
+  const {trans,sect} = getMandates();
+  let htmlT = "";
+  trans.forEach(m => {
+    htmlT += `<div style="margin-bottom:6px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer">
+      <input type="checkbox" onchange="checkedMandates['${m.id}']=this.checked" ${checkedMandates[m.id]?"checked":""}>
+      <span><strong>${m.art}</strong> — ${m.short}</span></label>
+      ${m.detail?`<div class="collapsible" style="margin-left:24px" onclick="this.classList.toggle('open')"><button class="collapsible-header" style="font-size:11px;padding:6px 10px">${t("verContenido")} ▼</button><div class="collapsible-body" style="font-size:11px">${m.detail}</div></div>`:""}</div>`;
+  });
+  document.getElementById("mandates-trans").innerHTML = htmlT;
+
+  let htmlS = "";
+  sect.forEach(m => {
+    htmlS += `<div style="margin-bottom:6px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer">
+      <input type="checkbox" onchange="checkedMandates['${m.id}']=this.checked" ${checkedMandates[m.id]?"checked":""}>
+      <span><strong>${m.art}</strong> — ${m.short}</span></label></div>`;
+  });
+  document.getElementById("mandates-sect").innerHTML = htmlS;
+}
+
+// ===== SUMMARY =====
+// v3.0: esquema del estado de la evaluación (por dimensión + normativa)
+function dimStatus(dk) {
+  const v = id => document.getElementById(id)?.value || "";
+  const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  const diag = v("f-"+dk+"-diag").trim();
+  const gap = r("gap-"+dk);
+  const prev = r("prev-"+dk);
+  const nMed = Object.values(selectedMeasures).filter(m => m.dim === dk).length;
+  // Coherencia
+  let coh = {cls:"est-none", txt:"—"};
+  if(diag) {
+    if(gap==="si" && nMed===0) coh = {cls:"est-warn", txt:t("estRevisar")};
+    else if(nMed>0 && prev==="no") coh = {cls:"est-warn", txt:t("estRevisar")};
+    else coh = {cls:"est-ok", txt:t("estCoherente")};
+  }
+  return {
+    diag: diag ? {cls:"est-ok", txt:t("estRealizado")} : {cls:"est-warn", txt:t("estSinCompletar")},
+    brecha: gap==="si" ? {cls:"est-bad", txt:t("estConBrecha")} : (gap==="no" ? {cls:"est-ok", txt:t("estSinBrecha")} : {cls:"est-none", txt:"—"}),
+    medidas: nMed>0 ? {cls:"est-ok", txt:nMed+" "+t(nMed===1?"estMedidaN":"estMedidasN")} : {cls:"est-none", txt:"—"},
+    coh: coh
+  };
+}
+function buildEsquema() {
+  const box = document.getElementById("esquema-block");
+  if(!box) return;
+  const dimNames = {d1:t("repDim1"),d2:t("repDim2"),d3:t("repDim3"),d4:t("repDim4")};
+  let h = `<h3 data-t="esquemaTitle">${t("esquemaTitle")}</h3>`;
+  h += `<table class="esquema-tabla"><tr><th>${t("colDimension")}</th><th>${t("colDiag")}</th><th>${t("colBrecha")}</th><th>${t("colMedidas")}</th><th>${t("colCoherencia")}</th></tr>`;
+  ["d1","d2","d3","d4"].forEach(dk => {
+    const s = dimStatus(dk);
+    h += `<tr><td>${dimNames[dk]}</td><td class="est ${s.diag.cls}">${s.diag.txt}</td><td class="est ${s.brecha.cls}">${s.brecha.txt}</td><td class="est ${s.medidas.cls}">${s.medidas.txt}</td><td class="est ${s.coh.cls}">${s.coh.txt}</td></tr>`;
+  });
+  h += `</table>`;
+  // Normativa: incorporados vs pendientes
+  const M = getMandates();
+  const all = M.trans.concat(M.sect);
+  const inc = all.filter(m => checkedMandates[m.id]);
+  const pend = all.filter(m => !checkedMandates[m.id]);
+  const li = arr => arr.length ? "<ul>"+arr.map(m=>`<li><span class="art">${m.art}</span> — ${m.short}</li>`).join("")+"</ul>" : `<p class="muted">—</p>`;
+  h += `<h4 style="margin-top:18px">${t("esquemaNorm")}</h4><div class="norm-cols">
+    <div class="norm-col ok"><h5>✓ ${t("normIncorporados")} (${inc.length})</h5>${li(inc)}</div>
+    <div class="norm-col pend"><h5>✗ ${t("normPendientes")} (${pend.length})</h5>${li(pend)}</div>
+  </div>`;
+  box.innerHTML = h;
+}
+
+function buildSummary() {
+  const measures = Object.values(selectedMeasures);
+  let html = "";
+  if(measures.length === 0) {
+    html = `<div class="alert-red">${t("sinMedidas")}</div>`;
+  } else {
+    const byGroup = {};
+    measures.forEach(m => { if(!byGroup[m.group]) byGroup[m.group]=[]; byGroup[m.group].push(m); });
+    for(const [gk,gms] of Object.entries(byGroup)) {
+      html += `<h4>${t("grupo")} ${gk}: ${getMG()[gk].label}</h4>`;
+      gms.forEach(m => {
+        html += `<div style="padding:8px;background:var(--bg-lavender);border-radius:4px;margin-bottom:4px;font-size:12px"><strong>${measureLabel(m)}</strong>${m.article?` — ${m.article}`:""} <span style="color:var(--light-purple);margin-left:8px">(${m.dim.toUpperCase()})</span></div>`;
+      });
+    }
+  }
+  document.getElementById("summary-content").innerHTML = html;
+  // Alerts
+  let alerts = "";
+  ["d1","d2","d3","d4"].forEach(dk => {
+    const gap = document.querySelector(`input[name="gap-${dk}"]:checked`)?.value;
+    const prev = document.querySelector(`input[name="prev-${dk}"]:checked`)?.value;
+    const hasMeasures = measures.some(m => m.dim === dk);
+    if(gap==="si" && !hasMeasures) {
+      // Brecha detectada sin medidas (con prev="no", sin responder o "si")
+      if(prev==="si") alerts += `<div class="alert-yellow">🟡 ${dk.toUpperCase()}: ${t("alertPrevSinMed")}</div>`;
+      else alerts += `<div class="alert-red">🔴 ${dk.toUpperCase()}: ${t("alertBrechaSinMed")}</div>`;
+    }
+    if(hasMeasures && prev==="no") alerts += `<div class="alert-yellow">🟡 ${dk.toUpperCase()}: ${t("cohMedNoImp")}</div>`;
+  });
+  document.getElementById("summary-alerts").innerHTML = alerts ? `<h4>${t("alertasTitle")}</h4>${alerts}` : "";
+}
+
+// ===== EXCEL =====
+// v3.0: en el camino de exención no se puede descargar sin el visto bueno de igualdad
+function canDownload() {
+  if(isExempt && !exemptDocName) { alert(t("gateExentoDL")); goTo("3"); return false; }
+  return true;
+}
+
+function generateExcel() {
+  if(!canDownload()) return;
+  if(typeof XLSX === "undefined") { alert("Para descargar el Excel se necesita conexión a internet (se carga una librería externa). El Word y el PDF funcionan sin conexión."); return; }
+  const wb = XLSX.utils.book_new();
+  const v = id => document.getElementById(id)?.value || "";
+  const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+
+  // La 1ª columna de valor es el código estable (lo lee la herramienta de verificación);
+  // la 2ª columna es la etiqueta legible en el idioma actual (para lectura humana).
+  const ws1 = XLSX.utils.aoa_to_sheet([
+    ["DATOS"],[],["Denominación",v("f-denom")],["Área",v("f-area")],["Responsable",v("f-resp")],
+    ["Objetivos",v("f-obj")],["Objetivos igualdad",v("f-obj-eq")],["Presupuesto",v("f-budget")],
+    ["Momento",r("timing"),codeLabel("timing",r("timing"))],[],["VERIFICACIÓN"],["Instrumento",r("instr"),codeLabel("instr",r("instr"))],["Exención",r("exempt"),codeLabel("exempt",r("exempt"))||codeLabel("acttype",r("acttype"))],
+    ["Tipo norma",r("normcat"),codeLabel("normcat",r("normcat"))],["Denominación norma",v("f-normname")]
+  ]);
+  ws1["!cols"]=[{wch:20},{wch:22},{wch:50}];
+  XLSX.utils.book_append_sheet(wb,ws1,"Datos");
+
+  const dimNames = {d1:"Presencia",d2:"Participación",d3:"Recursos",d4:"Reconocimiento"};
+  const dimRows = [["DIMENSIONES"],[],["Dimensión","Diagnóstico","Brecha","Contribuye","Impacto previsto"]];
+  ["d1","d2","d3","d4"].forEach(dk => {
+    dimRows.push([dimNames[dk],v("f-"+dk+"-diag"),r("gap-"+dk),r("prev-"+dk),v("f-"+dk+"-expl")]);
+  });
+  const ws2 = XLSX.utils.aoa_to_sheet(dimRows);
+  ws2["!cols"]=[{wch:15},{wch:50},{wch:10},{wch:10},{wch:50}];
+  XLSX.utils.book_append_sheet(wb,ws2,"Dimensiones");
+
+  const medRows = [["MEDIDAS"],[],["Grupo","Medida","Artículo","Dimensión"]];
+  Object.values(selectedMeasures).forEach(m => { medRows.push([m.group,measureLabel(m),m.article,m.dim]); });
+  if(Object.keys(selectedMeasures).length===0) medRows.push(["","Sin medidas","",""]);
+  const ws3 = XLSX.utils.aoa_to_sheet(medRows);
+  ws3["!cols"]=[{wch:10},{wch:40},{wch:40},{wch:12}];
+  XLSX.utils.book_append_sheet(wb,ws3,"Medidas");
+
+  // Normativa sheet
+  const normRows = [["MANDATOS NORMATIVOS INCORPORADOS"],[],["Tipo","ID","Artículo","Mandato","Incorporado"]];
+  const MX = getMandates();
+  MX.trans.forEach(m => {
+    normRows.push(["Transversal", m.id, m.art, m.short, checkedMandates[m.id] ? "Sí" : "No"]);
+  });
+  MX.sect.forEach(m => {
+    normRows.push(["Sectorial", m.id, m.art, m.short, checkedMandates[m.id] ? "Sí" : "No"]);
+  });
+  normRows.push([]);
+  normRows.push(["Explicación cumplimiento", v("f-legal-expl")]);
+  const ws4 = XLSX.utils.aoa_to_sheet(normRows);
+  ws4["!cols"]=[{wch:12},{wch:6},{wch:16},{wch:45},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws4,"Normativa");
+
+  // Resultado sheet
+  const ws5 = XLSX.utils.aoa_to_sheet([["RESULTADO"],[],["Valoración",r("result"),codeLabel("result",r("result"))],["Justificación",v("f-result-just")],["Firmante",v("f-signatory")]]);
+  ws5["!cols"]=[{wch:15},{wch:22},{wch:60}];
+  XLSX.utils.book_append_sheet(wb,ws5,"Resultado");
+
+  XLSX.writeFile(wb, "EPIG_"+(v("f-denom")||"informe").substring(0,20).replace(/[^a-zA-Z0-9]/g,"_")+".xlsx");
+}
+
+// Convierte los códigos internos en etiquetas legibles en el idioma actual
+function codeLabel(kind, code) {
+  if(!code) return "";
+  const maps = {
+    exempt:{org:"exempt1",refund:"exempt2",modif:"exempt3",sinrel:"exempt4",NO:"noExempt"},
+    normcat:{ord:"catOrdenanza",reg:"catReglamento",pres:"catPresup",urb:"catUrban",plan:"catPlan",subv:"catSubv",modif:"catModif",otro:"catOtro"},
+    timing:{t1:"timing1",t2:"timing2",t3:"timing3",t4:"timing4"},
+    instr:{norma:"norma",acto:"actoAdmin"},
+    acttype:{empleo:"actEmpleo",traslado:"actTraslado",otro:"actOtro"},
+    result:{POS:"resPos",NEG_O:"resNegO",NEG_A:"resNegA"}
+  };
+  const key = maps[kind] && maps[kind][code];
+  return key ? t(key) : code;
+}
+
+// ===== INFORME (PDF/Word) =====
+function buildReportHTML(forWord) {
+  const v = id => document.getElementById(id)?.value || "";
+  const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  const dimNames = {d1:t("repDim1"),d2:t("repDim2"),d3:t("repDim3"),d4:t("repDim4")};
+  const isExempt = (r("exempt") && r("exempt") !== "NO") || r("acttype") === "otro";
+
+  let h = "";
+  if(forWord) {
+    h += `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>`;
+    h += `<head><meta charset="utf-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->`;
+  } else {
+    h += `<!DOCTYPE html><html><head><meta charset="utf-8">`;
+  }
+  h += `<title>${t("repInforme")} — ${v("f-denom")}</title>
+    <style>body{font-family:'Century Gothic','Segoe UI',sans-serif;font-size:10.5pt;color:#2D2D2D;margin:0;line-height:1.65}
+    h1{color:#7B2D8E;font-size:16pt;border-bottom:2px solid #7B2D8E;padding-bottom:6px;margin-top:0}
+    h2{color:#7B2D8E;font-size:13pt;margin-top:26px;border-bottom:1px solid #D9B3E3;padding-bottom:4px;page-break-after:avoid}
+    h3{color:#C62270;font-size:11pt;margin-top:16px;page-break-after:avoid}
+    .hdr{background:linear-gradient(135deg,#7B2D8E,#C62270,#D85A30);padding:20px 28px;color:#fff;margin:0 0 20px 0}
+    .hdr h1{color:#fff;border:none;font-size:16pt;margin:0}.hdr p{opacity:0.9;font-size:9pt;margin:4px 0 0}
+    .f{margin:6px 0}.lb{font-weight:bold;color:#555}
+    .dim-section{margin:16px 0;padding:14px;background:#fafafa;border-left:3px solid #D9B3E3;border-radius:4px}
+    table{border-collapse:collapse;width:100%;margin:10px 0;page-break-inside:avoid}td,th{border:1px solid #D9B3E3;padding:6px 10px;text-align:left;font-size:9.5pt;vertical-align:top}
+    th{background:#F5F0F7;color:#7B2D8E;font-weight:bold}
+    .hdrband td{border:none;padding:18px 22px}
+    .ok{color:#2f855a;font-weight:bold}.warn{color:#b7791f;font-weight:bold}.bad{color:#c0392b;font-weight:bold}.na{color:#777}
+    .ft{border-top:1px solid #D9B3E3;padding:12px 0;margin-top:30px;font-size:8pt;color:#555;text-align:center}
+    ${forWord ? `@page Section1{size:21.0cm 29.7cm;margin:4.0cm 2.0cm 2.0cm 2.0cm;mso-header-margin:1.2cm;mso-footer-margin:1.0cm;mso-header:h1;mso-footer:f1;mso-paper-source:0}
+    div.Section1{page:Section1}
+    p.MsoHeader{margin:0 0 6pt 0;padding:0 0 6pt 0;border-bottom:1pt solid #D9B3E3;text-align:left}
+    p.MsoFooter{margin:0;font-size:8pt;color:#555;font-family:'Century Gothic',sans-serif}` : `@page{size:A4;margin:12mm 16mm 16mm 16mm}
+    .rep-wrap{width:100%;border-collapse:collapse;margin:0}
+    .rep-wrap>thead>tr>td,.rep-wrap>tbody>tr>td{border:none;padding:0;background:none;font-size:10.5pt}
+    .rep-head-cell{padding:0 0 7mm 0 !important}
+    .rep-head-cell img{height:21mm;width:auto;max-width:70mm;object-fit:contain;object-position:left center;display:block}`}
+    </style></head><body>`;
+
+  if(forWord) {
+    h += `<div class="Section1">`;
+    // Banda de color a modo de portada (Word no admite degradados: se usa color sólido de marca)
+    h += `<table class="hdrband" cellspacing="0" cellpadding="0" style="width:100%;margin:0 0 20px 0"><tr>`;
+    h += `<td bgcolor="#7B2D8E" style="background:#7B2D8E;border:none;padding:18px 22px">`;
+    h += `<span style="color:#ffffff;font-size:16pt;font-weight:bold;font-family:'Century Gothic',sans-serif">${t("repTitulo")}</span><br>`;
+    h += `<span style="color:#F5F0F7;font-size:10pt">${v("f-denom")}</span>`;
+    h += `</td></tr></table>`;
+  } else {
+    // Encabezado repetido en cada página: <thead> de una tabla envolvente.
+    // Así el logo NO se superpone al texto (empuja el contenido hacia abajo).
+    h += `<table class="rep-wrap"><thead><tr><td class="${entityLogo?"rep-head-cell":""}">${entityLogo?`<img src="${entityLogo}">`:""}</td></tr></thead><tbody><tr><td>`;
+    h += `<div class="hdr"><h1>${t("repTitulo")}</h1><p>${v("f-denom")}</p></div>`;
+  }
+
+  // Numeración consecutiva automática de apartados
+  let n = 0;
+  h += `<h2>${++n}. ${t("repDatos")}</h2>`;
+  h += `<div class="f"><span class="lb">${t("repDenom")}</span> ${v("f-denom")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repArea")}</span> ${v("f-area")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repResp")}</span> ${v("f-resp")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repObj")}</span><br>${v("f-obj").replace(/\n/g,"<br>")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repObjEq")}</span><br>${v("f-obj-eq").replace(/\n/g,"<br>") || "<em>"+t("repNoIdent")+"</em>"}</div>`;
+  h += `<div class="f"><span class="lb">${t("repPres")}</span> ${v("f-budget") ? v("f-budget")+" €" : t("repNoConsig")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repTipoNorma")}</span> ${codeLabel("normcat", r("normcat")) || t("repNoInd")}${v("f-normname") ? " — "+v("f-normname") : ""}</div>`;
+
+  if(isExempt) {
+    h += `<h2>${++n}. ${t("repExenc")}</h2>`;
+    h += `<div class="f"><span class="lb">${t("repMotivo")}</span> ${codeLabel("exempt", r("exempt")) || codeLabel("acttype", r("acttype"))}</div>`;
+    h += `<div class="f"><span class="lb">${t("repVistoBueno")}</span> ${exemptDocName ? exemptDocName + " ("+t("repConsta")+")" : "<em>"+t("repNoConsta")+"</em>"}</div>`;
+    if(v("f-exempt-just")) h += `<div class="f"><span class="lb">${t("repObs")}</span><br>${v("f-exempt-just").replace(/\n/g,"<br>")}</div>`;
+    h += `<div class="f" style="background:#F5F0F7;padding:10px;border-radius:4px;border-left:3px solid #7B2D8E;font-size:9.5pt"><strong>${t("repNota")}</strong> ${t("repNotaEx")}</div>`;
+  } else {
+    // Dimensiones
+    h += `<h2>${++n}. ${t("repAnalisis")}</h2>`;
+    ["d1","d2","d3","d4"].forEach(dk => {
+      const diag = v("f-"+dk+"-diag");
+      const gap = r("gap-"+dk);
+      const prev = r("prev-"+dk);
+      const expl = v("f-"+dk+"-expl");
+      const dimMeasures = Object.values(selectedMeasures).filter(m => m.dim === dk);
+      h += `<h3>${dimNames[dk]}</h3>`;
+      h += `<div class="dim-section">`;
+      h += `<div class="f"><span class="lb">${t("repDiag")}</span><br>${diag.replace(/\n/g,"<br>") || "<em>"+t("repNoCumpl")+"</em>"}</div>`;
+      h += `<table><tr><th>${t("repBrechaQ")}</th><th>${t("repContribQ")}</th></tr><tr><td>${gap==="si"?t("si"):gap==="no"?t("no"):"—"}</td><td>${prev==="si"?t("si"):prev==="no"?t("no"):"—"}</td></tr></table>`;
+      h += `<div class="f"><span class="lb">${t("repImpacto")}</span><br>${expl.replace(/\n/g,"<br>") || "<em>"+t("repNoCumpl")+"</em>"}</div>`;
+      if(dimMeasures.length > 0) {
+        h += `<table><tr><th>${t("repGrupo")}</th><th>${t("repMedida")}</th><th>${t("repArticulo")}</th></tr>`;
+        dimMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${m.article||""}</td></tr>`; });
+        h += `</table>`;
+      }
+      h += `</div>`;
+    });
+
+    // Cuadro resumen de coherencias e incoherencias (mismo esquema que la pantalla de resultado)
+    h += `<h2>${++n}. ${t("esquemaTitle")}</h2>`;
+    const cmap = {"est-ok":"ok","est-warn":"warn","est-bad":"bad","est-none":"na"};
+    h += `<table><tr><th>${t("colDimension")}</th><th>${t("colDiag")}</th><th>${t("colBrecha")}</th><th>${t("colMedidas")}</th><th>${t("colCoherencia")}</th></tr>`;
+    ["d1","d2","d3","d4"].forEach(dk => {
+      const s = dimStatus(dk);
+      h += `<tr><td>${dimNames[dk]}</td>`
+         + `<td class="${cmap[s.diag.cls]}">${s.diag.txt}</td>`
+         + `<td class="${cmap[s.brecha.cls]}">${s.brecha.txt}</td>`
+         + `<td class="${cmap[s.medidas.cls]}">${s.medidas.txt}</td>`
+         + `<td class="${cmap[s.coh.cls]}">${s.coh.txt}</td></tr>`;
+    });
+    h += `</table>`;
+
+    // Mandatos normativos (idioma actual)
+    h += `<h2>${++n}. ${t("repMandatos")}</h2>`;
+    const M = getMandates();
+    const checkedTrans = M.trans.filter(m => checkedMandates[m.id]);
+    const checkedSect = M.sect.filter(m => checkedMandates[m.id]);
+    if(checkedTrans.length > 0 || checkedSect.length > 0) {
+      h += `<table><tr><th>${t("repTipoCol")}</th><th>${t("repArticulo")}</th><th>${t("repMandato")}</th></tr>`;
+      checkedTrans.forEach(m => { h += `<tr><td>${t("repTransversal")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
+      checkedSect.forEach(m => { h += `<tr><td>${t("repSectorial")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
+      h += `</table>`;
+    } else {
+      h += `<p><em>${t("repNoMand")}</em></p>`;
+    }
+    // Mandatos pendientes de incorporar (lo no cumplido)
+    const pendTrans = M.trans.filter(m => !checkedMandates[m.id]);
+    const pendSect = M.sect.filter(m => !checkedMandates[m.id]);
+    if(pendTrans.length > 0 || pendSect.length > 0) {
+      h += `<div class="f" style="margin-top:8px"><span class="lb">${t("repPendientes")}:</span></div>`;
+      h += `<table><tr><th>${t("repTipoCol")}</th><th>${t("repArticulo")}</th><th>${t("repMandato")}</th></tr>`;
+      pendTrans.forEach(m => { h += `<tr><td>${t("repTransversal")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
+      pendSect.forEach(m => { h += `<tr><td>${t("repSectorial")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
+      h += `</table>`;
+    }
+    const legalExpl = v("f-legal-expl");
+    if(legalExpl) h += `<div class="f"><span class="lb">${t("repCumpl")}</span><br>${legalExpl.replace(/\n/g,"<br>")}</div>`;
+
+    // Resumen de medidas
+    const allMeasures = Object.values(selectedMeasures);
+    if(allMeasures.length > 0) {
+      h += `<h2>${++n}. ${t("repResumenMed")}</h2>`;
+      h += `<table><tr><th>${t("repGrupo")}</th><th>${t("repMedida")}</th><th>${t("repArticulo")}</th><th>${t("repDimension")}</th></tr>`;
+      allMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${m.article||""}</td><td>${m.dim.toUpperCase()}</td></tr>`; });
+      h += `</table>`;
+    }
+  }
+
+  // Resultado
+  h += `<h2>${++n}. ${t("repResultado")}</h2>`;
+  h += `<div class="f" style="padding:12px;border:2px solid ${r("result")==="POS"?"#38a169":"#e53e3e"};border-radius:6px;font-weight:bold;font-size:12pt;color:${r("result")==="POS"?"#38a169":"#e53e3e"}">${codeLabel("result", r("result")) || t("repSinValorar")}</div>`;
+  h += `<div class="f"><span class="lb">${t("repJustResult")}</span><br>${v("f-result-just").replace(/\n/g,"<br>") || "<em>"+t("repNoJust")+"</em>"}</div>`;
+  h += `<div class="f" style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><span class="lb">${t("repFirmante")}</span> ${v("f-signatory") || ""}</div>`;
+  h += `<div class="ft">${t("footerText")}</div>`;
+  if(forWord) {
+    // Encabezado (logo, esquina superior izquierda) y pie (nº de página) repetidos en TODAS las páginas.
+    // Word respeta el atributo height mejor que el CSS: se fija para que no salga a tamaño original.
+    h += `<div style='mso-element:header' id=h1><p class=MsoHeader>${entityLogo?`<img src="${entityLogo}" height=60 style='height:60px;vertical-align:middle'>`:"&nbsp;"}</p></div>`;
+    h += `<div style='mso-element:footer' id=f1><p class=MsoFooter style='text-align:right'><span style='mso-field-code:" PAGE "'></span></p></div>`;
+    h += `</div>`;
+  } else {
+    h += `</td></tr></tbody></table>`;
+  }
+  h += `</body></html>`;
+  return h;
+}
+
+function downloadFile(content, filename, mimeType) {
+  try {
+    const blob = new Blob([content], {type: mimeType});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    // Revocar con retraso: hacerlo de inmediato puede cancelar la descarga en algunos navegadores
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    return true;
+  } catch(e) { console.error("downloadFile:", e); alert("No se ha podido generar la descarga: " + e.message); return false; }
+}
+
+function getFileStem() {
+  const v = id => document.getElementById(id)?.value || "";
+  return "EPIG_"+(v("f-denom")||"informe").substring(0,25).replace(/[^a-zA-ZáéíóúñÁÉÍÓÚÑ0-9 ]/g,"").replace(/ /g,"_");
+}
+
+// PDF mediante impresión del navegador (Guardar como PDF). Funciona sin conexión y en archivos locales.
+function generatePDF() {
+  if(!canDownload()) return;
+  try {
+    const content = buildReportHTML(false);
+    const w = window.open("", "_blank");
+    if(!w) { alert("El navegador ha bloqueado la ventana del informe. Permita las ventanas emergentes para este archivo, o use «Descargar Word»."); return; }
+    w.document.open(); w.document.write(content); w.document.close();
+    let printed = false;
+    const doPrint = () => { if(printed) return; printed = true; try { w.focus(); w.print(); } catch(e){} };
+    w.onload = doPrint;
+    setTimeout(doPrint, 700);
+  } catch(e) { console.error("generatePDF:", e); alert("No se ha podido generar el PDF: " + e.message); }
+}
+
+function generateWord() {
+  if(!canDownload()) return;
+  try { downloadFile(buildReportHTML(true), getFileStem()+".doc", "application/msword"); }
+  catch(e) { console.error("generateWord:", e); alert("No se ha podido generar el Word: " + e.message); }
+}
+
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", function() {
+  updateOrientations();
+  ["d1","d2","d3","d4"].forEach(buildMeasuresPanel);
+  buildMandates();
+  updateExamples();
+  updateNav();
+  checkCoherence();
+  // Si hay un borrador guardado, ofrecer continuar (no se restaura sin preguntar)
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if(saved) { pendingDraft = JSON.parse(saved); document.getElementById("restore-banner").style.display = "flex"; }
+  } catch(e) { console.log("Init restore error:", e); }
+});
+
+
+// === AUTOSAVE & LOAD ===
+const SAVE_KEY = "epig_autosave_v3";
+
+function buildStateObj() {
+  const state = { fields:{}, radios:{}, measures:selectedMeasures, mandates:checkedMandates, section:currentSection, lang:lang, entityLogo:entityLogo, exemptDocName:exemptDocName };
+  document.querySelectorAll("input[type=text], input[type=number], textarea").forEach(el => {
+    if(el.id) state.fields[el.id] = el.value;
+  });
+  document.querySelectorAll("input[type=radio]:checked").forEach(el => {
+    if(el.name) state.radios[el.name] = el.value;
+  });
+  return state;
+}
+
+function applyState(state) {
+  if(!state) return;
+  if(state.fields) {
+    for(const [id, val] of Object.entries(state.fields)) {
+      const el = document.getElementById(id);
+      if(el) el.value = val;
+    }
+  }
+  if(state.radios) {
+    for(const [name, val] of Object.entries(state.radios)) {
+      const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+      if(el) { el.checked = true; el.dispatchEvent(new Event("change")); }
+    }
+  }
+  // Medidas y mandatos son la fuente de verdad: se reconstruyen los paneles
+  if(state.measures) { Object.keys(selectedMeasures).forEach(k=>delete selectedMeasures[k]); Object.assign(selectedMeasures, state.measures); }
+  if(state.mandates) { Object.keys(checkedMandates).forEach(k=>delete checkedMandates[k]); Object.assign(checkedMandates, state.mandates); }
+  ["d1","d2","d3","d4"].forEach(buildMeasuresPanel);
+  buildMandates();
+  // Reevaluar el camino (exento / evaluación) según la rama activa, en el orden correcto
+  const instr = document.querySelector('input[name="instr"]:checked');
+  if(instr) {
+    instr.dispatchEvent(new Event("change"));
+    const ex = document.querySelector('input[name="exempt"]:checked');
+    const act = document.querySelector('input[name="acttype"]:checked');
+    if(instr.value==="norma" && ex) ex.dispatchEvent(new Event("change"));
+    if(instr.value==="acto" && act) act.dispatchEvent(new Event("change"));
+  }
+  // v3.0: restaurar logo y visto bueno (los inputs file no se pueden repoblar; guardamos nombre/imagen)
+  entityLogo = state.entityLogo || "";
+  exemptDocName = state.exemptDocName || "";
+  refreshUploads();
+  if(state.section) { goTo(state.section); }
+}
+
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(buildStateObj())); } catch(e) { console.log("Autosave error:", e); }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if(!saved) return;
+    applyState(JSON.parse(saved));
+  } catch(e) { console.log("Load error:", e); }
+}
+
+function clearSavedState() {
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+}
+
+// === AVISO DE BORRADOR SIN TERMINAR ===
+let pendingDraft = null;
+function continueRestore() {
+  const b = document.getElementById("restore-banner");
+  if(b) b.style.display = "none";
+  if(!pendingDraft) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(pendingDraft));
+    if(pendingDraft.lang) setLang(pendingDraft.lang);  // fija idioma (ya no restaura)
+    applyState(pendingDraft);                          // restaura los datos
+  } catch(e) { console.log("Restore error:", e); }
+}
+function discardDraft() {
+  const b = document.getElementById("restore-banner");
+  if(b) b.style.display = "none";
+  pendingDraft = null;
+  try { localStorage.removeItem(SAVE_KEY); } catch(e) {}
+}
+
+// === GUARDAR / CARGAR BORRADOR COMO ARCHIVO (.json) ===
+function exportDraft() {
+  try {
+    const stem = (typeof getFileStem==="function") ? getFileStem() : "EPIG";
+    downloadFile(JSON.stringify(buildStateObj(), null, 1), stem + "_borrador.json", "application/json");
+  } catch(e) { console.log("Export draft error:", e); }
+}
+
+function loadDraftFile(input) {
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const st = JSON.parse(e.target.result);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+      location.reload();
+    } catch(err) { alert(t("draftError")); }
+  };
+  reader.readAsText(f);
+  input.value = "";
+}
+
+// Auto-save on any input change
+document.addEventListener("input", () => setTimeout(saveState, 500));
+document.addEventListener("change", () => setTimeout(saveState, 500));
+
+</script>
+</body>
+</html>
