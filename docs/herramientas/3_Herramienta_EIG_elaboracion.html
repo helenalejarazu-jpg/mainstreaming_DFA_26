@@ -135,7 +135,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
 .norm-cols { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
 .norm-col { flex:1; min-width:230px; border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; }
 .norm-col h5 { font-family:'Comfortaa',sans-serif; font-size:12.5px; margin-bottom:8px; }
-.norm-col.ok h5 { color:#2f855a; } .norm-col.pend h5 { color:#c0392b; }
+.norm-col.ok h5 { color:#2f855a; } .norm-col.pend h5 { color:#c0392b; } .norm-col.nomarc { flex-basis:100%; } .norm-col.nomarc h5 { color:var(--dark); }
 .norm-col ul { list-style:none; margin:0; padding:0; }
 .norm-col li { font-size:11.5px; padding:3px 0; color:var(--dark); border-bottom:1px dashed var(--border); }
 .norm-col li:last-child { border-bottom:none; }
@@ -170,7 +170,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
 <div class="nav" id="nav-bar"></div>
 
 <div id="restore-banner" style="display:none">
-  <span data-t="restoreMsg">📂 Tienes un borrador sin terminar. ¿Quieres continuar donde lo dejaste?</span>
+  <span data-t="restoreMsg">📂 Tiene un borrador sin terminar. ¿Quiere continuar donde lo dejó?</span>
   <span class="rb-actions">
     <button class="btn btn-primary" style="padding:7px 18px;font-size:13px" onclick="continueRestore()" data-t="continuar">Continuar</button>
     <button class="btn btn-secondary" style="padding:7px 18px;font-size:13px" onclick="discardDraft()" data-t="descartar">Empezar de nuevo</button>
@@ -437,7 +437,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
     <button class="btn btn-secondary" onclick="goTo(isExempt?'3':'eval')" data-t="anterior">← Anterior</button>
     <button class="btn btn-dark" onclick="generateExcel()" data-t="descargarExcel">📊 Descargar Excel</button>
     <button class="btn btn-primary" onclick="generatePDF()" data-t="descargarPDF">📄 Descargar PDF</button>
-    <button class="btn" style="background:#2b579a;color:#fff" onclick="generateWord()">📝 Descargar Word</button>
+    <button class="btn" style="background:#2b579a;color:#fff" onclick="generateWord()" data-t="descargarWord">📝 Descargar Word</button>
   </div>
 </div>
 </div>
@@ -447,7 +447,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
     <img src="data:image/png;base64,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" alt="Red Kuorum" style="height:32px">
   </div>
   <p data-t="footerText">Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.</p>
-  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">Versión 3.0 · julio 2026 — esquema de resultado · visto bueno de exención · logo de entidad · aviso de envío a igualdad</p>
+  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em" data-t="version">Versión 3.1 · diciembre 2026</p>
 </div>
 </div>
 <script>
@@ -455,10 +455,18 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
 // ===== TRANSLATIONS =====
 const T = {
   es: {
+    normNoMarcados:"Temas no marcados: comprobar si afectan a esta norma",
+    errWord:"No se ha podido generar el Word: ",
+    errPDF:"No se ha podido generar el PDF: ",
+    errDescarga:"No se ha podido generar la descarga: ",
+    errPopup:"El navegador ha bloqueado la ventana del informe. Permita las ventanas emergentes para este archivo, o use «Descargar Word».",
+    errXlsx:"Para descargar el Excel se necesita conexión a internet (se carga una librería externa). El Word y el PDF funcionan sin conexión.",
+    version:"Versión 3.1 · diciembre 2026",
+    descargarWord:"📝 Descargar Word",
     title:"Herramienta para la elaboración de informes de evaluación previa de impacto de género",subtitle:"Entidades locales del Territorio Histórico de Álava",
     navDatos:"Datos",navVerif:"Verificación",navDatosVerif:"Datos y verificación",navExencion:"Exención",navEval:"Evaluación",navPresencia:"Presencia",navParticipacion:"Participación",navRecursos:"Recursos",navReconocimiento:"Reconocimiento",navNormativa:"Normativa",navResumen:"Resumen",navResultado:"Resultado",
     evalTitle:"Evaluación del impacto de género",evalIntro:"Despliegue cada dimensión y cumpliméntela siguiendo la secuencia diagnóstico → medidas → impacto.",verOrient:"Orientaciones",
-    autosaveOn:"💾 Se guarda automáticamente en este navegador",guardarBorrador:"⬇ Guardar borrador (archivo)",cargarBorrador:"⬆ Cargar borrador",empezarNuevo:"🗑 Empezar de nuevo",confirmClear:"¿Seguro que quiere borrar todo y empezar de nuevo? Se perderá lo no descargado.",draftError:"No se ha podido leer el archivo de borrador.",restoreMsg:"📂 Tienes un borrador sin terminar. ¿Quieres continuar donde lo dejaste?",continuar:"Continuar",descartar:"Empezar de nuevo",
+    autosaveOn:"💾 Se guarda automáticamente en este navegador",guardarBorrador:"⬇ Guardar borrador (archivo)",cargarBorrador:"⬆ Cargar borrador",empezarNuevo:"🗑 Empezar de nuevo",confirmClear:"¿Seguro que quiere borrar todo y empezar de nuevo? Se perderá lo no descargado.",draftError:"No se ha podido leer el archivo de borrador.",restoreMsg:"📂 Tiene un borrador sin terminar. ¿Quiere continuar donde lo dejó?",continuar:"Continuar",descartar:"Empezar de nuevo",
     siguiente:"Siguiente →",anterior:"← Anterior",descargarExcel:"📊 Descargar Excel",descargarPDF:"📄 Descargar informe (imprimir a PDF)",
     datosTitle:"Datos del proyecto",verifTitle:"Verificación de aplicabilidad",exencionTitle:"Informe de exención",resultadoTitle:"Resultado final",
     q1:"1. Denominación del proyecto normativo o acto administrativo",q2:"2. Área o departamento que lo promueve",q3:"3. Persona responsable (nombre y cargo)",q4:"4. Objetivos del proyecto",q5:"5. Objetivos relacionados con la igualdad",q6:"6. Consignación presupuestaria (€)",q7:"7. Momento procedimental",
@@ -475,7 +483,7 @@ const T = {
     flowDiag:"Diagnóstico",flowMed:"Medidas",flowPrev:"Impacto",paso1:"Diagnóstico de la situación",paso2:"Medidas",paso3:"Previsión de impacto",
     brechaHint:"A partir del análisis anterior, indique si existe una brecha o desigualdad de género.",medHint:"A la luz de la brecha detectada, seleccione las medidas que la norma incorpora o debería incorporar. Para cada una, indique el artículo donde se recoge.",prevHint:"Valore ahora el impacto previsto de la norma, a la luz de las medidas seleccionadas.",
     artHint:"Indique solo dónde se recoge en la norma (artículo y/o página). No es necesario reescribir la medida.",artPh:"Ej.: art. 12 · pág. 4",
-    cohGapNoMed:"Has detectado una brecha pero no has identificado ninguna medida en esta dimensión. Revisa la coherencia entre diagnóstico y medidas.",cohMedNoImp:"Has identificado medidas pero indicas que la norma no contribuirá a reducir las desigualdades. Revisa la coherencia entre medidas e impacto.",cohNoGapMed:"Has identificado medidas sin haber detectado brecha. Si no hay desigualdad, valora si las medidas son necesarias.",
+    cohGapNoMed:"Ha detectado una brecha pero no ha identificado ninguna medida en esta dimensión. Revise la coherencia entre diagnóstico y medidas.",cohMedNoImp:"Ha identificado medidas pero indica que la norma no contribuirá a reducir las desigualdades. Revise la coherencia entre medidas e impacto.",cohNoGapMed:"Ha identificado medidas sin haber detectado brecha. Si no hay desigualdad, valore si las medidas son necesarias.",
     phDenom:"Nombre completo de la norma o acto",phArea:"Ej: Urbanismo, Servicios Sociales...",phObj:"Describa los objetivos principales",phObjEq:"Si no los contempla, indíquelo también",
     alertBrechaSinMed:"Brecha detectada sin medidas ni contribución prevista.",alertPrevSinMed:"Contribución prevista pero sin medidas identificadas.",
     d1Title:"1.1. Presencia de mujeres y hombres",d2Title:"1.2. Participación en la toma de decisiones",d3Title:"1.3. Acceso y uso de los recursos",d4Title:"1.4. Reconocimiento (roles, estereotipos, mirada androcéntrica)",
@@ -502,19 +510,27 @@ const T = {
     esquemaTitle:"Esquema de la evaluación",colDimension:"Dimensión",colDiag:"Diagnóstico",colBrecha:"Brecha",colMedidas:"Medidas",colCoherencia:"Coherencia",estRealizado:"Realizado",estSinCompletar:"Sin completar",estConBrecha:"Con brecha",estSinBrecha:"Sin brecha",estMedidasN:"medidas",estCoherente:"Coherente",estRevisar:"Revisar",estMedidaN:"medida",esquemaNorm:"Normativa",normIncorporados:"Incorporados",normPendientes:"Pendientes",repPendientes:"Mandatos pendientes de incorporar"
   },
   eu: {
-    title:"Genero-eraginaren aurretiko ebaluazio txostenak egiteko tresna",subtitle:"Arabako Lurralde Historikoko toki-erakundeak",
+    normNoMarcados:"Markatu gabeko gaiak: egiaztatu arau honi eragiten dioten",
+    errWord:"Ezin izan da Worda sortu: ",
+    errPDF:"Ezin izan da PDFa sortu: ",
+    errDescarga:"Ezin izan da deskarga sortu: ",
+    errPopup:"Nabigatzaileak txostenaren leihoa blokeatu du. Baimendu leiho gainerakorrak fitxategi honetarako, edo erabili «Worda deskargatu».",
+    errXlsx:"Excela deskargatzeko Interneteko konexioa behar da (kanpoko liburutegi bat kargatzen da). Wordak eta PDFak konexiorik gabe funtzionatzen dute.",
+    version:"3.1 bertsioa · 2026ko abendua",
+    descargarWord:"📝 Worda deskargatu",
+    title:"Genero-eraginaren aurretiko ebaluazioaren txostenak egiteko tresna",subtitle:"Arabako Lurralde Historikoko toki-erakundeak",
     navDatos:"Datuak",navVerif:"Egiaztapena",navDatosVerif:"Datuak eta egiaztapena",navExencion:"Salbuespena",navEval:"Ebaluazioa",navPresencia:"Presentzia",navParticipacion:"Partaidetza",navRecursos:"Baliabideak",navReconocimiento:"Aintzatespena",navNormativa:"Araudia",navResumen:"Laburpena",navResultado:"Emaitza",
-    evalTitle:"Genero-eraginaren ebaluazioa",evalIntro:"Zabaldu dimentsio bakoitza eta bete ezazu diagnostikoa → neurriak → eragina sekuentzia jarraituz.",verOrient:"Orientabideak",
-    autosaveOn:"💾 Automatikoki gordetzen da nabigatzaile honetan",guardarBorrador:"⬇ Zirriborroa gorde (fitxategia)",cargarBorrador:"⬆ Zirriborroa kargatu",empezarNuevo:"🗑 Hasi berriz",confirmClear:"Ziur dena ezabatu eta berriro hasi nahi duzula? Deskargatu gabea galduko da.",draftError:"Ezin izan da zirriborro-fitxategia irakurri.",restoreMsg:"📂 Amaitu gabeko zirriborroa duzu. Utzitako tokitik jarraitu nahi duzu?",continuar:"Jarraitu",descartar:"Hasi berriz",
-    siguiente:"Hurrengoa →",anterior:"← Aurrekoa",descargarExcel:"📊 Excel-a deskargatu",descargarPDF:"📄 Txostena deskargatu (PDF gisa inprimatu)",
+    evalTitle:"Genero-eraginaren ebaluazioa",evalIntro:"Zabaldu dimentsio bakoitza eta bete ezazu sekuentzia honi jarraituz: diagnostikoa → neurriak → eragina.",verOrient:"Orientabideak",
+    autosaveOn:"💾 Automatikoki gordetzen da nabigatzaile honetan",guardarBorrador:"⬇ Zirriborroa gorde (fitxategia)",cargarBorrador:"⬆ Zirriborroa kargatu",empezarNuevo:"🗑 Hasi berriz",confirmClear:"Ziur zaude dena ezabatu eta berriro hasi nahi duzula? Deskargatu ez dena galdu egingo da.",draftError:"Ezin izan da zirriborro-fitxategia irakurri.",restoreMsg:"📂 Amaitu gabeko zirriborroa duzu. Utzitako tokitik jarraitu nahi duzu?",continuar:"Jarraitu",descartar:"Hasi berriz",
+    siguiente:"Hurrengoa →",anterior:"← Aurrekoa",descargarExcel:"📊 Excela deskargatu",descargarPDF:"📄 Txostena deskargatu (PDF gisa inprimatu)",
     datosTitle:"Proiektuaren datuak",verifTitle:"Aplikagarritasunaren egiaztapena",exencionTitle:"Salbuespen-txostena",resultadoTitle:"Azken emaitza",
     q1:"1. Arau-proiektuaren edo administrazio-egintzaren izendapena",q2:"2. Sustatzaile den area edo saila",q3:"3. Pertsona arduraduna (izena eta kargua)",q4:"4. Proiektuaren helburuak",q5:"5. Berdintasunarekin lotutako helburuak",q6:"6. Aurrekontu-esleipena (€)",q7:"7. Prozedura-unea",
     timing1:"Oinarrizko alderdiak zehaztuta, testua idatzi gabe",timing2:"Idazketa-fasean",timing3:"Testua idatzita, onarpena baino lehen",timing4:"Hasierako onarpena egin ostean",
     q8:"8. Zer tresna-mota garatuko da?",norma:"Araua",actoAdmin:"Administrazio-egintza",
     q9:"9. Zure arauak ebaluazio osoa egitetik salbuetsia izateko arrazoiren bat al du?",
-    exempt1:"Funtsean antolamendu-izaera du",exempt2:"Indarrean dauden arauak birfunditzea du xede, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt3:"Indarrean dauden arauak aldatzea du xede, aldaketa funtsezkorik gabe, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt4:"Genero-ikuspegiaren aldetik garrantzirik ez du",noExempt:"Ez da salbuespen batera atxikitzen — ebaluazio osoa behar du",
+    exempt1:"Funtsean antolamendu-izaera du (egitura-dekretuak, langile publikoen kontsulta-organoak, administrazio-erregistroak edo herritarren parte-hartzerik gabeko beste antolamendu-arau bat)",exempt2:"Indarrean dauden arauak birfunditzea du xede, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt3:"Indarrean dauden arauak aldatzea du xede, aldaketa funtsezkoa izan gabe emakumeen eta gizonen egoerari dagokionez, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen",exempt4:"Genero-ikuspegiaren aldetik garrantzirik ez du",noExempt:"Ez da salbuespen batera atxikitzen — ebaluazio osoa behar du",
     q10:"10. Zer arau-mota da?",catGeneral:"Kategoria orokorra:",denomConc:"Arauaren izendapen zehatza:",denomPh:"Ad.: Herritarren parte-hartzearen erregelamendua...",
-    catOrdenanza:"Ordenantza",catReglamento:"Erregelamendua",catPresup:"Aurrekontu-araua",catUrban:"Hirigintza-araua",catPlan:"Izaera arau-emaileko plana",catSubv:"Diru-laguntzen oinarri arautzaileak",catModif:"Funtsezko aldaketa",catOtro:"Beste arau-tresna bat",
+    catOrdenanza:"Ordenantza",catReglamento:"Erregelamendua",catPresup:"Aurrekontu-araua",catUrban:"Hirigintza-araua",catPlan:"Izaera arau-emaileko plana edo programa",catSubv:"Dirulaguntzen oinarri arautzaileak",catModif:"Funtsezko aldaketa",catOtro:"Beste arau-tresna bat",
     q11:"11. Hauetakoren bat al da?",actEmpleo:"Enplegu publikoko eskaintza-deialdia",actTraslado:"Lekualdatze-lehiaketa",actOtro:"Beste administrazio-egintza bat",
     resultExempt:"→ Arau hau salbuespenera atxikitzen da. Justifikazio-txostena behar da.",resultEval:"→ Arau honek genero-eraginaren ebaluazio osoa behar du.",
     justifique:"Justifikatu pertinentzia eza",recordatorio:"GOGORARAZPENA: Proiektua salbuetsita egon arren, hauek sartu behar dira:",recLeng:"Hizkera inklusiboa eta ez-sexista (1/2023 LD, 19.4 art.)",recTerc:"Hirugarrenei hizkera ez-sexista eskatzea (19.4 art.)",recDatos:"Genero-ikuspegia estatistiketan (17. art.)",irResultado:"Emaitzara joan →",
@@ -527,26 +543,26 @@ const T = {
     alertBrechaSinMed:"Arrakala hautemana, neurririk eta ekarpen-aurreikuspenik gabe.",alertPrevSinMed:"Ekarpena aurreikusia baina neurririk identifikatu gabe.",
     d1Title:"1.1. Emakumeen eta gizonen presentzia",d2Title:"1.2. Erabakiak hartzeko parte-hartzea",d3Title:"1.3. Baliabideak eskuratzea eta erabiltzea",d4Title:"1.4. Aintzatespena (rolak, estereotipoak, begirada androzentrikoa)",
     d1Orient:"Presentzia nola aztertu",d2Orient:"Parte-hartzea nola aztertu",d3Orient:"Baliabideetarako sarbidea nola aztertu",d4Orient:"Aintzatespena nola aztertu",
-    normTitle:"1.5. Berdintasuna araudian",normIntro:"Identifikatu zein agindu diren zure arauaren esparrurako.",
-    mandTrans:"Zeharkako aginduak",mandTransDesc:"Edozein arauri aplikatzen zaizkio.",mandSect:"Sektore-aginduak",mandSectDesc:"Hautatu zure arauaren esparruari dagozkionak.",cumplimiento:"Azaldu nola bermatzen den berdintasun-araudiaren betetzea",
-    resumenTitle:"Identifikatutako neurrien laburpena",resumenDesc:"Automatikoki sortutako laburpena.",sinMedidas:"Ez da neurririk identifikatu.",alertasTitle:"Egiaztapen-alertak",
-    valoracionQ:"Aurreikusitako genero-eraginaren balorazio orokorra",positivo:"POSITIBOA: Arauak desberdintasunak ezabatzen laguntzen du",negOmision:"NEGATIBOA HUTSEGITEAGATIK: Arauak ez du laguntzen",negAdverso:"NEGATIBOA ERAGIN KALTEGARRIAGATIK: Desberdintasunak areagotu ditzake",justificacionR:"Emaitzaren justifikazioa",firmante:"Sinatzailea (izena, kargua eta data)",
+    normTitle:"1.5. Berdintasuna araudian",normIntro:"Identifikatu berdintasunaren arloko zer lege-mandatu aplikatzen zaizkion zure arauaren esparruari, eta arauak jasotzen dituen.",
+    mandTrans:"Zeharkako mandatuak",mandTransDesc:"Edozein arauri aplikatzen zaizkio. Sakatu mandatu bakoitza edukia ikusteko.",mandSect:"Sektore-mandatuak",mandSectDesc:"Hautatu zure arauaren esparruari dagozkionak.",cumplimiento:"Azaldu nola bermatzen den berdintasun-araudiaren betetzea",
+    resumenTitle:"Identifikatutako neurrien laburpena",resumenDesc:"Dimentsio bakoitzean identifikatutako neurrietatik abiatuta automatikoki sortutako laburpena.",sinMedidas:"Ez da neurririk identifikatu.",alertasTitle:"Egiaztapen-alertak",
+    valoracionQ:"Aurreikusitako genero-eraginaren balorazio orokorra",positivo:"POSITIBOA: Arauak desberdintasunak ezabatzen eta berdintasuna sustatzen laguntzen du",negOmision:"NEGATIBOA HUTSEGITEAGATIK: Arauak ez du desberdintasunak ezabatzen laguntzen",negAdverso:"NEGATIBOA ERAGIN KALTEGARRIAGATIK: Arauak desberdintasunak areagotu ditzake",justificacionR:"Emaitzaren justifikazioa",firmante:"Sinatzailea (izena, kargua eta data)",
     example_d1:"Arauak etxez etxeko laguntza-zerbitzua arautzen badu, aztertu emakumeen eta gizonen banaketa zerbitzuaren pertsona onuradunen artean (nor behar duen zainketa eta nor den zaintzaile informala), baita zerbitzua ematen dutenen artean ere (udaleko plantilla eta kontratatutako enpresen langileak). Datu esanguratsua: zaintzaile informalak gehienbat emakumeak dira, eta etxez etxeko laguntza-enpresetako langileak ere bai, emakume etorkin kopuru handi batekin lan-prekarietate egoeretan.",
     example_d2:"Arauak udal kultura-kontseilu bat arautzen badu, aztertu nor dagoen gaur egun kultura-sarien epaimahaietan, arte-batzordeetan eta arloko zuzendaritzan. Osaera gehienbat maskulinoa bada, identifikatu arrazoiak (sare profesional maskulinizatuak, zaintzekin bateraezineko ordutegiak, ibilbide etengabeak lehenesten dituzten irizpideak) eta arauak zuzenketak sartzen dituen.",
     example_d3:"Arauak hiri-garraio publikoa arautzen badu, aztertu nork duen ibilgailu pribatua; nork egiten dituen zainketa-desplazamenduak (adingabeak edo adinekoak laguntzea); zein sektoretan lan egiten duten emakumeek eta gizonek; eta segurtasun-pertzepzioa. Aztertu ibilbideak eta ordutegiak diseinatzean lan produktibora joateko desplazamendua lehenetsi den zainketa-desplazamenduen gainetik.",
     example_d4:"Arauak kirol-ordenantza bat arautzen badu, aztertu espazioek, ordutegiek eta jarduerek genero-estereotipoak erreproduzitzen dituzten, baliabideak proportzionalki banatzen diren, sarbide-irizpideek zaintza-ardura dutenei zigortzen dieten (bateraezineko ordutegiak), eta emakumeen eta nesken kirol-praktika aktiboki sustatzen duen.",
-    footerText:"Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.",
+    footerText:"Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, Arabako Lurralde Historikoan genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.",
     grupo:"Taldea",verContenido:"Edukia ikusi",diagLabel:"Egoeraren analisia",phDiag:"Deskribatu egungo egoera...",phExpl:"Deskribatu neurrien eragin espero dena hautemandako desberdintasunen gainean...",
-    repInforme:"EPIG txostena",repTitulo:"Genero-eraginaren aurretiko ebaluazio txostena",repDatos:"Proiektuaren datuak",repDenom:"Izendapena:",repArea:"Area/Saila:",repResp:"Pertsona arduraduna:",repObj:"Proiektuaren helburuak:",repObjEq:"Berdintasun-helburuak:",repPres:"Aurrekontu-esleipena:",repTipoNorma:"Arau-mota:",repNoInd:"Adierazi gabe",repNoIdent:"Ez dira identifikatu",repNoConsig:"Esleitu gabe",
+    repInforme:"EPIG txostena",repTitulo:"Genero-eraginaren aurretiko ebaluazioaren txostena",repDatos:"Proiektuaren datuak",repDenom:"Izendapena:",repArea:"Area/Saila:",repResp:"Pertsona arduraduna:",repObj:"Proiektuaren helburuak:",repObjEq:"Berdintasun-helburuak:",repPres:"Aurrekontu-esleipena:",repTipoNorma:"Arau-mota:",repNoInd:"Adierazi gabe",repNoIdent:"Ez dira identifikatu",repNoConsig:"Esleitu gabe",
     repExenc:"Salbuespena",repMotivo:"Salbuespen-arrazoia:",repJustif:"Justifikazioa:",repNota:"Oharra:",repNotaEx:"Salbuetsita egon arren, hizkera inklusiboa (19.4 art., 1/2023 LD) eta genero-ikuspegia datu eta estatistiketan (17. art.) txertatu behar ditu, dagokionean.",
-    repAnalisis:"Genero-eraginaren analisia",repDiag:"Egoeraren diagnostikoa:",repBrechaQ:"Arrakala hautemana?",repContribQ:"Murrizten laguntzen du?",repImpacto:"Neurrien eragin aurreikusia:",repNoCumpl:"Bete gabe",
-    repGrupo:"Taldea",repMedida:"Neurria",repArticulo:"Artikulua",repDimension:"Dimentsioa",repTipoCol:"Mota",repMandato:"Agindua",repTransversal:"Zeharkakoa",repSectorial:"Sektoriala",
-    repMandatos:"Txertatutako arau-aginduak",repNoMand:"Ez da arau-agindurik markatu.",repCumpl:"Arau-betetzea:",repResumenMed:"Identifikatutako neurrien laburpena",
+    repAnalisis:"Genero-eraginaren analisia",repDiag:"Egoeraren diagnostikoa:",repBrechaQ:"Arrakalarik hauteman da?",repContribQ:"Murrizten laguntzen du?",repImpacto:"Neurrien eragin aurreikusia:",repNoCumpl:"Bete gabe",
+    repGrupo:"Taldea",repMedida:"Neurria",repArticulo:"Artikulua",repDimension:"Dimentsioa",repTipoCol:"Mota",repMandato:"Mandatua",repTransversal:"Zeharkakoa",repSectorial:"Sektoriala",
+    repMandatos:"Txertatutako arau-mandatuak",repNoMand:"Ez da arau-mandaturik markatu.",repCumpl:"Arau-betetzea:",repResumenMed:"Identifikatutako neurrien laburpena",
     repResultado:"Ebaluazioaren emaitza",repSinValorar:"Baloratu gabe",repJustResult:"Justifikazioa:",repNoJust:"Bete gabe",repFirmante:"Sinatzailea:",repSinMedidas:"Neurririk ez",
     resPos:"POSITIBOA",resNegO:"NEGATIBOA HUTSEGITEAGATIK",resNegA:"NEGATIBOA ERAGIN KALTEGARRIAGATIK",
     repDim1:"Emakumeen eta gizonen presentzia",repDim2:"Erabakiak hartzeko parte-hartzea",repDim3:"Baliabideak eskuratzea eta erabiltzea",repDim4:"Aintzatespena (rolak, estereotipoak, begirada androzentrikoa eta genero-itsutasuna)",
-    logoLabel:"Erakundearen logotipoa txostenerako (aukerakoa)",logoHint:"Logotipoa automatikoki egokitzen da goiburuaren altuerara, fitxategiaren tamaina edozein dela ere. PNG gomendatzen da, atzeko plano gardenarekin eta gutxienez 600 px zabal, pixelatuta ez ikusteko.",vistoBuenoLabel:"Berdintasun Zuzendaritzaren oniritzi-dokumentua (Word edo PDF) — nahitaezkoa",vistoBuenoHelp:"Dokumentu hori gabe ezingo da salbuespen-txostena sortu.",justifiqueOpc:"Oharrak (aukerakoa)",docCargado:"Aportatutako dokumentua:",exemptModelPrefix:"Arau hau salbuespen honetara atxikitzen da:",exemptModelDefault:"Arau hau aurretiko ebaluaziotik salbuetsita dago.",reminderEnvio:"📧 Gogoratu dokumentu hau (bereziki Excel-a) zure berdintasun-teknikariari bidaltzea.",gateExentoDL:"Salbuespen-txostena sortzeko, lehenik Berdintasun Zuzendaritzaren oniritzi-dokumentua erantsi behar duzu (Salbuespena fitxa).",repVistoBueno:"Berdintasun Zuzendaritzaren oniritzia:",repConsta:"dokumentua aportatuta",repNoConsta:"ez dago oniritzi-dokumenturik",repObs:"Oharrak:",
-    esquemaTitle:"Ebaluazioaren eskema",colDimension:"Dimentsioa",colDiag:"Diagnostikoa",colBrecha:"Arrakala",colMedidas:"Neurriak",colCoherencia:"Koherentzia",estRealizado:"Eginda",estSinCompletar:"Osatu gabe",estConBrecha:"Arrakalarekin",estSinBrecha:"Arrakalarik gabe",estMedidasN:"neurri",estCoherente:"Koherentea",estRevisar:"Berrikusi",estMedidaN:"neurri",esquemaNorm:"Araudia",normIncorporados:"Txertatuta",normPendientes:"Falta direnak",repPendientes:"Txertatzeke dauden aginduak"
+    logoLabel:"Erakundearen logotipoa txostenerako (aukerakoa)",logoHint:"Logotipoa automatikoki egokitzen da goiburuaren altuerara, fitxategiaren tamaina edozein dela ere. PNG gomendatzen da, atzeko plano gardenarekin eta gutxienez 600 px zabal, pixelatuta ez ikusteko.",vistoBuenoLabel:"Berdintasun Zuzendaritzaren oniritzi-dokumentua (Word edo PDF) — nahitaezkoa",vistoBuenoHelp:"Dokumentu hori gabe ezingo da salbuespen-txostena sortu.",justifiqueOpc:"Oharrak (aukerakoa)",docCargado:"Aurkeztutako dokumentua:",exemptModelPrefix:"Arau hau salbuespen honetara atxikitzen da:",exemptModelDefault:"Arau hau aurretiko ebaluaziotik salbuetsita dago.",reminderEnvio:"📧 Gogoratu dokumentu hau (bereziki Excela) zure berdintasun-teknikariari bidaltzea.",gateExentoDL:"Salbuespen-txostena sortzeko, lehenik Berdintasun Zuzendaritzaren oniritzi-dokumentua erantsi behar duzu (Salbuespena fitxa).",repVistoBueno:"Berdintasun Zuzendaritzaren oniritzia:",repConsta:"dokumentua aurkeztuta",repNoConsta:"ez dago oniritzi-dokumenturik",repObs:"Oharrak:",
+    esquemaTitle:"Ebaluazioaren eskema",colDimension:"Dimentsioa",colDiag:"Diagnostikoa",colBrecha:"Arrakala",colMedidas:"Neurriak",colCoherencia:"Koherentzia",estRealizado:"Eginda",estSinCompletar:"Osatu gabe",estConBrecha:"Arrakalarekin",estSinBrecha:"Arrakalarik gabe",estMedidasN:"neurri",estCoherente:"Koherentea",estRevisar:"Berrikusi",estMedidaN:"neurri",esquemaNorm:"Araudia",normIncorporados:"Txertatuta",normPendientes:"Falta direnak",repPendientes:"Txertatzeke dauden mandatuak"
   }
 };
 
@@ -563,6 +579,7 @@ function setLang(l) {
   document.getElementById("btn-es").className = "lang-btn" + (l==="es"?" active":"");
   document.getElementById("btn-eu").className = "lang-btn" + (l==="eu"?" active":"");
   document.documentElement.lang = l;
+  document.title = t("title") + " — " + (l==="eu" ? "Araba" : "Álava");
   document.querySelectorAll("[data-t]").forEach(el => {
     el.textContent = t(el.getAttribute("data-t"));
   });
@@ -771,7 +788,7 @@ Hay dos cuestiones diferenciadas. Primera: cómo van a acceder mujeres y hombres
 • Transporte: acceso a vehículo privado, uso del transporte público, movilidad de cuidados.
 • Ocio: disponibilidad, tipo de actividades, participación cultural y deportiva.
 
-No es necesario analizar todos — identificar cuáles son relevantes para el ámbito concreto.
+No es necesario analizar todos: basta con identificar cuáles son relevantes para el ámbito concreto.
 
 ¿Qué preguntas hacerse?
 
@@ -809,7 +826,7 @@ Analizar cómo influyen estos tres mecanismos en el ámbito concreto de la norma
 Cuando la norma contribuye a superar las normas sociales que mantienen la desigualdad: cuestiona estereotipos, visibiliza el trabajo de cuidados, rompe con la mirada androcéntrica, reconoce las experiencias y aportaciones de las mujeres.`;
 const ORIENT_D1_EU = `Zer aztertzen da atal honetan?
 
-Arauak esku hartuko duen testuinguruan emakumeak eta gizonak modu bereizian dauden jakin nahi da: hartzaile, onuradun, kaltetu, erabiltzaile edo arlo horretan lan egiten duten langile gisa. Helburua da banaketa desorekaturik dagoen identifikatzea eta datuekin dimentsionatzea.
+Arauak esku hartuko duen testuinguruan emakumeak eta gizonak modu bereizian dauden jakin nahi da: hartzaile, onuradun, eraginpeko, erabiltzaile edo arlo horretan lan egiten duten langile gisa. Helburua da banaketa desorekaturik dagoen identifikatzea eta datuekin dimentsionatzea.
 
 Zer egin behar da?
 
@@ -823,18 +840,18 @@ Datuetatik abiatuta, antzemandako desberdintasunak deskribatzea: ez da nahikoa z
 
 Noiz jotzen da eragin positibotzat?
 
-Arauak antzemandako desberdintasunak murrizten laguntzen duenean: behar baino gutxiago aurkezten den sexuaren presentzia areagotuz, oztopoak kenduz edo ezkutuko presentzia bat ikusaraziz.`;
+Arauak antzemandako desberdintasunak murrizten laguntzen duenean: ordezkaritza txikiena duen sexuaren presentzia areagotuz, oztopoak kenduz edo ezkutuko presentzia bat ikusaraziz.`;
 const ORIENT_D2_EU = `Zer aztertzen da atal honetan?
 
 Arauaren eremuari eragiten dioten erabakietan emakumeen eta gizonen parte-hartzea aztertzen da. Horrek bi maila hartzen ditu barnean: barne-eremua (nork parte hartzen duen araua egiten eta kudeatzen administrazio barruan) eta kanpo-eremua (nork duen erabakitzeko ahalmena administraziotik kanpo inplikatutako egitura eta erakundeetan).
 
 Zer egin behar da?
 
-Barne-eremua: egitura hierarkikoa aztertzea proiektuaren kudeaketan. Nork zuzentzen du saila? Nork idazten du araua? Nork gainditzen du? Herritarrek parte hartzeko prozesuak badaude, aztertu sexuaren araberako konposizioa eta desberdintasunaren arrazoiak, baldin badaude.
+Barne-eremua: egitura hierarkikoa aztertzea proiektuaren kudeaketan. Nork zuzentzen du saila? Nork idazten du araua? Nork onartzen du? Herritarrek parte hartzeko prozesuak badaude, aztertu sexuaren araberako konposizioa eta desberdintasunaren arrazoiak, baldin badaude.
 
 Kanpo-eremua: arauak sortzen, arautzen edo finantzatzen dituen egituren erabaki-postuetan emakumeak eta gizonak non dauden aztertzea. Organo aholku-emaile bat, epaimahai bat edo batzorde bat ezartzen badu, egungo osaera sexuaren arabera identifikatu.
 
-Parte-hartze desorekatuaren arrazoiak identifikatzea: denbora-hesiak (zainketak), sartzeko oztopoak (ordutegiak, kokapena), ezagutzeko oztopoak (nor jotzen den aditutzat) edo antolamendu-kulturakoak.
+Parte-hartze desorekatuaren arrazoiak identifikatzea: denbora-oztopoak (zainketak), sarbide-oztopoak (ordutegiak, kokapena), aintzatespen-oztopoak (nor jotzen den aditutzat) edo antolamendu-kulturakoak.
 
 Aztertu nola eragiten duen arauak erabakiak hartzeko egitura aldatzeko (edo ez aldatzeko): aurreikusten al du konposizio orekatua? Emakumeen parte-hartzea bermatzeko mekanismoak biltzen ditu?
 
@@ -845,12 +862,12 @@ const ORIENT_D3_EU = `Zer aztertzen da atal honetan?
 
 Arauaren esparruan emakume eta gizonen artean baliabideak nola banatuta dauden aztertu nahi da, desberdintasunak dauden egiaztatzeko. "Baliabideak" zentzu zabalean ulertzen da: ez bakarrik dirua, baizik eta pertsonek beren bizitza berdintasunean garatzeko behar duten guztia.
 
-Bi kontu ezberdin daude. Lehena: nola eskuratuko duten emakumeek eta gizonek arauaren xede den baliabidea (zerbitzua, diru-laguntza, espazioa). Bigarrena: nolakoa den abiapuntuko egoera bere sarbide-gaitasuna baldintzatzen duten baliabideei dagokienez.
+Bi kontu ezberdin daude. Lehena: nola eskuratuko duten emakumeek eta gizonek arauaren xede den baliabidea (zerbitzua, dirulaguntza, espazioa). Bigarrena: nolakoa den abiapuntuko egoera bere sarbide-gaitasuna baldintzatzen duten baliabideei dagokienez.
 
 Zer baliabide hartu behar dira kontuan?
 
 \• Dirua eta baliabide ekonomikoak: errenta, ondarea, soldata, pentsioak, kreditua eskuratzea.
-\• Denbora: denbora librea, ordaindu gabeko zaintza lanen zama.
+\• Denbora: denbora librea, ordaindu gabeko zaintza-lanen karga.
 \• Espazioa: espazio publikorako sarbidea, mugikortasuna, segurtasuna.
 \• Enplegua: jarduera-tasa, kontratu-mota, bereizketa horizontala eta bertikala, soldata-arrakala.
 \• Hezkuntza eta informazioa: hezkuntza maila, etengabeko prestakuntza, eten digitala.
@@ -860,11 +877,11 @@ Zer baliabide hartu behar dira kontuan?
 \• Garraioa: ibilgailu pribaturako sarbidea, garraio publikoaren erabilera, zainketen mugikortasuna.
 \• Aisia: erabilgarritasuna, jarduera-motak, kultura- eta kirol-partaidetza.
 
-Ez da beharrezkoa guztiak aztertzea \— identifikatu zeintzuk diren garrantzitsuak esparru zehatzerako.
+Ez da beharrezkoa guztiak aztertzea: nahikoa da esparru zehatzerako garrantzitsuak zeintzuk diren identifikatzea.
 
 Zer galdera egin?
 
-Nork sortzen du eskubidea? Baldintza berdinetan daude? Nola banatzen da baliabideen erabilera? Nork du funts publikoak bereganatzeko aukera handiagoa (bai azken onuradunek, bai zerbitzua ematen dutenek)? Zer baliabide ditu eskura sexu bakoitzak? Zergatik? Hedabideek berdin errazten dute sarbidea?
+Nork sortzen du eskubidea? Baldintza berdinetan daude? Nola banatzen da baliabideen erabilera? Nork du funts publikoak bereganatzeko aukera handiagoa (bai azken onuradunek, bai zerbitzua ematen dutenek)? Zer baliabide ditu eskura sexu bakoitzak? Zergatik? Zabalkunde-bideek berdin errazten al dute guztien sarbidea?
 
 Noiz jotzen da eragin positibotzat?
 
@@ -873,7 +890,7 @@ const ORIENT_D4_EU = `Zer aztertzen da atal honetan?
 
 Dimentsio hori ez da aurreko hirurena bezalakoa. Haiek datuak aztertzen dituzten bitartean (zenbat pertsona, zer baliabide, nork erabakitzen duen), honek zergatiak aztertzen ditu. Aurreko hiru dimentsioetan hautemandako desberdintasunak zer faktore kultural, sinboliko eta baloratibok azaltzen dituzten identifikatu nahi du.
 
-Beste era batera esanda: presentziak, parte-hartzeak eta baliabideek desberdintasunak neurtzen dituzte; onarpenak azaltzen du nola sortzen eta mantentzen diren.
+Beste era batera esanda: presentziak, parte-hartzeak eta baliabideek desberdintasunak neurtzen dituzte; aintzatespenak azaltzen du nola sortzen eta mantentzen diren.
 
 Zer mekanismok sortzen dute desberdintasuna?
 
@@ -881,21 +898,21 @@ Zer mekanismok sortzen dute desberdintasuna?
 
 2. Genero-estereotipoak: emakumeen eta gizonen berezkotasunari buruzko aldez aurreko ideiak. Esparru guztietan jarduten dute: kirola (zein kirol diren "emakumeenak"), enplegua (zein lanbide diren "emakumeenak"), parte-hartzea (nor den "liderra"), kultura (nor den "jeinu sortzailea").
 
-3. Begirada androzentrikoa eta genero itsutasuna: esperientzia maskulinoari erantzuten diona unibertsaltzat hartzea. Genero ikuspegirik gabeko arau bat ez da "neutroa": erabaki postuak bete dituztenen beharrak, ordutegiak, espazioaren erabilerak eta lehentasunak islatzen ditu, gehienak gizonezkoak.
+3. Begirada androzentrikoa eta genero-itsutasuna: esperientzia maskulinoari erantzuten diona unibertsaltzat hartzea. Genero-ikuspegirik gabeko arau bat ez da "neutroa": erabaki-postuak bete dituztenen beharrak, ordutegiak, espazioaren erabilerak eta lehentasunak islatzen ditu, gehienbat gizonak izan baitira.
 
 Zer egin behar da?
 
 Hiru mekanismo horiek arauaren esparru zehatzean nola eragiten duten aztertzea:
 \• Zer rol tradizional jokatzen dute? Arauak indartu edo zalantzan jartzen ditu?
-\• Zainketengatik denbora desberdina izatea kontuan hartzen da?
-\• Arauaren arabera, hartzaileak gizonezkoak dira (androzentrismoa)?
-\• Irudiek, hizkuntzak edo adibideek estereotipoak erreproduzitzen dituzte?
-\• Balorazio irizpideek zainketak zigortzen dituzten ibilbideak saritzen dituzte?
+\• Kontuan hartzen al da zainketak direla-eta denbora-erabilgarritasun desberdina dagoela?
+\• Arauak bere hartzaileak gizonak direla jotzen al du (androzentrismoa)?
+\• Irudiek, hizkerak edo adibideek estereotipoak erreproduzitzen dituzte?
+\• Balorazio-irizpideek zainketak zigortzen dituzten ibilbideak saritzen dituzte?
 \• Estereotipoak apurtzeko eta emakumeak ikusarazteko neurriak sartzen dira?
 
 Noiz jotzen da eragin positibotzat?
 
-Arauak desberdintasuna mantentzen duten arau sozialak gainditzen laguntzen duenean: estereotipoak zalantzan jartzen ditu, zaintza lana ikusarazten du, begirada androzentrikoarekin hausten du, emakumeen esperientziak eta ekarpenak aitortzen ditu.`;
+Arauak desberdintasuna mantentzen duten arau sozialak gainditzen laguntzen duenean: estereotipoak zalantzan jartzen ditu, zaintza-lana ikusarazten du, begirada androzentrikoa hausten du, emakumeen esperientziak eta ekarpenak aitortzen ditu.`;
 
 function updateExamples() {
   ["d1","d2","d3","d4"].forEach(dk => {
@@ -926,12 +943,12 @@ const MEASURE_GROUPS_ES = {
   G:{label:"Medidas complementarias",options:["Difusión","Seguimiento y evaluación","Estadísticas","Sensibilización y formación","Planes de igualdad","Estructuras o servicios","Otras"]}
 };
 const MEASURE_GROUPS_EU = {
-  A:{label:"Genero-ikuspegia txertatzeko neurriak",options:["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"]},
+  A:{label:"Genero-ikuspegia txertatzea sustatzeko neurriak",options:["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"]},
   B:{label:"Partaidetza orekatua sustatzeko neurriak",options:["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"]},
   C:{label:"Ekintza positiboko neurriak",options:["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"]},
-  D:{label:"Genero-eragin positibodun neurri neutroak",options:["Indarkeria-biktimak","Familia gurasobakarrak","Zaintzaileak","Beste batzuk"]},
-  E:{label:"Diskriminazio anitzagatiko neurriak",options:["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"]},
-  F:{label:"Debeku edo zehapen neurriak",options:["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"]},
+  D:{label:"Genero-eragin positibodun neurri neutroak",options:["Indarkeriaren biktimak","Ama bakarreko familiak","Zaintzaileak","Beste batzuk"]},
+  E:{label:"Diskriminazio anizkoitzagatiko neurriak",options:["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"]},
+  F:{label:"Debeku- edo zehapen-neurriak",options:["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"]},
   G:{label:"Neurri osagarriak",options:["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]}
 };
 function getMG() { return lang==="eu" ? MEASURE_GROUPS_EU : MEASURE_GROUPS_ES; }
@@ -1003,7 +1020,7 @@ const TRANS_MANDATES_ES = [
   {id:"A7",art:"Art. 22",short:"Cláusulas en contratación pública",detail:"Criterios de adjudicación (mín. 5%), condiciones de ejecución, prohibiciones."},
   {id:"A8",art:"Art. 23",short:"Cláusulas en subvenciones",detail:"Criterios de valoración de igualdad, prohibiciones, lenguaje no sexista."},
   {id:"A9",art:"Art. 2.5",short:"Cláusulas en convenios",detail:"Cláusulas para la igualdad cuyo incumplimiento puede dar lugar a resolución."},
-  {id:"A10",art:"Art. 25",short:"PG en planes sectoriales",detail:"Diagnóstico con datos desagregados, objetivos de igualdad, medidas y seguimiento."},
+  {id:"A10",art:"Art. 25",short:"Perspectiva de género en planes sectoriales",detail:"Diagnóstico con datos desagregados, objetivos de igualdad, medidas y seguimiento."},
   {id:"A11",art:"Art. 3.10",short:"Representación equilibrada",detail:"Al menos 40% de cada sexo en órganos de más de cuatro miembros."},
   {id:"A12",art:"Arts. 76-83",short:"Infracciones y sanciones",detail:"Régimen de infracciones por discriminación, lenguaje sexista o incumplimiento."}
 ];
@@ -1012,14 +1029,14 @@ const TRANS_MANDATES_EU = [
   {id:"A2",art:"15. art.",short:"Genero-ikuspegidun aurrekontuak",detail:"Aurrekontuek genero-ikuspegia integratu behar dute haien diseinuan."},
   {id:"A3",art:"16. art.",short:"Berdintasunerako plangintza",detail:"Aldian-aldian planak onartzea helburu, neurri, egutegi eta aurrekontuekin."},
   {id:"A4",art:"17. art.",short:"Sexuaren arabera bereizitako datuak",detail:"Sexu-aldagaia sartzea estatistika, inkesta eta datu-bilketetan."},
-  {id:"A5",art:"18. art.",short:"Langilegoaren prestakuntza berdintasunean",detail:"Oinarrizko, progresibo, iraunkor eta nahitaezko prestakuntza berdintasunean."},
+  {id:"A5",art:"18. art.",short:"Langileen prestakuntza berdintasunean",detail:"Oinarrizkoa, mailakatua, etengabea eta nahitaezko prestakuntza berdintasunean."},
   {id:"A6",art:"19.4 art.",short:"Hizkera inklusiboa eta ez-sexista",detail:"Hizkera ez-sexista erabiltzea dokumentu eta euskarri guztietan."},
-  {id:"A7",art:"22. art.",short:"Klausulak kontratazio publikoan",detail:"Adjudikazio-irizpideak (gut. %5), exekuzio-baldintzak, debekuak."},
-  {id:"A8",art:"23. art.",short:"Klausulak diru-laguntzetan",detail:"Berdintasun-balorazio irizpideak, debekuak, hizkera ez-sexista."},
-  {id:"A9",art:"2.5 art.",short:"Klausulak hitzarmenetan",detail:"Berdintasunerako klausulak, ez-betetzeak ebazpena ekar dezake."},
-  {id:"A10",art:"25. art.",short:"GI sektore-planetan",detail:"Datu bereizidun diagnostikoa, berdintasun-helburuak, neurriak eta jarraipena."},
-  {id:"A11",art:"3.10 art.",short:"Ordezkaritza orekatua",detail:"Sexu bakoitzaren gutxienez %40 lau kide baino gehiagoko organoetan."},
-  {id:"A12",art:"76-83 art.",short:"Arau-hausteak eta zehapenak",detail:"Diskriminazio, hizkera sexista edo ez-betetzeagatiko arau-hauste erregimena."}
+  {id:"A7",art:"22. art.",short:"Klausulak kontratazio publikoan",detail:"Adjudikazio-irizpideak (gutxienez % 5), egikaritze-baldintzak, debekuak."},
+  {id:"A8",art:"23. art.",short:"Klausulak dirulaguntzetan",detail:"Berdintasuna balioesteko irizpideak, debekuak, hizkera ez-sexista."},
+  {id:"A9",art:"2.5 art.",short:"Klausulak hitzarmenetan",detail:"Berdintasunerako klausulak, ez betetzeak hitzarmena suntsitzea ekar dezake."},
+  {id:"A10",art:"25. art.",short:"Genero-ikuspegia sektore-planetan",detail:"Datu bereizidun diagnostikoa, berdintasun-helburuak, neurriak eta jarraipena."},
+  {id:"A11",art:"3.10 art.",short:"Ordezkaritza orekatua",detail:"Sexu bakoitzaren gutxienez % 40 lau kide baino gehiagoko organoetan."},
+  {id:"A12",art:"76-83 art.",short:"Arau-hausteak eta zehapenak",detail:"Diskriminazio, hizkera sexista edo ez-betetzeagatiko arau-hausteen araubidea."}
 ];
 const SECT_MANDATES_ES = [
   {id:"B1",art:"Arts. 28-30",short:"Cultura, comunicación y publicidad"},
@@ -1044,32 +1061,6 @@ const SECT_MANDATES_EU = [
   {id:"B9",art:"67-75 art.",short:"Sektore pribatua"}
 ];
 function getMandates() { return lang==="eu" ? {trans:TRANS_MANDATES_EU,sect:SECT_MANDATES_EU} : {trans:TRANS_MANDATES_ES,sect:SECT_MANDATES_ES}; }
-const TRANS_MANDATES = [
-  {id:"A1",art:"Art. 3",short:"Principios generales de igualdad",detail:"La norma debe incorporar la igualdad de trato, perspectiva de género, acción positiva, eliminación de estereotipos, representación equilibrada."},
-  {id:"A2",art:"Art. 15",short:"Presupuestos con perspectiva de género",detail:"Los presupuestos deben integrar la perspectiva de género en su diseño."},
-  {id:"A3",art:"Art. 16",short:"Planificación para la igualdad",detail:"Aprobar periódicamente planes con objetivos, medidas, calendario y presupuesto."},
-  {id:"A4",art:"Art. 17",short:"Datos desagregados por sexo",detail:"Incluir variable sexo en estadísticas, encuestas y recogida de datos."},
-  {id:"A5",art:"Art. 18",short:"Formación del personal en igualdad",detail:"Formación básica, progresiva, permanente y obligatoria en igualdad."},
-  {id:"A6",art:"Art. 19.4",short:"Lenguaje inclusivo y no sexista",detail:"Uso no sexista de todo tipo de lenguaje en documentos y soportes."},
-  {id:"A7",art:"Art. 22",short:"Cláusulas en contratación pública",detail:"Criterios de adjudicación (mín. 5%), condiciones de ejecución, prohibiciones."},
-  {id:"A8",art:"Art. 23",short:"Cláusulas en subvenciones",detail:"Criterios de valoración de igualdad, prohibiciones, lenguaje no sexista."},
-  {id:"A9",art:"Art. 2.5",short:"Cláusulas en convenios",detail:"Cláusulas para la igualdad cuyo incumplimiento puede dar lugar a resolución."},
-  {id:"A10",art:"Art. 25",short:"PG en planes sectoriales",detail:"Diagnóstico con datos desagregados, objetivos de igualdad, medidas y seguimiento."},
-  {id:"A11",art:"Art. 3.10",short:"Representación equilibrada",detail:"Al menos 40% de cada sexo en órganos de más de cuatro miembros."},
-  {id:"A12",art:"Arts. 76-83",short:"Infracciones y sanciones",detail:"Régimen de infracciones por discriminación, lenguaje sexista o incumplimiento."}
-];
-const SECT_MANDATES = [
-  {id:"B1",art:"Arts. 28-30",short:"Cultura, comunicación y publicidad"},
-  {id:"B2",art:"Arts. 31-36",short:"Educación y coeducación"},
-  {id:"B3",art:"Arts. 37-47",short:"Trabajo, empleo e igualdad retributiva"},
-  {id:"B4",art:"Arts. 48-49",short:"Derechos sociales e inclusión"},
-  {id:"B5",art:"Art. 50",short:"Territorio, urbanismo, vivienda y transporte"},
-  {id:"B6",art:"Arts. 51-53",short:"Conciliación y cuidados"},
-  {id:"B7",art:"Arts. 54-66",short:"Violencia machista"},
-  {id:"B8",art:"Arts. 26-27",short:"Participación sociopolítica"},
-  {id:"B9",art:"Arts. 67-75",short:"Sector privado"}
-];
-
 const checkedMandates = {};
 
 function buildMandates() {
@@ -1130,11 +1121,13 @@ function buildEsquema() {
   const M = getMandates();
   const all = M.trans.concat(M.sect);
   const inc = all.filter(m => checkedMandates[m.id]);
-  const pend = all.filter(m => !checkedMandates[m.id]);
+  const pend = M.trans.filter(m => !checkedMandates[m.id]);
+  const noMarc = M.sect.filter(m => !checkedMandates[m.id]);
   const li = arr => arr.length ? "<ul>"+arr.map(m=>`<li><span class="art">${m.art}</span> — ${m.short}</li>`).join("")+"</ul>" : `<p class="muted">—</p>`;
   h += `<h4 style="margin-top:18px">${t("esquemaNorm")}</h4><div class="norm-cols">
     <div class="norm-col ok"><h5>✓ ${t("normIncorporados")} (${inc.length})</h5>${li(inc)}</div>
     <div class="norm-col pend"><h5>✗ ${t("normPendientes")} (${pend.length})</h5>${li(pend)}</div>
+    ${noMarc.length ? `<div class="norm-col nomarc"><h5>${t("normNoMarcados")} (${noMarc.length})</h5>${li(noMarc)}</div>` : ""}
   </div>`;
   box.innerHTML = h;
 }
@@ -1150,7 +1143,7 @@ function buildSummary() {
     for(const [gk,gms] of Object.entries(byGroup)) {
       html += `<h4>${t("grupo")} ${gk}: ${getMG()[gk].label}</h4>`;
       gms.forEach(m => {
-        html += `<div style="padding:8px;background:var(--bg-lavender);border-radius:4px;margin-bottom:4px;font-size:12px"><strong>${measureLabel(m)}</strong>${m.article?` — ${m.article}`:""} <span style="color:var(--light-purple);margin-left:8px">(${m.dim.toUpperCase()})</span></div>`;
+        html += `<div style="padding:8px;background:var(--bg-lavender);border-radius:4px;margin-bottom:4px;font-size:12px"><strong>${measureLabel(m)}</strong>${m.article?` — ${escHTML(m.article)}`:""} <span style="color:var(--light-purple);margin-left:8px">(${m.dim.toUpperCase()})</span></div>`;
       });
     }
   }
@@ -1180,7 +1173,7 @@ function canDownload() {
 
 function generateExcel() {
   if(!canDownload()) return;
-  if(typeof XLSX === "undefined") { alert("Para descargar el Excel se necesita conexión a internet (se carga una librería externa). El Word y el PDF funcionan sin conexión."); return; }
+  if(typeof XLSX === "undefined") { alert(t("errXlsx")); return; }
   const wb = XLSX.utils.book_new();
   const v = id => document.getElementById(id)?.value || "";
   const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
@@ -1190,8 +1183,9 @@ function generateExcel() {
   const ws1 = XLSX.utils.aoa_to_sheet([
     ["DATOS"],[],["Denominación",v("f-denom")],["Área",v("f-area")],["Responsable",v("f-resp")],
     ["Objetivos",v("f-obj")],["Objetivos igualdad",v("f-obj-eq")],["Presupuesto",v("f-budget")],
-    ["Momento",r("timing"),codeLabel("timing",r("timing"))],[],["VERIFICACIÓN"],["Instrumento",r("instr"),codeLabel("instr",r("instr"))],["Exención",r("exempt"),codeLabel("exempt",r("exempt"))||codeLabel("acttype",r("acttype"))],
-    ["Tipo norma",r("normcat"),codeLabel("normcat",r("normcat"))],["Denominación norma",v("f-normname")]
+    ["Momento",r("timing"),codeLabel("timing",r("timing"))],[],["VERIFICACIÓN"],["Instrumento",r("instr"),codeLabel("instr",r("instr"))],["Exención",r("exempt")||r("acttype"),codeLabel("exempt",r("exempt"))||codeLabel("acttype",r("acttype"))],
+    ["Tipo norma",r("normcat"),codeLabel("normcat",r("normcat"))],["Denominación norma",v("f-normname")],
+    ["Visto bueno igualdad",isExempt?exemptDocName:""],["Observaciones exención",isExempt?v("f-exempt-just"):""]
   ]);
   ws1["!cols"]=[{wch:20},{wch:22},{wch:50}];
   XLSX.utils.book_append_sheet(wb,ws1,"Datos");
@@ -1251,8 +1245,9 @@ function codeLabel(kind, code) {
 }
 
 // ===== INFORME (PDF/Word) =====
+function escHTML(x) { return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function buildReportHTML(forWord) {
-  const v = id => document.getElementById(id)?.value || "";
+  const v = id => escHTML(document.getElementById(id)?.value || "");
   const r = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
   const dimNames = {d1:t("repDim1"),d2:t("repDim2"),d3:t("repDim3"),d4:t("repDim4")};
   const isExempt = (r("exempt") && r("exempt") !== "NO") || r("acttype") === "otro";
@@ -1317,7 +1312,7 @@ function buildReportHTML(forWord) {
   if(isExempt) {
     h += `<h2>${++n}. ${t("repExenc")}</h2>`;
     h += `<div class="f"><span class="lb">${t("repMotivo")}</span> ${codeLabel("exempt", r("exempt")) || codeLabel("acttype", r("acttype"))}</div>`;
-    h += `<div class="f"><span class="lb">${t("repVistoBueno")}</span> ${exemptDocName ? exemptDocName + " ("+t("repConsta")+")" : "<em>"+t("repNoConsta")+"</em>"}</div>`;
+    h += `<div class="f"><span class="lb">${t("repVistoBueno")}</span> ${exemptDocName ? escHTML(exemptDocName) + " ("+t("repConsta")+")" : "<em>"+t("repNoConsta")+"</em>"}</div>`;
     if(v("f-exempt-just")) h += `<div class="f"><span class="lb">${t("repObs")}</span><br>${v("f-exempt-just").replace(/\n/g,"<br>")}</div>`;
     h += `<div class="f" style="background:#F5F0F7;padding:10px;border-radius:4px;border-left:3px solid #7B2D8E;font-size:9.5pt"><strong>${t("repNota")}</strong> ${t("repNotaEx")}</div>`;
   } else {
@@ -1336,7 +1331,7 @@ function buildReportHTML(forWord) {
       h += `<div class="f"><span class="lb">${t("repImpacto")}</span><br>${expl.replace(/\n/g,"<br>") || "<em>"+t("repNoCumpl")+"</em>"}</div>`;
       if(dimMeasures.length > 0) {
         h += `<table><tr><th>${t("repGrupo")}</th><th>${t("repMedida")}</th><th>${t("repArticulo")}</th></tr>`;
-        dimMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${m.article||""}</td></tr>`; });
+        dimMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${escHTML(m.article||"")}</td></tr>`; });
         h += `</table>`;
       }
       h += `</div>`;
@@ -1372,11 +1367,16 @@ function buildReportHTML(forWord) {
     // Mandatos pendientes de incorporar (lo no cumplido)
     const pendTrans = M.trans.filter(m => !checkedMandates[m.id]);
     const pendSect = M.sect.filter(m => !checkedMandates[m.id]);
-    if(pendTrans.length > 0 || pendSect.length > 0) {
+    if(pendTrans.length > 0) {
       h += `<div class="f" style="margin-top:8px"><span class="lb">${t("repPendientes")}:</span></div>`;
       h += `<table><tr><th>${t("repTipoCol")}</th><th>${t("repArticulo")}</th><th>${t("repMandato")}</th></tr>`;
       pendTrans.forEach(m => { h += `<tr><td>${t("repTransversal")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
-      pendSect.forEach(m => { h += `<tr><td>${t("repSectorial")}</td><td>${m.art}</td><td>${m.short}</td></tr>`; });
+      h += `</table>`;
+    }
+    if(pendSect.length > 0) {
+      h += `<div class="f" style="margin-top:8px"><span class="lb">${t("normNoMarcados")}</span></div>`;
+      h += `<table><tr><th>${t("repArticulo")}</th><th>${t("repMandato")}</th></tr>`;
+      pendSect.forEach(m => { h += `<tr><td>${m.art}</td><td>${m.short}</td></tr>`; });
       h += `</table>`;
     }
     const legalExpl = v("f-legal-expl");
@@ -1387,15 +1387,15 @@ function buildReportHTML(forWord) {
     if(allMeasures.length > 0) {
       h += `<h2>${++n}. ${t("repResumenMed")}</h2>`;
       h += `<table><tr><th>${t("repGrupo")}</th><th>${t("repMedida")}</th><th>${t("repArticulo")}</th><th>${t("repDimension")}</th></tr>`;
-      allMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${m.article||""}</td><td>${m.dim.toUpperCase()}</td></tr>`; });
+      allMeasures.forEach(m => { h += `<tr><td>${m.group}</td><td>${measureLabel(m)}</td><td>${escHTML(m.article||"")}</td><td>${m.dim.toUpperCase()}</td></tr>`; });
       h += `</table>`;
     }
   }
 
   // Resultado
   h += `<h2>${++n}. ${t("repResultado")}</h2>`;
-  h += `<div class="f" style="padding:12px;border:2px solid ${r("result")==="POS"?"#38a169":"#e53e3e"};border-radius:6px;font-weight:bold;font-size:12pt;color:${r("result")==="POS"?"#38a169":"#e53e3e"}">${codeLabel("result", r("result")) || t("repSinValorar")}</div>`;
-  h += `<div class="f"><span class="lb">${t("repJustResult")}</span><br>${v("f-result-just").replace(/\n/g,"<br>") || "<em>"+t("repNoJust")+"</em>"}</div>`;
+  if(!isExempt || r("result")) h += `<div class="f" style="padding:12px;border:2px solid ${r("result")==="POS"?"#38a169":"#e53e3e"};border-radius:6px;font-weight:bold;font-size:12pt;color:${r("result")==="POS"?"#38a169":"#e53e3e"}">${codeLabel("result", r("result")) || t("repSinValorar")}</div>`;
+  if(!isExempt || v("f-result-just")) h += `<div class="f"><span class="lb">${t("repJustResult")}</span><br>${v("f-result-just").replace(/\n/g,"<br>") || "<em>"+t("repNoJust")+"</em>"}</div>`;
   h += `<div class="f" style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><span class="lb">${t("repFirmante")}</span> ${v("f-signatory") || ""}</div>`;
   h += `<div class="ft">${t("footerText")}</div>`;
   if(forWord) {
@@ -1421,7 +1421,7 @@ function downloadFile(content, filename, mimeType) {
     // Revocar con retraso: hacerlo de inmediato puede cancelar la descarga en algunos navegadores
     setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
     return true;
-  } catch(e) { console.error("downloadFile:", e); alert("No se ha podido generar la descarga: " + e.message); return false; }
+  } catch(e) { console.error("downloadFile:", e); alert(t("errDescarga") + e.message); return false; }
 }
 
 function getFileStem() {
@@ -1435,19 +1435,19 @@ function generatePDF() {
   try {
     const content = buildReportHTML(false);
     const w = window.open("", "_blank");
-    if(!w) { alert("El navegador ha bloqueado la ventana del informe. Permita las ventanas emergentes para este archivo, o use «Descargar Word»."); return; }
+    if(!w) { alert(t("errPopup")); return; }
     w.document.open(); w.document.write(content); w.document.close();
     let printed = false;
     const doPrint = () => { if(printed) return; printed = true; try { w.focus(); w.print(); } catch(e){} };
     w.onload = doPrint;
     setTimeout(doPrint, 700);
-  } catch(e) { console.error("generatePDF:", e); alert("No se ha podido generar el PDF: " + e.message); }
+  } catch(e) { console.error("generatePDF:", e); alert(t("errPDF") + e.message); }
 }
 
 function generateWord() {
   if(!canDownload()) return;
-  try { downloadFile(buildReportHTML(true), getFileStem()+".doc", "application/msword"); }
-  catch(e) { console.error("generateWord:", e); alert("No se ha podido generar el Word: " + e.message); }
+  try { downloadFile("\ufeff"+buildReportHTML(true), getFileStem()+".doc", "application/msword"); }
+  catch(e) { console.error("generateWord:", e); alert(t("errWord") + e.message); }
 }
 
 

@@ -16,6 +16,7 @@ fichas:f=>`<ul class="fi">${f.v.map(([t,s])=>`<li><b>${esc(t)}</b><span>${esc(s)
 pasos:f=>`<ol class="ps${f.sin?' sn':''}">${f.v.map(([t,s],i)=>f.sin?`<li><i>${esc(t)}</i><span>${esc(s)}</span></li>`:`<li><i>${i+1}</i><div><b>${esc(t)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`).join('')}</ol>`,
 listas:f=>`<div class="ls">${f.v.map(([t,l])=>`<div><h4>${esc(t)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`,
 img:f=>`<img src="img/${f.s}.webp" alt="${esc(f.a)}">`,
+inf:f=>`<a class="inf" href="img/${f.s}.webp" target="_blank" rel="noopener"><img src="img/${f.s}.webp" alt="${esc(f.a)}. Abrir en grande" loading="lazy"></a>`,
 bars:f=>(f.ley?ley(f.ley.map((t,i)=>[i?'c2':'',t])):'')+lista(f.v.map(([l,v,s,c,x])=>[l,s,barr(v,f.max,x??v+(v===1?(f.suf||'').replace('personas','persona'):f.suf||''),c?'c2':'')]),f.v.length>5),
 bars2:f=>ley([['c3',f.l[0]],['',f.l[1]]])+lista(f.v.map(([l,a,b])=>[l,'',barr(a,f.max,a,'c3')+barr(b,f.max,b)]),f.v.length>5),
 pila:f=>{const S=f.v.reduce((a,x)=>a+x[1],0);if(f.ll)return GR.grandes({v:f.v.map(([l,n])=>[n,l])});return lista(f.v.map(([l,n])=>/^[a-z]/.test(l)?[n+' '+l,'',barr(n,S,'')]:[l,'',barr(n,S,n+' de '+S)]),f.v.length>5);},
@@ -66,7 +67,7 @@ const url=k=>`style="background-image:url(img/${k}.webp)"`,DOCS=[...new Map(ORD.
 const GH=window.GH||'';
 // informe final, aparte de los documentos generados
 const INF={p:'docs/informe/Informe_final_Volumen_I_Intervenciones_territoriales.pdf',w:'docs/informe/Informe_final_Volumen_I_Intervenciones_territoriales.docx'};
-const informe=()=>`<div class="gru infi"><i style="background-image:url(img/informe.webp)"></i><div><b>Informe final. Intervenciones territoriales</b><span>Todo el trabajo de 2026, entidad por entidad, en un solo documento.</span></div><div class="bs"><a class="bt" href="${GH+INF.p}" target="_blank" rel="noopener" data-abrir="PDF" data-t="Informe final. Intervenciones territoriales">Abrir</a><a class="bt ll" href="${GH+INF.p}" download data-bajar>PDF<small>16 MB</small></a><a class="bt ll" href="${GH+INF.w}" download data-bajar>Word<small>18 MB</small></a></div></div>`;
+const informe=()=>`<div class="gru infi"><i style="background-image:url(img/informe.webp)"></i><div><b>Informe final. Intervenciones territoriales</b><span>Todo el trabajo de 2026, entidad por entidad, en un solo documento.</span></div><div class="bs"><a class="bt" href="${GH+INF.p}" target="_blank" rel="noopener" data-abrir="PDF" data-t="Informe final. Intervenciones territoriales">Abrir</a><a class="bt ll" href="${GH+INF.p}" download data-bajar>PDF<small>19 MB</small></a><a class="bt ll" href="${GH+INF.w}" download data-bajar>Word<small>12 MB</small></a></div></div>`;
 const KB=d=>{const n=parseFloat(d.z.replace(',','.'));return/MB/.test(d.z)?n*1024:n;},peso=L=>{const k=L.reduce((a,d)=>a+KB(d),0);return k<1024?Math.round(k)+' KB':(k/1024).toFixed(1).replace('.',',')+' MB';},BAJ=k=>DOCS.filter(d=>!d.so&&(!k||d.k===k)),nd=n=>n===1?'1 documento':n+' documentos';
 const docu=t=>{const d=DOCS.find(x=>x.f.includes(t));if(!d)throw new Error('doc '+t);return d;};
 const attr=d=>`href="${GH+d.f}" target="_blank" rel="noopener" data-abrir="${d.fm}" data-t="${esc(d.t)}"`;

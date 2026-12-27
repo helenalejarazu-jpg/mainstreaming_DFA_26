@@ -7,130 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
-// === AUTOSAVE ===
-const SAVE_KEY = "epig_verif_autosave_v1";
-
-function saveVerifState() {
-  try {
-    const state = {
-      fields: {},
-      radios: {},
-      data: data,
-      sel: sel,
-      dimApplies: dimApplies
-    };
-    document.querySelectorAll("input[type=text], textarea").forEach(el => {
-      if(el.id) state.fields[el.id] = el.value;
-    });
-    document.querySelectorAll("input[type=radio]:checked").forEach(el => {
-      if(el.name) state.radios[el.name] = el.value;
-    });
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch(e) { console.log("Autosave error:", e); }
-}
-
-function loadVerifState() {
-  try {
-    const saved = localStorage.getItem(SAVE_KEY);
-    if(!saved) return;
-    const state = JSON.parse(saved);
-    if(state.data && state.data.length > 0) {
-      data = state.data;
-      sel = state.sel || -1;
-      if(state.dimApplies) dimApplies = state.dimApplies;
-      renderTable();
-    }
-    if(state.fields) {
-      for(const [id, val] of Object.entries(state.fields)) {
-        const el = document.getElementById(id);
-        if(el) el.value = val;
-      }
-    }
-    if(state.radios) {
-      for(const [name, val] of Object.entries(state.radios)) {
-        const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
-        if(el) el.checked = true;
-      }
-    }
-    console.log("Estado de verificación restaurado");
-  } catch(e) { console.log("Load error:", e); }
-}
-
-function clearVerifState() {
-  localStorage.removeItem(SAVE_KEY);
-  location.reload();
-}
-
-document.addEventListener("input", () => setTimeout(saveVerifState, 500));
-document.addEventListener("change", () => setTimeout(saveVerifState, 500));
-
-// Load on start
-loadVerifState();
-
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
-// === AUTOSAVE ===
-const SAVE_KEY = "epig_verif_autosave_v1";
-
-function saveVerifState() {
-  try {
-    const state = {
-      fields: {},
-      radios: {},
-      data: data,
-      sel: sel,
-      dimApplies: dimApplies
-    };
-    document.querySelectorAll("input[type=text], textarea").forEach(el => {
-      if(el.id) state.fields[el.id] = el.value;
-    });
-    document.querySelectorAll("input[type=radio]:checked").forEach(el => {
-      if(el.name) state.radios[el.name] = el.value;
-    });
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch(e) { console.log("Autosave error:", e); }
-}
-
-function loadVerifState() {
-  try {
-    const saved = localStorage.getItem(SAVE_KEY);
-    if(!saved) return;
-    const state = JSON.parse(saved);
-    if(state.data && state.data.length > 0) {
-      data = state.data;
-      sel = state.sel || -1;
-      if(state.dimApplies) dimApplies = state.dimApplies;
-      renderTable();
-    }
-    if(state.fields) {
-      for(const [id, val] of Object.entries(state.fields)) {
-        const el = document.getElementById(id);
-        if(el) el.value = val;
-      }
-    }
-    if(state.radios) {
-      for(const [name, val] of Object.entries(state.radios)) {
-        const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
-        if(el) el.checked = true;
-      }
-    }
-    console.log("Estado de verificación restaurado");
-  } catch(e) { console.log("Load error:", e); }
-}
-
-function clearVerifState() {
-  localStorage.removeItem(SAVE_KEY);
-  location.reload();
-}
-
-document.addEventListener("input", () => setTimeout(saveVerifState, 500));
-document.addEventListener("change", () => setTimeout(saveVerifState, 500));
-
-// Load on start
-loadVerifState();
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root { --purple:#7B2D8E; --magenta:#C62270; --orange:#D85A30; --dark:#33303a; --gray:#6b6675; --lpurple:#D9B3E3; --bg:#F6F1F8; --green:#38a169; --red:#e53e3e; --yellow:#d69e2e; --radius:14px; --radius-sm:9px; --border:#ece7f0; --shadow-soft:0 4px 24px rgba(123,45,142,.07),0 1px 3px rgba(0,0,0,.04); }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -251,65 +128,96 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
     <img src="data:image/png;base64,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" alt="Red Kuorum" style="height:32px">
   </div>
   <p>Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.</p>
-  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">Versión 3.0 · julio 2026 — verificación de informes EPIG</p>
+  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">Versión 3.1 · diciembre 2026 — verificación de informes EPIG</p>
 </div>
 </div>
 
 <script>
 const T = {
-    title:"Herramienta de verificación de informes de evaluación previa de impacto de género",
-    subtitle:"Entidades locales del Territorio Histórico de Álava",
-    tabConsolidacion:"📂 Consolidación",tabVerificacion:"🔍 Verificación automática",tabProfesional:"✍ Verificación profesional",
-    consTitle:"Consolidación de evaluaciones",consDesc:"Cargue los archivos Excel generados por el personal técnico municipal con la herramienta EPIG. Seleccione uno para verificarlo.",
-    consUpload:"Pulse aquí para cargar archivos Excel",consDrag:"Puede cargar varios archivos a la vez",consExport:"📊 Descargar Excel consolidado",consClear:"Limpiar todo",
-    si:"Sí",no:"No",positivo:"Positivo",negOmision:"Negativo por omisión",negAdverso:"Negativo por impacto adverso",
-    decValidado:"✓ Validado",decValidadoObs:"✓ Validado con observaciones",decCorrecciones:"⟲ Requiere correcciones",decNoValidado:"✗ No validado",
-    footerText:"Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.",
-    thArchivo:"Archivo",thDenom:"Denominación",thArea:"Área",thTipo:"Tipo",thResult:"Resultado",thMedidas:"Medidas",thEstado:"Estado",thAccion:"Acción",
-    btnVerificar:"Verificar",btnSeleccionar:"Seleccionar",
-    d1:"Presencia",d2:"Participación",d3:"Recursos",d4:"Reconocimiento",
-    step1Title:"1. Cargar informes de evaluación",step2Title:"2. Configurar la verificación",step3Title:"3. Informe de verificación",
-    proObsGen:"Observaciones generales y recomendaciones",proDecision:"Decisión",proFirmante:"Persona firmante de la verificación (nombre, cargo, fecha)",
-    configIntro:"Antes de generar el informe de verificación, indique qué dimensiones de análisis eran pertinentes para esta norma. Si alguna dimensión no aplica, desmarque la casilla.",
-    btnVolver:"← Volver",btnGenerar:"Generar informe de verificación →",
-    btnWord:"📝 Descargar Word",btnPDF:"📄 Descargar PDF",btnExcel:"📊 Descargar Excel",
-    editHint:"✏️ Todos los textos del informe son editables — haga clic en cualquier párrafo para modificarlo antes de descargar.",
-    noFileVerif:"Seleccione un informe en la pestaña de Consolidación para verificarlo.",
-    noFilePro:"Primero ejecute la verificación automática.",
-    n_introTitle:"Informe de verificación de la evaluación previa de impacto de género",
-    n_introP1:"El presente informe tiene por objeto verificar la evaluación previa de impacto de género (EPIG) realizada para el proyecto normativo",
-    n_introP2:"promovido por el área de",n_introP3:"bajo la responsabilidad de",
-    n_introP4:"La verificación se realiza conforme a lo previsto en el artículo 20 del Decreto Legislativo 1/2023, de 16 de marzo, por el que se aprueba el texto refundido de la Ley para la Igualdad de Mujeres y Hombres y Vidas Libres de Violencia Machista contra las Mujeres de la Comunidad Autónoma de Euskadi, y tiene como finalidad comprobar que el informe de evaluación es completo, coherente y de calidad suficiente para garantizar la integración efectiva de la perspectiva de género en la norma evaluada.",
-    n_introStruct:"El informe se estructura en los siguientes apartados: datos del proyecto,",
-    n_introStructFull:"verificación de cada dimensión de análisis (presencia, participación, recursos y reconocimiento), valoración de las medidas propuestas",
-    n_introStructExempt:"verificación de la exención",
-    n_introStructEnd:", y valoración global con la decisión de la persona verificadora.",
-    n_datosTitle:"1. Datos del proyecto evaluado",n_datosLabel:"Completitud de los datos de identificación:",
-    n_datosCorresponde:"La evaluación corresponde a la norma",n_datosClasificada:"clasificada como",
-    n_datosCompletos:"Todos los campos de identificación del proyecto están correctamente cumplimentados.",
-    n_datosFaltan:"Se detectan los siguientes campos sin cumplimentar:",n_datosRecomienda:". Se recomienda completar estos datos para garantizar la trazabilidad del informe.",
-    n_datosNoObjEq:"No se han identificado objetivos específicos de igualdad. La ausencia de objetivos de igualdad es un indicador relevante: si el proyecto no se ha planteado objetivos en esta materia, es probable que la perspectiva de género no se haya integrado en su diseño.",
-    n_respLabel:"persona responsable",n_objEqLabel:"objetivos de igualdad",n_budgetLabel:"consignación presupuestaria",n_timingLabel:"momento procedimental",
-    n_exTitle:"2. Verificación de la exención",n_exMotivo:"Motivo de exención declarado:",
-    n_exAcoge:"El informe indica que la norma se acoge a la exención de realizar la evaluación completa, por el motivo:",
-    n_exValLabel:"Valoración de la justificación:",n_exAdecuada:"La justificación aportada tiene una extensión adecuada y argumenta las razones de la exención.",
-    n_exOblig:"Obligaciones mínimas:",n_exRecuerda:"Se recuerda que, aun en caso de exención, la norma debe incorporar el uso inclusivo y no sexista del lenguaje (art. 19.4 DL 1/2023) y la perspectiva de género en estudios y estadísticas cuando proceda (art. 17). El informe de evaluación exento se da por correcto en su formulación.",
-    n_exInsuf:"La justificación aportada es insuficiente. Se requiere una argumentación más desarrollada que explique por qué la norma carece de relevancia desde la perspectiva de género.",
-    n_firmaLabel:"Persona firmante:",n_firmaOk:"El informe está firmado por",n_firmaNo:"El informe no incluye la identificación de la persona firmante. La persona responsable de la evaluación debe quedar identificada.",
-    n_dimTitle:"2. Verificación por dimensiones de análisis",n_dimNA:"La persona verificadora ha considerado que esta dimensión no es pertinente para el ámbito de la norma evaluada. No se requiere análisis en esta dimensión.",
-    n_amplitud:"Amplitud del diagnóstico:",n_amplVacio:"El diagnóstico de situación en esta dimensión no ha sido cumplimentado o se ha indicado \"no aplica\". Dado que esta dimensión es pertinente para la norma evaluada, la ausencia de análisis constituye una carencia significativa del informe.",
-    n_amplEscueto:"El diagnóstico de situación ha sido cumplimentado pero resulta muy escueto. Un análisis de esta dimensión requiere, como mínimo, la aportación de datos, la identificación de las desigualdades existentes y la interpretación de lo que esos datos significan para la situación de mujeres y hombres.",
-    n_amplOk:"El diagnóstico de situación ha sido cumplimentado con una extensión adecuada.",n_amplDatosOk:"El análisis incorpora datos y referencias relevantes para esta dimensión.",
-    n_amplDatosNo1:"No se aportan datos desagregados por sexo ni referencias a fuentes estadísticas.",n_amplDatosNo2:"No se analiza la composición por sexo de los órganos de decisión.",n_amplDatosNo3:"No se analizan los recursos implicados ni su distribución entre mujeres y hombres.",n_amplDatosNo4:"No se analizan los factores culturales o simbólicos que generan o mantienen las desigualdades.",
-    n_brechaLabel:"Identificación de brecha:",n_brechaVacia:"No se ha indicado si se detecta o no brecha o desigualdad en esta dimensión. Este campo es obligatorio.",n_brechaSi:"El informe declara que se detecta brecha o desigualdad en esta dimensión.",n_brechaNo:"El informe declara que no se detecta brecha o desigualdad. La persona verificadora deberá valorar si este resultado se debe a un análisis insuficiente o si efectivamente la norma no genera impacto diferenciado en esta dimensión.",
-    n_cohLabel:"Coherencia diagnóstico-medidas-impacto:",n_cohOk:"Se detecta brecha, se prevé que la norma contribuirá a disminuir las desigualdades y se explica el impacto previsto de las medidas. El análisis es internamente coherente.",n_cohSinExpl:"Se detecta brecha y se prevé contribución, pero no se explica qué impacto tendrán las medidas. Esta falta de concreción debilita el análisis.",n_cohBrechaSinPrev:"Se reconoce la existencia de brecha pero se indica que la norma no contribuirá a disminuirla.",n_cohSinMedidas:"Tampoco se identifican medidas correctoras. Esta situación sugiere un impacto negativo por omisión en esta dimensión.",n_cohContradiccion:"Sin embargo, se identifican medida/s, lo cual es contradictorio con la declaración de que la norma no contribuirá a la mejora.",n_cohNoBrechaOk:"Al no detectarse brecha, no se requiere previsión de contribución ni medidas específicas en esta dimensión.",n_cohIncompleto:"No es posible valorar la coherencia porque faltan datos en el informe (brecha o previsión sin contestar).",
-    n_medLabel:"Medidas propuestas:",n_medHay:"Se identifican medida/s en esta dimensión:",n_medNoConBrecha:"No se identifica ninguna medida en esta dimensión pese a haberse detectado brecha. Se recomienda incorporar medidas concretas.",n_medNo:"No se identifican medidas específicas en esta dimensión.",
-    n_medConsolidado:"3. Medidas identificadas en el conjunto del informe",n_medGlobalLabel:"Valoración global de las medidas:",n_medCero:"El informe no identifica ninguna medida para promover la igualdad o corregir las desigualdades detectadas. La ausencia total de medidas es una carencia crítica, especialmente si se han detectado brechas en alguna dimensión.",n_medTotal:"El informe identifica un total de",n_medMedidas:"medida/s.",n_medDiversidad:"Diversidad de las medidas:",n_medPocoDiv:"Todas las medidas pertenecen al mismo grupo. Se recomienda diversificar (acción positiva, medidas prohibitivas, medidas complementarias, etc.) para abordar las desigualdades desde diferentes ángulos.",n_medPocas:"Se identifican pocas medidas. Se recomienda ampliar el análisis.",n_medDivOk:"Las medidas abarcan grupo/s diferentes, lo que indica una diversidad adecuada en el enfoque.",
-    n_normTitle:"4. Verificación del cumplimiento normativo",n_normTransLabel:"Mandatos transversales del DL 1/2023:",n_normNada:"El informe no incluye información sobre el checklist normativo. Toda norma debería incorporar, como mínimo, el uso inclusivo y no sexista del lenguaje (art. 19.4) y, cuando proceda, la desagregación de datos por sexo (art. 17).",n_normNingunTrans:"No se ha marcado ningún mandato transversal.",n_normTransHay:"El informe declara haber incorporado mandato/s transversal/es:",n_normNoA6:"No se ha marcado el mandato de lenguaje inclusivo y no sexista (art. 19.4), que es aplicable a toda norma sin excepción.",n_normNoA4:"No se ha marcado el mandato de datos desagregados por sexo (art. 17).",n_normSectLabel:"Mandatos sectoriales:",n_normSectHay:"Se han marcado mandato/s sectorial/es:",n_normCumplLabel:"Explicación del cumplimiento:",n_normCumplOk:"El informe incluye una explicación sobre cómo se garantiza el cumplimiento normativo.",
-    n_resTitle:"5. Valoración del resultado declarado",n_resLabel:"Resultado declarado:",n_resNoResult:"El informe no incluye una valoración global del impacto de género. Este campo es obligatorio y su ausencia impide dar por válido el informe.",n_resEs:"El resultado declarado es:",n_resCohLabel:"Coherencia del resultado:",n_resPosSinMed:"Se declara un resultado positivo pero no se ha identificado ninguna medida que sustente esta valoración.",n_resPosConMed:"El resultado positivo es coherente con las medidas identificadas.",n_resNegOk:"El resultado negativo es coherente con la ausencia o insuficiencia de medidas correctoras.",
-    n_justLabel:"Justificación:",n_justOk:"El informe incluye una justificación del resultado con extensión adecuada.",n_justNo:"La justificación del resultado es insuficiente o está ausente.",
-    n_obsVerif:"Observaciones de la persona verificadora sobre esta dimensión:"
-  };
+  "n_introTitle": "Informe de verificación de la evaluación previa de impacto de género",
+  "n_introP1": "El presente informe tiene por objeto verificar la evaluación previa de impacto de género (EPIG) realizada para el proyecto normativo",
+  "n_introP2": "promovido por el área de",
+  "n_introP3": "bajo la responsabilidad de",
+  "n_introP4": "La verificación se realiza conforme a lo previsto en el artículo 20 del Decreto Legislativo 1/2023, de 16 de marzo, por el que se aprueba el texto refundido de la Ley para la Igualdad de Mujeres y Hombres y Vidas Libres de Violencia Machista contra las Mujeres, y tiene como finalidad comprobar que el informe de evaluación es completo, coherente y de calidad suficiente para garantizar la integración efectiva de la perspectiva de género en la norma evaluada.",
+  "n_introStruct": "El informe se estructura en los siguientes apartados: datos del proyecto,",
+  "n_introStructFull": "verificación de cada dimensión de análisis (presencia, participación, recursos y reconocimiento), valoración de las medidas propuestas",
+  "n_introStructExempt": "verificación de la exención",
+  "n_introStructEnd": ", y valoración global con la decisión de la persona verificadora.",
+  "n_datosTitle": "1. Datos del proyecto evaluado",
+  "n_datosLabel": "Completitud de los datos de identificación:",
+  "n_datosCorresponde": "La evaluación corresponde a la norma",
+  "n_datosClasificada": "clasificada como",
+  "n_datosCompletos": "Todos los campos de identificación del proyecto están correctamente cumplimentados.",
+  "n_datosFaltan": "Se detectan los siguientes campos sin cumplimentar:",
+  "n_datosRecomienda": ". Se recomienda completar estos datos para garantizar la trazabilidad del informe.",
+  "n_datosNoObjEq": "No se han identificado objetivos específicos de igualdad. La ausencia de objetivos de igualdad es un indicador relevante: si el proyecto no se ha planteado objetivos en esta materia, es probable que la perspectiva de género no se haya integrado en su diseño.",
+  "n_respLabel": "persona responsable",
+  "n_objEqLabel": "objetivos de igualdad",
+  "n_budgetLabel": "consignación presupuestaria",
+  "n_timingLabel": "momento procedimental",
+  "n_exTitle": "2. Verificación de la exención",
+  "n_exMotivo": "Motivo de exención declarado:",
+  "n_exAcoge": "El informe indica que la norma se acoge a la exención de realizar la evaluación completa, por el motivo:",
+  "n_exValLabel": "Valoración de la justificación:",
+  "n_exAdecuada": "La justificación aportada tiene una extensión adecuada y argumenta las razones de la exención.",
+  "n_exOblig": "Obligaciones mínimas:",
+  "n_exRecuerda": "Se recuerda que, aun en caso de exención, la norma debe incorporar el uso inclusivo y no sexista del lenguaje (art. 19.4 DL 1/2023) y la perspectiva de género en estudios y estadísticas cuando proceda (art. 17). El informe de evaluación exento se da por correcto en su formulación.",
+  "n_exInsuf": "La justificación aportada es insuficiente. Se requiere una argumentación más desarrollada que explique por qué la norma carece de relevancia desde la perspectiva de género.",
+  "n_firmaLabel": "Persona firmante:",
+  "n_firmaOk": "El informe está firmado por",
+  "n_firmaNo": "El informe no incluye la identificación de la persona firmante. La persona responsable de la evaluación debe quedar identificada.",
+  "n_dimTitle": "2. Verificación por dimensiones de análisis",
+  "n_dimNA": "La persona verificadora ha considerado que esta dimensión no es pertinente para el ámbito de la norma evaluada. No se requiere análisis en esta dimensión.",
+  "n_amplitud": "Amplitud del diagnóstico:",
+  "n_amplVacio": "El diagnóstico de situación en esta dimensión no ha sido cumplimentado o se ha indicado \"no aplica\". Dado que esta dimensión es pertinente para la norma evaluada, la ausencia de análisis constituye una carencia significativa del informe.",
+  "n_amplEscueto": "El diagnóstico de situación ha sido cumplimentado pero resulta muy escueto. Un análisis de esta dimensión requiere, como mínimo, la aportación de datos, la identificación de las desigualdades existentes y la interpretación de lo que esos datos significan para la situación de mujeres y hombres.",
+  "n_amplOk": "El diagnóstico de situación ha sido cumplimentado con una extensión adecuada.",
+  "n_amplDatosOk": "El análisis incorpora datos y referencias relevantes para esta dimensión.",
+  "n_amplDatosNo1": "No se aportan datos desagregados por sexo ni referencias a fuentes estadísticas.",
+  "n_amplDatosNo2": "No se analiza la composición por sexo de los órganos de decisión.",
+  "n_amplDatosNo3": "No se analizan los recursos implicados ni su distribución entre mujeres y hombres.",
+  "n_amplDatosNo4": "No se analizan los factores culturales o simbólicos que generan o mantienen las desigualdades.",
+  "n_brechaLabel": "Identificación de brecha:",
+  "n_brechaVacia": "No se ha indicado si se detecta o no brecha o desigualdad en esta dimensión. Este campo es obligatorio.",
+  "n_brechaSi": "El informe declara que se detecta brecha o desigualdad en esta dimensión.",
+  "n_brechaNo": "El informe declara que no se detecta brecha o desigualdad. La persona verificadora deberá valorar si este resultado se debe a un análisis insuficiente o si efectivamente la norma no genera impacto diferenciado en esta dimensión.",
+  "n_cohLabel": "Coherencia diagnóstico-medidas-impacto:",
+  "n_cohOk": "Se detecta brecha, se prevé que la norma contribuirá a disminuir las desigualdades y se explica el impacto previsto de las medidas. El análisis es internamente coherente.",
+  "n_cohSinExpl": "Se detecta brecha y se prevé contribución, pero no se explica qué impacto tendrán las medidas. Esta falta de concreción debilita el análisis.",
+  "n_cohBrechaSinPrev": "Se reconoce la existencia de brecha pero se indica que la norma no contribuirá a disminuirla.",
+  "n_cohSinMedidas": "Tampoco se identifican medidas correctoras. Esta situación sugiere un impacto negativo por omisión en esta dimensión.",
+  "n_cohContradiccion": "Sin embargo, se identifican medidas, lo cual es contradictorio con la declaración de que la norma no contribuirá a la mejora.",
+  "n_cohNoBrechaOk": "Al no detectarse brecha, no se requiere previsión de contribución ni medidas específicas en esta dimensión.",
+  "n_cohIncompleto": "No es posible valorar la coherencia porque faltan datos en el informe (brecha o previsión sin contestar).",
+  "n_medLabel": "Medidas propuestas:",
+  "n_medNoConBrecha": "No se identifica ninguna medida en esta dimensión pese a haberse detectado brecha. Se recomienda incorporar medidas concretas.",
+  "n_medNo": "No se identifican medidas específicas en esta dimensión.",
+  "n_medConsolidado": "3. Medidas identificadas en el conjunto del informe",
+  "n_medGlobalLabel": "Valoración global de las medidas:",
+  "n_medCero": "El informe no identifica ninguna medida para promover la igualdad o corregir las desigualdades detectadas. La ausencia total de medidas es una carencia crítica, especialmente si se han detectado brechas en alguna dimensión.",
+  "n_medTotal": "El informe identifica un total de",
+  "n_medDiversidad": "Diversidad de las medidas:",
+  "n_medPocoDiv": "Todas las medidas pertenecen al mismo grupo. Se recomienda diversificar (acción positiva, medidas prohibitivas, medidas complementarias, etc.) para abordar las desigualdades desde diferentes ángulos.",
+  "n_normTitle": "4. Verificación del cumplimiento normativo",
+  "n_normTransLabel": "Mandatos transversales del DL 1/2023:",
+  "n_normNada": "El informe no incluye información sobre la lista de comprobación normativa. Toda norma debería incorporar, como mínimo, el uso inclusivo y no sexista del lenguaje (art. 19.4) y, cuando proceda, la desagregación de datos por sexo (art. 17).",
+  "n_normNingunTrans": "No se ha marcado ningún mandato transversal.",
+  "n_normTransHay": "El informe declara haber incorporado los siguientes mandatos transversales:",
+  "n_normNoA6": "No se ha marcado el mandato de lenguaje inclusivo y no sexista (art. 19.4), que es aplicable a toda norma sin excepción.",
+  "n_normNoA4": "No se ha marcado el mandato de datos desagregados por sexo (art. 17).",
+  "n_normSectHay": "Se han marcado los siguientes mandatos sectoriales:",
+  "n_normCumplOk": "El informe incluye una explicación sobre cómo se garantiza el cumplimiento normativo.",
+  "n_resTitle": "5. Valoración del resultado declarado",
+  "n_resLabel": "Resultado declarado:",
+  "n_resNoResult": "El informe no incluye una valoración global del impacto de género. Este campo es obligatorio y su ausencia impide dar por válido el informe.",
+  "n_resEs": "El resultado declarado es:",
+  "n_resCohLabel": "Coherencia del resultado:",
+  "n_resPosSinMed": "Se declara un resultado positivo pero no se ha identificado ninguna medida que sustente esta valoración.",
+  "n_justLabel": "Justificación:",
+  "n_justOk": "El informe incluye una justificación del resultado con extensión adecuada.",
+  "n_justNo": "La justificación del resultado es insuficiente o está ausente.",
+  "n_obsVerif": "Observaciones de la persona verificadora sobre esta dimensión:"
+};
 
 function t(k) { return T[k] || k; }
 
@@ -324,8 +232,22 @@ function goStep(n) {
   window.scrollTo(0,0);
 }
 
+// Etiquetas de la herramienta de elaboración, para mostrar en este idioma los códigos y las opciones del Excel
+const LBL = {"exempt":{"org":"Tiene un carácter esencialmente organizativo (decretos de estructura, órganos consultivos de personal público, registros administrativos, u otra norma organizativa sin participación ciudadana)","refund":"Su objeto es refundir normas ya vigentes, siempre y cuando la norma anterior llevase EPIG","modif":"Su objeto es modificar normas vigentes sin que la modificación resulte sustancial respecto a la situación de mujeres y hombres, siempre y cuando la norma anterior llevase EPIG","sinrel":"Carece de relevancia desde el punto de vista del género","otro":"Otro acto administrativo"},"normcat":{"ord":"Ordenanza","reg":"Reglamento","pres":"Norma presupuestaria","urb":"Norma urbanística","plan":"Plan o programa con carácter normativo","subv":"Bases reguladoras de subvenciones","modif":"Modificación sustancial","otro":"Otro instrumento normativo"},"timing":{"t1":"Aspectos fundamentales perfilados, texto no redactado","t2":"Durante la redacción","t3":"Texto redactado, antes de aprobación","t4":"Tras aprobación inicial"},"result":{"POS":"POSITIVO","NEG_O":"NEGATIVO POR OMISIÓN","NEG_A":"NEGATIVO POR IMPACTO ADVERSO"},"yn":{"si":"Sí","no":"No"}};
+function lbl(kind, code) { return (LBL[kind] && LBL[kind][code]) || code || ""; }
+const OPC = {"A":["Mejora del conocimiento diferencial","Incorporación de la igualdad como principio","Uso no sexista del lenguaje","Participación de personas con formación en género","Igualdad como criterio en procesos","Otras"],"B":["En tribunales de selección","En jurados","En órganos consultivos","En órganos directivos","Otras"],"C":["Para las mujeres","Para la implicación de los hombres","Otras"],"D":["Víctimas de violencia","Familias monomarentales","Personas cuidadoras","Otras"],"E":["Edad","Nivel de renta","Orientación sexual","Discapacidad","Etnia","Origen nacional","Zona rural","Otras"],"F":["Discriminación por sexo","Uso sexista del lenguaje","Otras"],"G":["Difusión","Seguimiento y evaluación","Estadísticas","Sensibilización y formación","Planes de igualdad","Estructuras o servicios","Otras"]};
+const OPC_TODAS = [{"A":["Mejora del conocimiento diferencial","Incorporación de la igualdad como principio","Uso no sexista del lenguaje","Participación de personas con formación en género","Igualdad como criterio en procesos","Otras"],"B":["En tribunales de selección","En jurados","En órganos consultivos","En órganos directivos","Otras"],"C":["Para las mujeres","Para la implicación de los hombres","Otras"],"D":["Víctimas de violencia","Familias monomarentales","Personas cuidadoras","Otras"],"E":["Edad","Nivel de renta","Orientación sexual","Discapacidad","Etnia","Origen nacional","Zona rural","Otras"],"F":["Discriminación por sexo","Uso sexista del lenguaje","Otras"],"G":["Difusión","Seguimiento y evaluación","Estadísticas","Sensibilización y formación","Planes de igualdad","Estructuras o servicios","Otras"]},{"A":["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"],"B":["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"],"C":["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"],"D":["Indarkeriaren biktimak","Ama bakarreko familiak","Zaintzaileak","Beste batzuk"],"E":["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"],"F":["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"],"G":["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]},{"A":["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"],"B":["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"],"C":["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"],"D":["Indarkeria-biktimak","Familia gurasobakarrak","Zaintzaileak","Beste batzuk"],"E":["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"],"F":["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"],"G":["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]}];
+function opcion(g, txt) { for(const o of OPC_TODAS) { const i = (o[g]||[]).indexOf(txt); if(i>=0) return OPC[g][i]; } return txt; }
+const MAND = {"A1":["Principios generales de igualdad","Art. 3"],"A2":["Presupuestos con perspectiva de género","Art. 15"],"A3":["Planificación para la igualdad","Art. 16"],"A4":["Datos desagregados por sexo","Art. 17"],"A5":["Formación del personal en igualdad","Art. 18"],"A6":["Lenguaje inclusivo y no sexista","Art. 19.4"],"A7":["Cláusulas en contratación pública","Art. 22"],"A8":["Cláusulas en subvenciones","Art. 23"],"A9":["Cláusulas en convenios","Art. 2.5"],"A10":["Perspectiva de género en planes sectoriales","Art. 25"],"A11":["Representación equilibrada","Art. 3.10"],"A12":["Infracciones y sanciones","Arts. 76-83"],"B1":["Cultura, comunicación y publicidad","Arts. 28-30"],"B2":["Educación y coeducación","Arts. 31-36"],"B3":["Trabajo, empleo e igualdad retributiva","Arts. 37-47"],"B4":["Derechos sociales e inclusión","Arts. 48-49"],"B5":["Territorio, urbanismo, vivienda y transporte","Art. 50"],"B6":["Conciliación y cuidados","Arts. 51-53"],"B7":["Violencia machista","Arts. 54-66"],"B8":["Participación sociopolítica","Arts. 26-27"],"B9":["Sector privado","Arts. 67-75"]};
+function mandato(id, art, short) { const m = MAND[id]; return {id:id, art:m?m[1]:art, short:m?m[0]:short}; }
+function escHTML(x) { return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escObj(x) { return typeof x==="string" ? escHTML(x) : Array.isArray(x) ? x.map(escObj) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,escObj(v)])) : x; }
+
+const ACTO_OTRO = ["Otro acto administrativo","Beste administrazio-egintza bat"];
+
 // === UPLOAD ===
 function handleUpload(input) {
+  if(typeof XLSX === "undefined") { alert("Para cargar los archivos Excel se necesita conexión a internet (se carga una librería externa)."); input.value=""; return; }
   Array.from(input.files).forEach(file => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -340,7 +262,7 @@ function handleUpload(input) {
           file:file.name, denom:gv(datos,"Denominación"), area:gv(datos,"Área"),
           resp:gv(datos,"Responsable"), obj:gv(datos,"Objetivos"), objEq:gv(datos,"Objetivos igualdad"),
           budget:gv(datos,"Presupuesto"), timing:gv(datos,"Momento"),
-          exempt:gv(datos,"Exención"), normcat:gv(datos,"Tipo norma"), normname:gv(datos,"Denominación norma"),
+          exempt:gv(datos,"Exención") || (gv(datos,"Instrumento")==="acto" && ACTO_OTRO.includes((datos.find(r=>r[0]==="Exención")||[])[2]) ? "otro" : ""), obsExempt:gv(datos,"Observaciones exención"), normcat:gv(datos,"Tipo norma"), normname:gv(datos,"Denominación norma"),
           result:gv(res,"Valoración"), justif:gv(res,"Justificación"), signatory:gv(res,"Firmante"),
           d:{}, measures:[]
         };
@@ -348,15 +270,15 @@ function handleUpload(input) {
           const row = dims.find(r=>r[0]===name);
           entry.d["d"+(i+1)] = row ? {diag:row[1]||"",gap:row[2]||"",prev:row[3]||"",expl:row[4]||""} : {diag:"",gap:"",prev:"",expl:""};
         });
-        meds.forEach(r => { if(r[0]&&r[0]!=="MEDIDAS"&&r[0]!=="Grupo"&&r[1]!=="Sin medidas") entry.measures.push({group:r[0],option:r[1],article:r[2]||"",dim:r[3]||""}); });
+        meds.forEach(r => { if(r[0]&&r[0]!=="MEDIDAS"&&r[0]!=="Grupo"&&r[1]!=="Sin medidas") entry.measures.push({group:r[0],option:opcion(r[0],r[1]),article:r[2]||"",dim:r[3]||""}); });
         // Read Normativa sheet
         const norm = wb.Sheets["Normativa"] ? XLSX.utils.sheet_to_json(wb.Sheets["Normativa"],{header:1}) : [];
         entry.mandatesTrans = [];
         entry.mandatesSect = [];
         entry.legalExpl = "";
         norm.forEach(r => {
-          if(r[0]==="Transversal" && r[4]==="Sí") entry.mandatesTrans.push({id:r[1],art:r[2],short:r[3]});
-          if(r[0]==="Sectorial" && r[4]==="Sí") entry.mandatesSect.push({id:r[1],art:r[2],short:r[3]});
+          if(r[0]==="Transversal" && r[4]==="Sí") entry.mandatesTrans.push(mandato(r[1],r[2],r[3]));
+          if(r[0]==="Sectorial" && r[4]==="Sí") entry.mandatesSect.push(mandato(r[1],r[2],r[3]));
           if(r[0]==="Explicación cumplimiento") entry.legalExpl = r[1]||"";
         });
         data.push(entry);
@@ -371,8 +293,8 @@ function handleUpload(input) {
 function renderTable() {
   if(!data.length) { document.getElementById("cons-table").innerHTML=""; document.getElementById("cons-actions").style.display="none"; return; }
   let html = `<table><tr><th>Archivo</th><th>Denominación</th><th>Área</th><th>Resultado</th><th>Medidas</th><th></th></tr>`;
-  data.forEach((d,i) => {
-    html += `<tr><td style="font-size:10px">${d.file}</td><td>${d.denom}</td><td>${d.area}</td><td>${d.result||"—"}</td><td>${d.measures.length}</td><td><button class="btn btn-primary" style="padding:4px 12px;font-size:11px" onclick="selectEpig(${i})">Verificar</button></td></tr>`;
+  escObj(data).forEach((d,i) => {
+    html += `<tr><td style="font-size:10px">${d.file}</td><td>${d.denom}</td><td>${d.area}</td><td>${lbl("result",d.result)||"—"}</td><td>${d.measures.length}</td><td><button class="btn btn-primary" style="padding:4px 12px;font-size:11px" onclick="selectEpig(${i})">Verificar</button></td></tr>`;
   });
   html += `</table>`;
   document.getElementById("cons-table").innerHTML = html;
@@ -384,7 +306,7 @@ function clearAll() { data=[]; sel=-1; renderTable(); }
 function exportConsolidated() {
   const wb = XLSX.utils.book_new();
   const rows = [["Archivo","Denominación","Área","Tipo","Resultado","Medidas"]];
-  data.forEach(d => rows.push([d.file,d.denom,d.area,d.normcat,d.result,d.measures.length]));
+  data.forEach(d => rows.push([d.file,d.denom,d.area,lbl("normcat",d.normcat),lbl("result",d.result),d.measures.length]));
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws["!cols"]=[{wch:20},{wch:35},{wch:15},{wch:15},{wch:10},{wch:8}];
   XLSX.utils.book_append_sheet(wb,ws,"Consolidado");
@@ -393,6 +315,12 @@ function exportConsolidated() {
 
 // === SELECT & CONFIGURE ===
 function selectEpig(idx) {
+  if(idx !== sel) {
+    // Las observaciones y la decisión son de cada evaluación: no se arrastran a la siguiente
+    document.getElementById("pro-obs").value = "";
+    document.querySelectorAll('input[name="decision"]').forEach(r => r.checked = false);
+    document.getElementById("report-content").innerHTML = "";
+  }
   sel = idx;
   const d = data[idx];
   document.getElementById("step2-denom").textContent = d.denom || d.file;
@@ -409,9 +337,13 @@ function selectEpig(idx) {
 // === GENERATE NARRATIVE REPORT ===
 function runVerification() {
   if(sel<0) return;
-  const d = data[sel];
-  const isExempt = d.exempt && d.exempt !== "NO" && d.exempt !== "";
-  const resultLabels = {POS:"POSITIVO",NEG_O:"NEGATIVO POR OMISIÓN",NEG_A:"NEGATIVO POR IMPACTO ADVERSO"};
+  // Al volver a generar el informe se conservan las observaciones ya escritas
+  const obsPrev = {};
+  ["d1","d2","d3","d4"].forEach(dk => { obsPrev[dk] = document.getElementById("obs-"+dk)?.value || ""; });
+  const d = escObj(data[sel]);
+  const isExempt = !!d.exempt && !["NO","empleo","traslado"].includes(d.exempt);
+  const justifEx = [d.justif, d.obsExempt].filter(Boolean).join(" ");
+  const resultLabels = LBL.result;
   let report = "";
 
   // --- INTRODUCCIÓN ---
@@ -428,7 +360,7 @@ function runVerification() {
   report += `<h3>${t("n_datosTitle")}</h3>`;
   let datosNarr = `<span class="dim-label">${t("n_datosLabel")}</span>`;
   datosNarr += `<p>${t("n_datosCorresponde")} "${d.denom}"`;
-  if(d.normcat) datosNarr += `, ${t("n_datosClasificada")} ${d.normcat}`;
+  if(d.normcat) datosNarr += `, ${t("n_datosClasificada")} ${lbl("normcat",d.normcat)}`;
   if(d.normname) datosNarr += ` (${d.normname})`;
   datosNarr += `.</p>`;
   const cv = [];
@@ -445,8 +377,8 @@ function runVerification() {
   if(isExempt) {
     report += `<h3>${t("n_exTitle")}</h3>`;
     let exNarr = `<span class="dim-label">${t("n_exMotivo")}</span>`;
-    exNarr += `<p>${t("n_exAcoge")} "${d.exempt}".</p>`;
-    if(d.justif && d.justif.trim().length > 50) {
+    exNarr += `<p>${t("n_exAcoge")} "${lbl("exempt",d.exempt)}".</p>`;
+    if(justifEx.trim().length > 50) {
       exNarr += `<span class="dim-label">${t("n_exValLabel")}</span>`;
       exNarr += `<p>${t("n_exAdecuada")}</p>`;
       exNarr += `<span class="dim-label">${t("n_exOblig")}</span>`;
@@ -455,7 +387,7 @@ function runVerification() {
       exNarr += `<span class="dim-label">${t("n_exValLabel")}</span>`;
       exNarr += `<p>${t("n_exInsuf")}</p>`;
     }
-    report += `<div class="narrative ${d.justif && d.justif.trim().length > 50 ? "ok" : "warn"}" contenteditable="true">${exNarr}</div>`;
+    report += `<div class="narrative ${justifEx.trim().length > 50 ? "ok" : "warn"}" contenteditable="true">${exNarr}</div>`;
 
     // Firmante
     if(d.signatory) {
@@ -470,9 +402,9 @@ function runVerification() {
 
     const dimDescs = {
       d1: { dataKw:/(mujer|hombre|%|porcentaje|dato|datu|emakume|gizon|segregaci|brecha)/i, noDataKey:"n_amplDatosNo1" },
-      d2: { dataKw:/(composici|representaci|40|equilibr|osaera|ordezkaritza|órgano|comisión|junta)/i, noDataKey:"n_amplDatosNo2" },
-      d3: { dataKw:/(recurso|presupuest|gasto|subvenci|horario|tiempo|transporte|vivienda|baliabide|aurrekontu)/i, noDataKey:"n_amplDatosNo3" },
-      d4: { dataKw:/(estereotip|rol|cuidado|división sexual|androcent|sexis|zaintza)/i, noDataKey:"n_amplDatosNo4" }
+      d2: { dataKw:/(composici|representaci|40|equilibr|osaera|ordezkaritza|órgano|comisión|junta|orekat|organo|batzorde|epaimahai)/i, noDataKey:"n_amplDatosNo2" },
+      d3: { dataKw:/(recurso|presupuest|gasto|subvenci|horario|tiempo|transporte|vivienda|baliabide|aurrekontu|gastu|dirulaguntz|ordutegi|denbora|garraio|etxebizitza)/i, noDataKey:"n_amplDatosNo3" },
+      d4: { dataKw:/(estereotip|rol|cuidado|división sexual|androcent|sexis|zaintza|zainket|lanaren banaketa sexual)/i, noDataKey:"n_amplDatosNo4" }
     };
 
     ["d1","d2","d3","d4"].forEach((dk,i) => {
@@ -487,7 +419,7 @@ function runVerification() {
       }
 
       let narr = "";
-      const hasDiag = dim.diag && dim.diag.trim().length > 10 && !/^no aplica\.?$/i.test(dim.diag.trim());
+      const hasDiag = dim.diag && dim.diag.trim().length > 10 && !/^(no aplica|ez da aplikagarria|ez dagokio)\.?$/i.test(dim.diag.trim());
       const diagLen = dim.diag ? dim.diag.trim().length : 0;
       const hasData = hasDiag && info.dataKw.test(dim.diag);
       const hasGap = dim.gap === "si";
@@ -508,7 +440,7 @@ function runVerification() {
       } else {
         narr += `<p>${t("n_amplOk")}`;
         if(hasData) narr += ` ${t("n_amplDatosOk")}`;
-        else narr += ` Sin embargo, ${t(info.noDataKey)}`;
+        else narr += ` Sin embargo, ${t(info.noDataKey).replace(/^./, c => c.toLowerCase())}`;
         narr += `</p>`;
         if(!hasData && level === "ok") level = "warn";
       }
@@ -550,7 +482,7 @@ function runVerification() {
       // Medidas
       narr += `<span class="dim-label">${t("n_medLabel")}</span>`;
       if(dimMeasures.length > 0) {
-        narr += `<p>Se identifican ${dimMeasures.length} medida/s en esta dimensión: ${dimMeasures.map(m => m.option + (m.article ? " ("+m.article+")" : "")).join("; ")}.</p>`;
+        narr += `<p>${dimMeasures.length===1 ? "Se identifica 1 medida" : "Se identifican "+dimMeasures.length+" medidas"} en esta dimensión: ${dimMeasures.map(m => m.option + (m.article ? " ("+m.article+")" : "")).join("; ")}.</p>`;
       } else if(hasGap) {
         narr += `<p>${t("n_medNoConBrecha")}</p>`;
         if(level === "ok") level = "warn";
@@ -572,10 +504,10 @@ function runVerification() {
       report += `<div class="narrative fail" contenteditable="true">${medNarr}</div>`;
     } else {
       medNarr = `<span class="dim-label">${t("n_medGlobalLabel")}</span>`;
-      medNarr += `<p>${t("n_medTotal")} ${d.measures.length} ${t("n_medMedidas")}</p>`;
+      medNarr += `<p>${t("n_medTotal")} ${d.measures.length} ${d.measures.length===1?"medida":"medidas"}.</p>`;
       const byGroup = {};
       d.measures.forEach(m => { if(!byGroup[m.group]) byGroup[m.group]=[]; byGroup[m.group].push(m); });
-      for(const [g,ms] of Object.entries(byGroup)) medNarr += `<p><strong>${t("grupo")||"Grupo"} ${g}:</strong> ${ms.map(m=>m.option).join(", ")}.</p>`;
+      for(const [g,ms] of Object.entries(byGroup)) medNarr += `<p><strong>Grupo ${g}:</strong> ${ms.map(m=>m.option).join(", ")}.</p>`;
       const groups = new Set(d.measures.map(m=>m.group));
       if(groups.size === 1 && d.measures.length > 1) {
         medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>${t("n_medPocoDiv")}</p>`;
@@ -584,7 +516,7 @@ function runVerification() {
         medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Se identifican pocas medidas (${d.measures.length}). Se recomienda ampliar el análisis para incorporar un abanico más amplio de medidas correctoras.</p>`;
         report += `<div class="narrative warn" contenteditable="true">${medNarr}</div>`;
       } else {
-        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Las medidas abarcan ${groups.size} grupo/s diferentes, lo que indica una diversidad adecuada en el enfoque.</p>`;
+        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Las medidas abarcan ${groups.size} ${groups.size===1?"grupo":"grupos diferentes"}, lo que indica una diversidad adecuada en el enfoque.</p>`;
         report += `<div class="narrative ok" contenteditable="true">${medNarr}</div>`;
       }
     }
@@ -635,7 +567,7 @@ function runVerification() {
         resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>${t("n_resPosSinMed")}</p>`;
         report += `<div class="narrative fail" contenteditable="true">${resNarr}</div>`;
       } else if(d.result === "POS") {
-        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>El resultado positivo es coherente con las ${d.measures.length} medidas identificadas.</p>`;
+        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>El resultado positivo es coherente con ${d.measures.length===1?"la medida identificada":"las "+d.measures.length+" medidas identificadas"}.</p>`;
         report += `<div class="narrative ok" contenteditable="true">${resNarr}</div>`;
       } else {
         resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>El resultado negativo es coherente con la ausencia o insuficiencia de medidas correctoras.</p>`;
@@ -656,12 +588,13 @@ function runVerification() {
 
   report += `<p class="edit-hint">✏️ Recuerde: puede editar cualquier párrafo haciendo clic sobre él antes de descargar el informe.</p>`;
   document.getElementById("report-content").innerHTML = report;
+  ["d1","d2","d3","d4"].forEach(dk => { const el = document.getElementById("obs-"+dk); if(el) el.value = obsPrev[dk]; });
   goStep(3);
 }
 
 // === EXPORT FUNCTIONS ===
 function getReportHTML(forDoc) {
-  const d = data[sel];
+  const d = escObj(data[sel]);
   const obs = document.getElementById("pro-obs").value;
   const decision = document.querySelector('input[name="decision"]:checked')?.value || "";
   const signatory = document.getElementById("pro-signatory").value;
@@ -675,7 +608,7 @@ function getReportHTML(forDoc) {
   let dimObs = "";
   ["d1","d2","d3","d4"].forEach(dk => {
     const el = document.getElementById("obs-"+dk);
-    if(el && el.value.trim()) dimObs += `<h3 style="color:#C62270;font-size:11pt">${DN_ES[dk]}</h3><p>${el.value}</p>`;
+    if(el && el.value.trim()) dimObs += `<h3 style="color:#C62270;font-size:11pt">${DN_ES[dk]}</h3><p>${escHTML(el.value).replace(/\n/g,"<br>")}</p>`;
   });
   // Remove textarea elements from exported content
   reportBody = reportBody.replace(/<div style="margin:4px[^>]*>.*?<\/textarea><\/div>/gs, "");
@@ -719,13 +652,13 @@ function getReportHTML(forDoc) {
   if(dimObs || obs) {
     h += `<h2>Observaciones profesionales de la persona verificadora</h2>`;
     if(dimObs) h += dimObs;
-    if(obs) h += `<h3>Observaciones generales</h3><p>${obs.replace(/\n/g,"<br>")}</p>`;
+    if(obs) h += `<h3>Observaciones generales</h3><p>${escHTML(obs).replace(/\n/g,"<br>")}</p>`;
   }
   if(decision) {
     h += `<h2>Decisión</h2>`;
     h += `<div class="decision" style="background:${decColors[decision]||"#e2e8f0"};color:${decTextColors[decision]||"#2D2D2D"}">${decLabels[decision]||decision}</div>`;
   }
-  if(signatory) h += `<div style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><strong>Persona verificadora:</strong> ${signatory}</div>`;
+  if(signatory) h += `<div style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><strong>Persona verificadora:</strong> ${escHTML(signatory)}</div>`;
   h += `<div class="ft">Herramienta realizada con la asistencia técnica de Red Kuorum, S.L. para la Diputación Foral de Álava, en el marco del proyecto de asesoramiento a la estrategia de implantación del mainstreaming de género en el Territorio Histórico de Álava, 2026.</div>`;
   h += `</body></html>`;
   return h;
@@ -762,7 +695,7 @@ function exportPDF() {
 }
 
 function exportWord() {
-  try { downloadFile(getReportHTML("word"), getFileStem()+".doc", "application/msword"); }
+  try { downloadFile("\ufeff"+getReportHTML("word"), getFileStem()+".doc", "application/msword"); }
   catch(e) { console.error("exportWord:", e); alert("No se ha podido generar el Word: " + e.message); }
 }
 
@@ -777,9 +710,9 @@ function exportExcel() {
     rows.push([DN_ES[dk]]);
     rows.push(["Aplica",dimApplies[dk]?"Sí":"No"]);
     rows.push(["Diagnóstico",dim.diag]);
-    rows.push(["Brecha",dim.gap]);rows.push(["Contribuye",dim.prev]);
+    rows.push(["Brecha",lbl("yn",dim.gap)]);rows.push(["Contribuye",lbl("yn",dim.prev)]);
     rows.push(["Impacto previsto de las medidas",dim.expl]);
-    rows.push(["Observaciones verificadora",document.getElementById("obs-"+dk)?.value||""]);
+    rows.push(["Observaciones de la persona verificadora",document.getElementById("obs-"+dk)?.value||""]);
     rows.push([]);
   });
   rows.push(["CUMPLIMIENTO NORMATIVO"]);
@@ -793,10 +726,10 @@ function exportExcel() {
   }
   if(d.legalExpl) rows.push(["Explicación cumplimiento", d.legalExpl]);
   rows.push([]);
-  rows.push(["Resultado declarado",d.result],["Justificación",d.justif],[]);
+  rows.push(["Resultado declarado",lbl("result",d.result)],["Justificación",d.justif],[]);
   rows.push(["VERIFICACIÓN PROFESIONAL"]);
   rows.push(["Observaciones generales",document.getElementById("pro-obs").value]);
-  rows.push(["Decisión",document.querySelector('input[name="decision"]:checked')?.value||""]);
+  rows.push(["Decisión",document.querySelector('input[name="decision"]:checked')?.nextElementSibling.textContent.replace(/^\S+\s/,"")||""]);
   rows.push(["Firmante verificación",document.getElementById("pro-signatory").value]);
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws["!cols"]=[{wch:25},{wch:70}];
@@ -833,7 +766,7 @@ function loadVerifState() {
     const state = JSON.parse(saved);
     if(state.data && state.data.length > 0) {
       data = state.data;
-      sel = state.sel || -1;
+      sel = state.sel ?? -1;
       if(state.dimApplies) dimApplies = state.dimApplies;
       renderTable();
     }

@@ -7,130 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
-// === AUTOSAVE ===
-const SAVE_KEY = "epig_verif_autosave_eu_v1";
-
-function saveVerifState() {
-  try {
-    const state = {
-      fields: {},
-      radios: {},
-      data: data,
-      sel: sel,
-      dimApplies: dimApplies
-    };
-    document.querySelectorAll("input[type=text], textarea").forEach(el => {
-      if(el.id) state.fields[el.id] = el.value;
-    });
-    document.querySelectorAll("input[type=radio]:checked").forEach(el => {
-      if(el.name) state.radios[el.name] = el.value;
-    });
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch(e) { console.log("Autosave error:", e); }
-}
-
-function loadVerifState() {
-  try {
-    const saved = localStorage.getItem(SAVE_KEY);
-    if(!saved) return;
-    const state = JSON.parse(saved);
-    if(state.data && state.data.length > 0) {
-      data = state.data;
-      sel = state.sel || -1;
-      if(state.dimApplies) dimApplies = state.dimApplies;
-      renderTable();
-    }
-    if(state.fields) {
-      for(const [id, val] of Object.entries(state.fields)) {
-        const el = document.getElementById(id);
-        if(el) el.value = val;
-      }
-    }
-    if(state.radios) {
-      for(const [name, val] of Object.entries(state.radios)) {
-        const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
-        if(el) el.checked = true;
-      }
-    }
-    console.log("Egiaztapen-egoera berreskuratuta");
-  } catch(e) { console.log("Load error:", e); }
-}
-
-function clearVerifState() {
-  localStorage.removeItem(SAVE_KEY);
-  location.reload();
-}
-
-document.addEventListener("input", () => setTimeout(saveVerifState, 500));
-document.addEventListener("change", () => setTimeout(saveVerifState, 500));
-
-// Load on start
-loadVerifState();
-
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
-// === AUTOSAVE ===
-const SAVE_KEY = "epig_verif_autosave_eu_v1";
-
-function saveVerifState() {
-  try {
-    const state = {
-      fields: {},
-      radios: {},
-      data: data,
-      sel: sel,
-      dimApplies: dimApplies
-    };
-    document.querySelectorAll("input[type=text], textarea").forEach(el => {
-      if(el.id) state.fields[el.id] = el.value;
-    });
-    document.querySelectorAll("input[type=radio]:checked").forEach(el => {
-      if(el.name) state.radios[el.name] = el.value;
-    });
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  } catch(e) { console.log("Autosave error:", e); }
-}
-
-function loadVerifState() {
-  try {
-    const saved = localStorage.getItem(SAVE_KEY);
-    if(!saved) return;
-    const state = JSON.parse(saved);
-    if(state.data && state.data.length > 0) {
-      data = state.data;
-      sel = state.sel || -1;
-      if(state.dimApplies) dimApplies = state.dimApplies;
-      renderTable();
-    }
-    if(state.fields) {
-      for(const [id, val] of Object.entries(state.fields)) {
-        const el = document.getElementById(id);
-        if(el) el.value = val;
-      }
-    }
-    if(state.radios) {
-      for(const [name, val] of Object.entries(state.radios)) {
-        const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
-        if(el) el.checked = true;
-      }
-    }
-    console.log("Egiaztapen-egoera berreskuratuta");
-  } catch(e) { console.log("Load error:", e); }
-}
-
-function clearVerifState() {
-  localStorage.removeItem(SAVE_KEY);
-  location.reload();
-}
-
-document.addEventListener("input", () => setTimeout(saveVerifState, 500));
-document.addEventListener("change", () => setTimeout(saveVerifState, 500));
-
-// Load on start
-loadVerifState();
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root { --purple:#7B2D8E; --magenta:#C62270; --orange:#D85A30; --dark:#33303a; --gray:#6b6675; --lpurple:#D9B3E3; --bg:#F6F1F8; --green:#38a169; --red:#e53e3e; --yellow:#d69e2e; --radius:14px; --radius-sm:9px; --border:#ece7f0; --shadow-soft:0 4px 24px rgba(123,45,142,.07),0 1px 3px rgba(0,0,0,.04); }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -182,7 +59,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
 
 <div class="header">
   <div>
-    <h1 data-t="title">Genero-eraginaren aurretiko ebaluazio txostenen egiaztapen-tresna</h1>
+    <h1 data-t="title">Genero-eraginaren aurretiko ebaluazioaren txostenen egiaztapen-tresna</h1>
     <p data-t="subtitle">Arabako Lurralde Historikoko toki-erakundeak</p>
   </div>
   </div>
@@ -199,7 +76,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
   </div>
   <div id="cons-table"></div>
   <div id="cons-actions" style="display:none" class="btn-row">
-    <button class="btn btn-dark" onclick="exportConsolidated()">📊 Kontsolidatutako Excel-a deskargatu</button>
+    <button class="btn btn-dark" onclick="exportConsolidated()">📊 Excel kontsolidatua deskargatu</button>
     <button class="btn btn-secondary" onclick="clearAll()">Dena garbitu</button>
     <button class="btn btn-secondary" onclick="if(confirm('Dena ezabatu eta berriz hasi?'))clearVerifState()" style="font-size:11px;padding:6px 12px">🗑 Tresna berrabiarazi</button>
   </div>
@@ -225,7 +102,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
   <h2 data-t="step3Title">3. Egiaztapen-txostena</h2>
   <p class="edit-hint">✏️ Txosteneko testu guztiak editagarriak dira — egin klik edozein paragrafoan deskargatu baino lehen aldatzeko.</p>
   <div id="report-content"></div>
-  <h3>Observaciones profesionales y decisión</h3>
+  <h3>Ohar profesionalak eta erabakia</h3>
   <label class="field" data-t="proObsGen">Ohar orokorrak eta gomendioak</label>
   <textarea id="pro-obs" style="min-height:100px" placeholder="Gehitu hemen zure ohar profesionalak..."></textarea>
   <label class="field" data-t="proDecision">Erabakia</label>
@@ -239,9 +116,9 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
   <input type="text" id="pro-signatory">
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(2)" data-t="btnVolver">← Itzuli</button>
-    <button class="btn btn-word" onclick="exportWord()" data-t="btnWord">📝 Word deskargatu</button>
-    <button class="btn btn-primary" onclick="exportPDF()" data-t="btnPDF">📄 PDF deskargatu</button>
-    <button class="btn btn-dark" onclick="exportExcel()" data-t="btnExcel">📊 Excel deskargatu</button>
+    <button class="btn btn-word" onclick="exportWord()" data-t="btnWord">📝 Worda deskargatu</button>
+    <button class="btn btn-primary" onclick="exportPDF()" data-t="btnPDF">📄 PDFa deskargatu</button>
+    <button class="btn btn-dark" onclick="exportExcel()" data-t="btnExcel">📊 Excela deskargatu</button>
   </div>
 </div>
 
@@ -251,72 +128,102 @@ input[type=radio],input[type=checkbox]{accent-color:var(--purple);width:16px;hei
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAIiUlEQVR42u2ZaXBV5RmAn++cc9fk3oQsYEJIKAlkURkWEVJZU0ArSkGLIlap2mq1KDp16KiMU4dObYtaaHGjLqhTRaZFUUTbqsVibGWJRCSEAAEChCTExCx3yTnn3rc/QgOXGDr9A7ScM/P9uO/9tud71+8cJSKcT4/GefY4wA6wA+wAO8AOsAPsADvADrAD7AA7wA7wmQRu3nNUtvz+r3LeANd+WMXrty/lwAdfyHkB7A14CBgBNLdxVjXc5+pbXqsWNI3wlxGq/15P/rgMpt47RgHs23xANr+2nZa6VrIvzmD8LaVk5mWok8fv37xXKtd8SmddM/mTi4mFLLAVEpdzE/idh7dRt7eVYJIHPTlGILOb5/1l5bLqvjdJduukFwT4dO0nvLt8Az95+z4pHD9MAfxl6XpZu+hF+iUH6T84gz1/2orP68Kv+yEWP7tOLCJf2351yR9lge9Zqd5YJ/+W1W45JPPVA/LoxGd6ZI17G+XunHtlYe7dIiLUfFwttzJLlk18pKfPkc/2y7Lce+SX2o1y8MOd0teaZ6L16cPRDouswlQKJw3qMdWtq6uwxGTkjGHs31InVe/vlnBblFFXjuBQ3QGqN1bJjvXbQMF3HpvXM1f2iMFq1B1TsONhNF2dmyYtccEbdCXIvqpvw698rF38HmGrHbCIYeLVDRTQVNtER307yfgZPKYggSw1LwPF18PW724UKxJDaeByu7AtG03XcCe5yMxLU2cGWAkxEv0tdWAyndLBTUtmcvHlhXSFohheg0h7GJffoGDsUNW085CEJcSu97ZL8RUjejbb/MVh9D6AswsHqHMkLSVG1EvnXoxHN9i8pgJPipuCy/KV2WXy8qJVdBxrA2DknLH4NTdv3fMS9ZUHBWDX2i3y+TN/w+8JwLkapWOxGKhEDeeNzlG3rfyurPrRau4b8gCBFI+0th2jX79kYlZ33/xxw9QNz94p6+5+gRUjfkq/tKCYLR2kpqUQ7monZtrnJrAZsvH4A73kE24dp4rKCuTzd3fQ3tDOBcX9KZ1bmmCS434wRQ0tK5E9GyqJNHxF9th8Ugelc7i8mrzpw89q1FJ9fUxblPW85I5KZ8E7s85uWD1TGkbFQSUeRvVHeyUei1FSVqgOfnZQbNMmf2x+woHs2VglQyeXJMhq1m2V9pqj+PunUjJ/QsJ/xzZVizsjQGjHIcy6ZtKvHk2gMEu1bayWlMlFCX27dtWJWCbe4QWqq6ZWBEGwsXdsRyV7cBWV4MnrLn4iFe8JnfVomTl4iqer/wxMnJjd7W9HdjbKitmvULtnL9cvnkFJWSEv3/UKjfsbWNGwomdE3bZ9snTKIq5bcotMXXytaqo+JOtvfIqmit0EA6nQEWXboj/IpOfvIPeqkapxU7V8MnkJgWQfyhIk0kng0gI66lulpuwBCtb9TPrNHNmz2WOLVyJNDQza9Byty56DHRVIUKEnKZTRRVTrxJx1o3Dkc+K1/0AbkIoyG7Gzc8Uz+2mMzELVZ5SOx2L4Utwc/uKoPH75Cxzec5Q7fncT1yy5WgG4fC4Md+JwTdPwax7cHjcAb819moaKWq5atZC72l9Q125ZgjfoZ9O85QC4gz7cho4nK5Uxmx9hqryu0icWqVjExKP50E5xN91nYPi6daQluVFxk6T5N9N/zQaV+eoHyjV6AvF1zyCtR/Hdv4bAg+XKdfOLaO0HsDc/fvq05PYb1G2t56mZq2k50sZtK+dQtuAydVJlAqf6v4DE47iTvdRX7JcDlTv55v0zuWj+JAUw4JJ8Vfrk97E72qj69XpxJXmwzDD9540neFHOibnjcVRcemftk7KGWFHIHkDwuht6urm/fT1xl+CeOBf3oAsVgGfIBKUNK0O17Di9SRtejfrqJty6YKBoqmk+pQYHpXrX5QpB03Xa9jeha3FyJhUn9MmZPlx53AEJ1zQQt+PoaHjSk3qHkOMtQabioMePR9sYBH2JFuDxoQwD5UucT/MFkPbY6TUcs2yS073c/sYchk7IZe1j77B9w0mXdxdgJuZpiclxNYM/PYiKCy3V9YlvPioOSNyK4s1KQdN1NKSXpShNw0CBlrg9MbtAP1Eyqa87Jj2OYPeqGtXxANwnsBW1yC8dyIiri9ScJ2aQ5PPy6sLXT5SDRVk0Nh6l6s+VPbutfK0cl6Fjd5nkTS5WaRnZbFv6No3bD5zo89BqFEL29eMQ20Y3dNQppmLkZaI0g443P+2RhT7bI7LvECro7d64oVAu1btudGmgJcqVrsHxS0ufJt35ZYhIe7dpDLkkV12z+Ep5+qGVLJ+1Qha+uUBN+/E0tr/xCU9c8XOKSy8Uu6WTlt2HESyize0ATF/5Q97/3pOsHfUQ2aVDJVLbhN3Qwpjf3EbaRYPUl+W7xbY7kaiVsHbShQNVcMF0Cf12HXW7douRHcCqqcEItyIhf7ebhzuQcNupkRaJNKPsaKLcDqGsltMDl907irTcYM/vGQ9OU6YZldaG5uMaHqgWl/9C/vnSRzRWHia5OJvpD8/mUPkuBo0vBKBo9hiVWfGo7H3lY8J7G8gaN5Qh80rJGD2kO6DkpJF352yClw3rtX7W8pvVV1MKpeujCoiE8c+ej1hhxIoA4Jn6LegKJwbabwxX5uV3ihpYkqjhIVci6YNPX2k5r2kd4P+3WvqUp6GmSUKtXcRsGztqY3XFUJqGFbWJhrvQNY1QS5SkVC/tTSFCzRF0t45lWSSleHG5XYiCcFsEX8CNHRE8KS5cfp2uTpOkND9WxEbzaBiGQcyyMaMmOi50j47u6s54wQuScPkM4nEh2mGSlhVA9xiYIQvdq+FNdpOZm6H+q9tSdfk+ibabmFETb5IPpYEv4EHTNHwBD1lF/f9nb1BO0HKAHWAH2AF2gB1gB9gBdoAdYAfYAXaAz0fgfwGxfQK2L06JqwAAAABJRU5ErkJggg==" alt="Red Kuorum" style="height:32px">
   </div>
   <p>Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, Arabako Lurralde Historikoan genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.</p>
-  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">3.0 bertsioa · 2026ko uztaila — EPIG txostenen egiaztapena</p>
+  <p style="font-size:10px;color:var(--purple);font-weight:700;text-align:center;margin-top:6px;letter-spacing:0.02em">3.1 bertsioa · 2026ko abendua — EPIG txostenen egiaztapena</p>
 </div>
 </div>
 
 <script>
 const T = {
-    title:"Genero-eraginaren aurretiko ebaluazio txostenen egiaztapen-tresna",
-    subtitle:"Arabako Lurralde Historikoko toki-erakundeak",
-    tabConsolidacion:"📂 Kontsolidazioa",tabVerificacion:"🔍 Egiaztapen automatikoa",tabProfesional:"✍ Egiaztapen profesionala",
-    consTitle:"Ebaluazioen kontsolidazioa",consDesc:"Kargatu udal-langile teknikoek EPIG tresnarekin sortutako Excel fitxategiak. Hautatu bat egiaztatzeko.",
-    consUpload:"Egin klik hemen Excel fitxategiak kargatzeko",consDrag:"Fitxategi bat baino gehiago karga daitezke aldi berean",consExport:"📊 Kontsolidatutako Excel-a deskargatu",consClear:"Dena garbitu",
-    si:"Sí",no:"No",positivo:"Positivo",negOmision:"Negativo por omisión",negAdverso:"Negativo por impacto adverso",
-    decValidado:"✓ Balioztatua",decValidadoObs:"✓ Balioztatua oharrekin",decCorrecciones:"⟲ Zuzenketak behar ditu",decNoValidado:"✗ Ez balioztatua",
-    footerText:"Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, Arabako Lurralde Historikoan genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.",
-    thFitxategia:"Fitxategia",thDenom:"Izendapena",thArea:"Area",thMota:"Mota",thResult:"Emaitza",thMedidas:"Neurriak",thEstado:"Estado",thAccion:"Acción",
-    btnVerificar:"Verificar",btnSeleccionar:"Seleccionar",
-    d1:"Presencia",d2:"Participación",d3:"Recursos",d4:"Reconocimiento",
-    step1Title:"1. Ebaluazio-txostenak kargatu",step2Title:"2. Egiaztapena konfiguratu",step3Title:"3. Egiaztapen-txostena",
-    proObsGen:"Ohar orokorrak eta gomendioak",proDecision:"Erabakia",proFirmante:"Egiaztapenaren sinatzailea (izena, kargua, data)",
-    configIntro:"Egiaztapen-txostena sortu baino lehen, adierazi zein analisi-dimentsio diren egokiak arau honetarako. Dimentsio bat ez bada aplikagarria, kendu marka.",
-    btnVolver:"← Volver",btnGenerar:"Generar informe de verificación →",
-    btnWord:"📝 Descargar Word",btnPDF:"📄 Descargar PDF",btnExcel:"📊 Descargar Excel",
-    editHint:"✏️ Txosteneko testu guztiak editagarriak dira — egin klik edozein paragrafoan deskargatu baino lehen aldatzeko.",
-    noFileVerif:"Hautatu txosten bat Kontsolidazio fitxan egiaztatzeko.",
-    noFilePro:"Lehenik egiaztapen automatikoa egikaritu.",
-    n_introTitle:"Genero-eraginaren aurretiko ebaluazioaren egiaztapen-txostena",
-    n_introP1:"Txosten honen xedea da arau-proiekturako egindako genero-eraginaren aurretiko ebaluazioa (EPIG) egiaztatzea:",
-    n_introP2:"arloaren sustatzailea:",n_introP3:"arduraduna:",
-    n_introP4:"Egiaztapena 2023ko martxoaren 16ko 1/2023 Legegintzako Dekretuaren 20. artikuluan aurreikusitakoaren arabera egiten da, eta ebaluazio-txostena osoa, koherentea eta kalitate nahikokoa den egiaztatzea du helburu, genero-ikuspegia arau ebaluatuan modu eraginkorrean integratzea bermatzeko.",
-    n_introStruct:"Txostena atal hauetan egituratzen da: proiektuaren datuak,",
-    n_introStructFull:"analisi-dimentsio bakoitzaren egiaztapena (presentzia, partaidetza, baliabideak eta aintzatespena), proposatutako neurrien balorazioa",
-    n_introStructExempt:"salbuespenaren egiaztapena",
-    n_introStructEnd:", eta balorazio orokorra egiaztatzailearen erabakiarekin.",
-    n_datosTitle:"1. Ebaluatutako proiektuaren datuak",n_datosLabel:"Identifikazio-datuen osotasuna:",
-    n_datosCorresponde:"Ebaluazioa arau honi dagokio:",n_datosClasificada:"honela sailkatua:",
-    n_datosCompletos:"Proiektuaren identifikazio-eremu guztiak behar bezala beteta daude.",
-    n_datosFaltan:"Bete gabeko eremu hauek hautematen dira:",n_datosRecomienda:". Datu hauek osatzea gomendatzen da txostenaren trazabilitatea bermatzeko.",
-    n_datosNoObjEq:"Ez dira berdintasunaren inguruko helburu espezifikorik identifikatu. Berdintasun-helburuen gabezia adierazle esanguratsua da: proiektuak arlo honetan helburuak planteatu ez baditu, litekeena da genero-ikuspegia bere diseinuan integratu ez izana.",
-    n_respLabel:"pertsona arduraduna",n_objEqLabel:"berdintasun-helburuak",n_budgetLabel:"aurrekontu-esleipena",n_timingLabel:"prozedura-unea",
-    n_exTitle:"2. Salbuespenaren egiaztapena",n_exMotivo:"Adierazitako salbuespen-arrazoia:",
-    n_exAcoge:"Txostenak adierazten du araua ebaluazio osoa egitera behartzetik salbuetsia dagoela, arrazoi honengatik:",
-    n_exValLabel:"Justifikazioaren balorazioa:",n_exAdecuada:"Aurkeztutako justifikazioak luzera egokia du eta salbuespenaren arrazoiak argudiatzen ditu.",
-    n_exOblig:"Gutxieneko betebeharrak:",n_exRecuerda:"Gogoratzen da, salbuespena izan arren, arauak hizkera inklusiboa eta ez-sexista sartu behar duela (1/2023 LD, 19.4 art.) eta genero-ikuspegia azterketetan eta estatistiketan, dagokionean (17. art.). Salbuetsitako ebaluazio-txostena bere formulazioan zuzentzat ematen da.",
-    n_exInsuf:"Aurkeztutako justifikazioa ez da nahikoa. Argudioketa garatuagoa behar da, arauak genero-ikuspegitik zergatik ez duen garrantzirik azaltzeko.",
-    n_firmaLabel:"Sinatzailea:",n_firmaOk:"Txostena honek sinatu du:",n_firmaNo:"El informe no incluye la identificación de la persona firmante. La pertsona arduraduna de la evaluación debe quedar identificada.",
-    n_dimTitle:"2. Analisi-dimentsioen egiaztapena",n_dimNA:"Egiaztatzaileak dimentsio hau ez dela egokia jo du ebaluatutako arauaren esparruarentzat. Ez da analisirik behar dimentsio honetan.",
-    n_amplitud:"Diagnostikoaren hedadura:",n_amplVacio:"El diagnóstico de situación en esta dimensión no ha sido cumplimentado o se ha indicado \"no aplica\". Dado que esta dimensión es pertinente para la norma evaluada, la ausencia de análisis constituye una carencia significativa del informe.",
-    n_amplEscueto:"Egoera-diagnostikoa bete da baina oso laburra da. Dimentsio honen analisiak, gutxienez, datuak ekartzea, desberdintasunak identifikatzea eta datu horiek emakume eta gizonen egoerari buruz zer esaten duten interpretatzea eskatzen du.",
-    n_amplOk:"Egoera-diagnostikoa luzera egokiarekin bete da.",n_amplDatosOk:"Analisiak dimentsio honetarako datu eta erreferentzia garrantzitsuak jasotzen ditu.",
-    n_amplDatosNo1:"No se aportan datos desagregados por sexo ni referencias a fuentes estadísticas.",n_amplDatosNo2:"Ez da erabaki-organoen sexuaren araberako osaera aztertzen.",n_amplDatosNo3:"Ez dira inplikatutako baliabideak ez haien banaketa emakume eta gizonen artean aztertzen.",n_amplDatosNo4:"Ez dira desberdintasunak sortzen edo mantentzen dituzten faktore kultural edo sinbolikoak aztertzen.",
-    n_brechaLabel:"Arrakala identifikazioa:",n_brechaVacia:"Ez da adierazi dimentsio honetan arrakalarik edo desberdintasunik hautematen den ala ez. Eremu hau nahitaezkoa da.",n_brechaSi:"Txostenak dimentsio honetan arrakala edo desberdintasuna hautematen dela adierazten du.",n_brechaNo:"Txostenak ez dela arrakalarik edo desberdintasunik hautematen adierazten du. Egiaztatzaileak baloratu beharko du emaitza hau analisi eskasagatik den ala arauak benetan ez duen eragin bereizgarririk sortzen dimentsio honetan.",
-    n_cohLabel:"Diagnostiko-neurri-eraginaren koherentzia:",n_cohOk:"Arrakala hautematen da, arauak desberdintasunak murrizten lagunduko duela aurreikusten da eta neurrien eragin aurreikusia azaltzen da. Analisia barnean koherentea da.",n_cohSinExpl:"Arrakala eta ekarpena hautematen dira, baina ez da azaltzen neurriek zer eragin izango duten. Zehaztasun falta honek analisia ahultzen du.",n_cohArrakalaSinPrev:"Arrakala dagoela aitortzen da baina arauak hura murrizten lagunduko ez duela adierazten da.",n_cohSinMedidas:"Ez dira zuzentzeko neurririk identifikatzen. Egoera honek hutsegiteagatiko eragin negatiboa iradokitzen du dimentsio honetan.",n_cohContradiccion:"Hala ere, neurri/ak identifikatzen dira, eta horrek kontraesana da arauak hobekuntzan lagunduko ez duela esatearekin.",n_cohNoArrakalaOk:"Arrakalarik hautematen ez denez, ez da ekarpenik ez neurri espezifikorik behar dimentsio honetan.",n_cohIncompleto:"Ezin da koherentzia baloratu txostenean datuak falta direlako (arrakala edo aurreikuspena erantzun gabe).",
-    n_medLabel:"Proposatutako neurriak:",n_medHay:"Neurri/ak identifikatzen dira dimentsio honetan:",n_medNoConArrakala:"Ez da neurririk identifikatzen dimentsio honetan arrakala hauteman arren. Neurri zehatzak sartzea gomendatzen da.",n_medNo:"Ez dira neurri espezifikorik identifikatzen dimentsio honetan.",
-    n_medConsolidado:"3. Txosten osoan identifikatutako neurriak",n_medGlobalLabel:"Neurrien balorazio orokorra:",n_medCero:"Txostenak ez du neurririk identifikatzen berdintasuna sustatzeko edo hautemandako desberdintasunak zuzentzeko. Neurrien gabezia osoa gabezia kritikoa da, batez ere dimentsio batean arrakalarik hauteman bada.",n_medTotal:"Txostenak guztira identifikatzen ditu",n_medMedidas:"neurri.",n_medDiversidad:"Neurrien aniztasuna:",n_medPocoDiv:"Neurri guztiak talde berekoak dira. Dibertsifikatzea gomendatzen da (ekintza positiboa, debeku-neurriak, neurri osagarriak, etab.) desberdintasunak ikuspegi ezberdinetatik jorratzeko.",n_medPocas:"Neurri gutxi identifikatzen dira. Analisia zabaltzea gomendatzen da.",n_medDivOk:"Las medidas abarcan talde ezberdin, eta horrek ikuspegiaren aniztasun egokia adierazten du.",
-    n_normTitle:"4. Arau-betetzearen egiaztapena",n_normTransLabel:"1/2023 LDren zeharkako aginduak:",n_normNada:"Txostenak ez du arau-checklistari buruzko informaziorik jasotzen. Edozein arauak, gutxienez, hizkera inklusiboa eta ez-sexista (19.4 art.) eta, dagokionean, sexuaren arabera datuen bereizketaa (17. art.) jaso beharko lituzke.",n_normNingunTrans:"Ez da zeharkako agindurik markatu.",n_normTransHay:"Txostenak zeharkako agindu/ak sartu dituela adierazten du:",n_normNoA6:"Ez da hizkera inklusibo eta ez-sexistaren agindua markatu (19.4 art.), edozein arauri salbuespenik gabe aplikatzen dena.",n_normNoA4:"Ez da sexuaren arabera bereizitako datuen agindua markatu (17. art.).",n_normSectLabel:"Sektore-aginduak:",n_normSectHay:"Sektore-agindu/ak markatu dira:",n_normCumplLabel:"Betetzearen azalpena:",n_normCumplOk:"Txostenak arau-betetzea nola bermatzen den azalpena jasotzen du.",
-    n_resTitle:"5. Adierazitako emaitzaren balorazioa",n_resLabel:"Adierazitako emaitza:",n_resNoResult:"Txostenak ez du genero-eraginaren balorazio orokorrik jasotzen. Eremu hau nahitaezkoa da eta haren gabeziak txostena baliozkotu ezin izatea dakar.",n_resEs:"Adierazitako emaitza hau da:",n_resCohLabel:"Emaitzaren koherentzia:",n_resPosSinMed:"Emaitza positiboa adierazten da baina ez da neurririk identifikatu balorazio hori oinarritzeko.",n_resPosConMed:"Emaitza positiboa koherentea da identifikatutako neurriiekin.",n_resNegOk:"Emaitza negatiboa koherentea da zuzentzeko neurrien gabezia edo eskasitasunarekin.",
-    n_justLabel:"Justifikazioa:",n_justOk:"Txostenak luzera egokiko justifikazioa jasotzen du.",n_justNo:"Emaitzaren justifikazioa ez da nahikoa edo ez dago.",
-    n_obsVerif:"Egiaztatzailearen oharrak dimentsio honi buruz:"
-  };
+  "n_introTitle": "Genero-eraginaren aurretiko ebaluazioaren egiaztapen-txostena",
+  "n_introP1": "Txosten honen xedea da arau-proiekturako egindako genero-eraginaren aurretiko ebaluazioa (EPIG) egiaztatzea:",
+  "n_introP2": "sail edo area sustatzailea:",
+  "n_introP3": "pertsona arduraduna:",
+  "n_introP4": "Egiaztapena Emakumeen eta gizonen berdintasunerako eta emakumeen aurkako indarkeria matxistarik gabe bizitzeko Legearen testu bategina onartzen duen martxoaren 16ko 1/2023 Legegintzako Dekretuaren 20. artikuluan aurreikusitakoaren arabera egiten da, eta ebaluazio-txostena osoa, koherentea eta kalitate nahikokoa dela egiaztatzea du helburu, ebaluatutako arauan genero-ikuspegia modu eraginkorrean integratzen dela bermatzeko.",
+  "n_introStruct": "Txostena atal hauetan egituratzen da: proiektuaren datuak,",
+  "n_introStructFull": "analisi-dimentsio bakoitzaren egiaztapena (presentzia, partaidetza, baliabideak eta aintzatespena), proposatutako neurrien balorazioa",
+  "n_introStructExempt": "salbuespenaren egiaztapena",
+  "n_introStructEnd": ", eta balorazio orokorra egiaztatzailearen erabakiarekin.",
+  "n_datosTitle": "1. Ebaluatutako proiektuaren datuak",
+  "n_datosLabel": "Identifikazio-datuen osotasuna:",
+  "n_datosCorresponde": "Ebaluazioa arau honi dagokio:",
+  "n_datosClasificada": "honela sailkatua:",
+  "n_datosCompletos": "Proiektuaren identifikazio-eremu guztiak behar bezala beteta daude.",
+  "n_datosFaltan": "Bete gabeko eremu hauek hautematen dira:",
+  "n_datosRecomienda": ". Datu hauek osatzea gomendatzen da txostenaren trazabilitatea bermatzeko.",
+  "n_datosNoObjEq": "Ez dira berdintasunaren inguruko helburu espezifikorik identifikatu. Berdintasun-helburuen gabezia adierazle esanguratsua da: proiektuak arlo honetan helburuak planteatu ez baditu, litekeena da genero-ikuspegia bere diseinuan integratu ez izana.",
+  "n_respLabel": "pertsona arduraduna",
+  "n_objEqLabel": "berdintasun-helburuak",
+  "n_budgetLabel": "aurrekontu-esleipena",
+  "n_timingLabel": "prozedura-unea",
+  "n_exTitle": "2. Salbuespenaren egiaztapena",
+  "n_exMotivo": "Adierazitako salbuespen-arrazoia:",
+  "n_exAcoge": "Txostenak adierazten du araua ebaluazio osoa egitetik salbuetsita dagoela, arrazoi honengatik:",
+  "n_exValLabel": "Justifikazioaren balorazioa:",
+  "n_exAdecuada": "Aurkeztutako justifikazioak luzera egokia du eta salbuespenaren arrazoiak argudiatzen ditu.",
+  "n_exOblig": "Gutxieneko betebeharrak:",
+  "n_exRecuerda": "Gogoratzen da, salbuespena izan arren, arauak hizkera inklusiboa eta ez-sexista sartu behar duela (1/2023 LD, 19.4 art.) eta genero-ikuspegia azterketetan eta estatistiketan, dagokionean (17. art.). Salbuetsitako ebaluazio-txostena bere formulazioan zuzentzat ematen da.",
+  "n_exInsuf": "Aurkeztutako justifikazioa ez da nahikoa. Argudioketa garatuagoa behar da, arauak genero-ikuspegitik zergatik ez duen garrantzirik azaltzeko.",
+  "n_firmaLabel": "Sinatzailea:",
+  "n_firmaOk": "Txostena honek sinatu du:",
+  "n_firmaNo": "Txostenak ez du sinatzailea identifikatzen. Ebaluazioaren pertsona arduradunak identifikatuta geratu behar du.",
+  "n_dimTitle": "2. Analisi-dimentsioen egiaztapena",
+  "n_dimNA": "Egiaztatzaileak dimentsio hau ebaluatutako arauaren esparrurako egokia ez dela jo du. Ez da analisirik behar dimentsio honetan.",
+  "n_amplitud": "Diagnostikoaren hedadura:",
+  "n_amplVacio": "Dimentsio honetako egoera-diagnostikoa ez da bete, edo \"ez da aplikagarria\" adierazi da. Dimentsio hau ebaluatutako araurako egokia denez, analisirik ez egotea txostenaren gabezia esanguratsua da.",
+  "n_amplEscueto": "Egoera-diagnostikoa bete da baina oso laburra da. Dimentsio honen analisiak, gutxienez, datuak ekartzea, desberdintasunak identifikatzea eta datu horiek emakume eta gizonen egoerari buruz zer esaten duten interpretatzea eskatzen du.",
+  "n_amplOk": "Egoera-diagnostikoa luzera egokiarekin bete da.",
+  "n_amplDatosOk": "Analisiak dimentsio honetarako datu eta erreferentzia garrantzitsuak jasotzen ditu.",
+  "n_amplDatosNo1": "Ez da sexuaren arabera bereizitako daturik ematen, ezta iturri estatistikoen erreferentziarik ere.",
+  "n_amplDatosNo2": "Ez da erabaki-organoen sexuaren araberako osaera aztertzen.",
+  "n_amplDatosNo3": "Ez dira aztertzen inplikatutako baliabideak, ezta emakumeen eta gizonen artean nola banatzen diren ere.",
+  "n_amplDatosNo4": "Ez dira desberdintasunak sortzen edo mantentzen dituzten faktore kultural edo sinbolikoak aztertzen.",
+  "n_brechaLabel": "Arrakalaren identifikazioa:",
+  "n_brechaVacia": "Ez da adierazi dimentsio honetan arrakalarik edo desberdintasunik hautematen den ala ez. Eremu hau nahitaezkoa da.",
+  "n_brechaSi": "Txostenak dimentsio honetan arrakala edo desberdintasuna hautematen dela adierazten du.",
+  "n_brechaNo": "Txostenak adierazten du ez dela arrakalarik edo desberdintasunik hautematen. Egiaztatzaileak baloratu beharko du emaitza hori analisi eskas baten ondorio den ala arauak benetan eragin bereizgarririk sortzen ez duen dimentsio honetan.",
+  "n_cohLabel": "Diagnostikoaren, neurrien eta eraginaren arteko koherentzia:",
+  "n_cohOk": "Arrakala hautematen da, arauak desberdintasunak murrizten lagunduko duela aurreikusten da eta neurrien eragin aurreikusia azaltzen da. Analisia barnean koherentea da.",
+  "n_cohSinExpl": "Arrakala hautematen da eta arauak lagunduko duela aurreikusten da, baina ez da azaltzen neurriek zer eragin izango duten. Zehaztasun falta horrek analisia ahultzen du.",
+  "n_cohArrakalaSinPrev": "Arrakala dagoela aitortzen da baina arauak hura murrizten lagunduko ez duela adierazten da.",
+  "n_cohSinMedidas": "Ez da zuzentzeko neurririk identifikatzen ere. Egoera horrek hutsegiteagatiko eragin negatiboa iradokitzen du dimentsio honetan.",
+  "n_cohContradiccion": "Hala ere, neurriak identifikatzen dira, eta hori kontraesanean dago arauak hobekuntzan lagunduko ez duela adieraztearekin.",
+  "n_cohNoArrakalaOk": "Arrakalarik hautematen ez denez, ez da ekarpenik ez neurri espezifikorik behar dimentsio honetan.",
+  "n_cohIncompleto": "Ezin da koherentzia baloratu txostenean datuak falta direlako (arrakala edo aurreikuspena erantzun gabe).",
+  "n_medLabel": "Proposatutako neurriak:",
+  "n_medNoConArrakala": "Ez da neurririk identifikatzen dimentsio honetan arrakala hauteman arren. Neurri zehatzak sartzea gomendatzen da.",
+  "n_medNo": "Ez dira neurri espezifikorik identifikatzen dimentsio honetan.",
+  "n_medConsolidado": "3. Txosten osoan identifikatutako neurriak",
+  "n_medGlobalLabel": "Neurrien balorazio orokorra:",
+  "n_medCero": "Txostenak ez du neurririk identifikatzen berdintasuna sustatzeko edo hautemandako desberdintasunak zuzentzeko. Neurrien gabezia osoa gabezia kritikoa da, batez ere dimentsio batean arrakalarik hauteman bada.",
+  "n_medDiversidad": "Neurrien aniztasuna:",
+  "n_medPocoDiv": "Neurri guztiak talde berekoak dira. Dibertsifikatzea gomendatzen da (ekintza positiboa, debeku-neurriak, neurri osagarriak, etab.) desberdintasunak ikuspegi ezberdinetatik jorratzeko.",
+  "n_normTitle": "4. Arau-betetzearen egiaztapena",
+  "n_normTransLabel": "1/2023 LDren zeharkako mandatuak:",
+  "n_normNada": "Txostenak ez du araudiaren egiaztapen-zerrendari buruzko informaziorik jasotzen. Arau orok jaso beharko lituzke, gutxienez, hizkera inklusiboa eta ez-sexista (19.4 art.) eta, dagokionean, datuak sexuaren arabera bereiztea (17. art.).",
+  "n_normNingunTrans": "Ez da zeharkako mandaturik markatu.",
+  "n_normTransHay": "Txostenak zeharkako mandatu hauek txertatu dituela adierazten du:",
+  "n_normNoA6": "Ez da hizkera inklusibo eta ez-sexistaren mandatua markatu (19.4 art.), arau orori salbuespenik gabe aplikatzen zaiona.",
+  "n_normNoA4": "Ez da sexuaren arabera bereizitako datuen mandatua markatu (17. art.).",
+  "n_normSectHay": "Sektore-mandatu hauek markatu dira:",
+  "n_normCumplOk": "Txostenak azaltzen du nola bermatzen den araudia betetzea.",
+  "n_resTitle": "5. Adierazitako emaitzaren balorazioa",
+  "n_resLabel": "Adierazitako emaitza:",
+  "n_resNoResult": "Txostenak ez du genero-eraginaren balorazio orokorrik jasotzen. Eremu hau nahitaezkoa da, eta hura gabe ezin da txostena baliozkotzat jo.",
+  "n_resEs": "Adierazitako emaitza hau da:",
+  "n_resCohLabel": "Emaitzaren koherentzia:",
+  "n_resPosSinMed": "Emaitza positiboa adierazten da baina ez da neurririk identifikatu balorazio hori oinarritzeko.",
+  "n_justLabel": "Justifikazioa:",
+  "n_justOk": "Txostenak luzera egokiko justifikazioa jasotzen du.",
+  "n_justNo": "Emaitzaren justifikazioa ez da nahikoa edo ez dago.",
+  "n_obsVerif": "Egiaztatzailearen oharrak dimentsio honi buruz:"
+};
 
 function t(k) { return T[k] || k; }
 
 let data = [];
 let sel = -1;
 let dimApplies = {d1:true,d2:true,d3:true,d4:true};
-const DN_ES = {d1:"Emakumeen eta gizonen presentzia",d2:"Erabakiak hartzeko parte-hartzea",d3:"Baliabideak eskuratzea eta erabiltzea",d4:"Aintzatespena (rolak, estereotipoak, begirada androzentrikoa eta genero itsutasuna)"};
+const DN_ES = {d1:"Emakumeen eta gizonen presentzia",d2:"Erabakiak hartzeko parte-hartzea",d3:"Baliabideak eskuratzea eta erabiltzea",d4:"Aintzatespena (rolak, estereotipoak, begirada androzentrikoa eta genero-itsutasuna)"};
 
 function goStep(n) {
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
@@ -324,8 +231,22 @@ function goStep(n) {
   window.scrollTo(0,0);
 }
 
+// Etiquetas de la herramienta de elaboración, para mostrar en este idioma los códigos y las opciones del Excel
+const LBL = {"exempt":{"org":"Funtsean antolamendu-izaera du (egitura-dekretuak, langile publikoen kontsulta-organoak, administrazio-erregistroak edo herritarren parte-hartzerik gabeko beste antolamendu-arau bat)","refund":"Indarrean dauden arauak birfunditzea du xede, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen","modif":"Indarrean dauden arauak aldatzea du xede, aldaketa funtsezkoa izan gabe emakumeen eta gizonen egoerari dagokionez, betiere aurreko arauak genero-eraginaren aurretiko ebaluazioa izan bazuen","sinrel":"Genero-ikuspegiaren aldetik garrantzirik ez du","otro":"Beste administrazio-egintza bat"},"normcat":{"ord":"Ordenantza","reg":"Erregelamendua","pres":"Aurrekontu-araua","urb":"Hirigintza-araua","plan":"Izaera arau-emaileko plana edo programa","subv":"Dirulaguntzen oinarri arautzaileak","modif":"Funtsezko aldaketa","otro":"Beste arau-tresna bat"},"timing":{"t1":"Oinarrizko alderdiak zehaztuta, testua idatzi gabe","t2":"Idazketa-fasean","t3":"Testua idatzita, onarpena baino lehen","t4":"Hasierako onarpena egin ostean"},"result":{"POS":"POSITIBOA","NEG_O":"NEGATIBOA HUTSEGITEAGATIK","NEG_A":"NEGATIBOA ERAGIN KALTEGARRIAGATIK"},"yn":{"si":"Bai","no":"Ez"}};
+function lbl(kind, code) { return (LBL[kind] && LBL[kind][code]) || code || ""; }
+const OPC = {"A":["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"],"B":["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"],"C":["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"],"D":["Indarkeriaren biktimak","Ama bakarreko familiak","Zaintzaileak","Beste batzuk"],"E":["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"],"F":["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"],"G":["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]};
+const OPC_TODAS = [{"A":["Mejora del conocimiento diferencial","Incorporación de la igualdad como principio","Uso no sexista del lenguaje","Participación de personas con formación en género","Igualdad como criterio en procesos","Otras"],"B":["En tribunales de selección","En jurados","En órganos consultivos","En órganos directivos","Otras"],"C":["Para las mujeres","Para la implicación de los hombres","Otras"],"D":["Víctimas de violencia","Familias monomarentales","Personas cuidadoras","Otras"],"E":["Edad","Nivel de renta","Orientación sexual","Discapacidad","Etnia","Origen nacional","Zona rural","Otras"],"F":["Discriminación por sexo","Uso sexista del lenguaje","Otras"],"G":["Difusión","Seguimiento y evaluación","Estadísticas","Sensibilización y formación","Planes de igualdad","Estructuras o servicios","Otras"]},{"A":["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"],"B":["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"],"C":["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"],"D":["Indarkeriaren biktimak","Ama bakarreko familiak","Zaintzaileak","Beste batzuk"],"E":["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"],"F":["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"],"G":["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]},{"A":["Ezagutza bereizgarriaren hobekuntza","Berdintasuna printzipio gisa sartzea","Hizkera ez-sexista","Generoan prestatutako pertsonen parte-hartzea","Berdintasuna irizpide gisa prozesuetan","Beste batzuk"],"B":["Hautaketa-epaimahaietan","Sari-epaimahaietan","Organo aholku-emaileetan","Zuzendaritza-organoetan","Beste batzuk"],"C":["Emakumeentzat","Gizonen inplikaziorako","Beste batzuk"],"D":["Indarkeria-biktimak","Familia gurasobakarrak","Zaintzaileak","Beste batzuk"],"E":["Adina","Errenta-maila","Sexu-orientazioa","Desgaitasuna","Etnia","Jatorri nazionala","Landa-eremua","Beste batzuk"],"F":["Sexuagatiko diskriminazioa","Hizkera sexista erabiltzea","Beste batzuk"],"G":["Hedapena","Jarraipena eta ebaluazioa","Estatistikak","Sentsibilizazioa eta prestakuntza","Berdintasun-planak","Egiturak edo zerbitzuak","Beste batzuk"]}];
+function opcion(g, txt) { for(const o of OPC_TODAS) { const i = (o[g]||[]).indexOf(txt); if(i>=0) return OPC[g][i]; } return txt; }
+const MAND = {"A1":["Berdintasunaren printzipio orokorrak","3. art."],"A2":["Genero-ikuspegidun aurrekontuak","15. art."],"A3":["Berdintasunerako plangintza","16. art."],"A4":["Sexuaren arabera bereizitako datuak","17. art."],"A5":["Langileen prestakuntza berdintasunean","18. art."],"A6":["Hizkera inklusiboa eta ez-sexista","19.4 art."],"A7":["Klausulak kontratazio publikoan","22. art."],"A8":["Klausulak dirulaguntzetan","23. art."],"A9":["Klausulak hitzarmenetan","2.5 art."],"A10":["Genero-ikuspegia sektore-planetan","25. art."],"A11":["Ordezkaritza orekatua","3.10 art."],"A12":["Arau-hausteak eta zehapenak","76-83 art."],"B1":["Kultura, komunikazioa eta publizitatea","28-30 art."],"B2":["Hezkuntza eta hezkidetzea","31-36 art."],"B3":["Lana, enplegua eta ordainsari-berdintasuna","37-47 art."],"B4":["Eskubide sozialak eta inklusioa","48-49 art."],"B5":["Lurraldea, hirigintza, etxebizitza eta garraioa","50. art."],"B6":["Kontziliazioa eta zainketak","51-53 art."],"B7":["Emakumeen aurkako indarkeria matxista","54-66 art."],"B8":["Partaidetza soziopolitikoa","26-27 art."],"B9":["Sektore pribatua","67-75 art."]};
+function mandato(id, art, short) { const m = MAND[id]; return {id:id, art:m?m[1]:art, short:m?m[0]:short}; }
+function escHTML(x) { return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escObj(x) { return typeof x==="string" ? escHTML(x) : Array.isArray(x) ? x.map(escObj) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,escObj(v)])) : x; }
+
+const ACTO_OTRO = ["Otro acto administrativo","Beste administrazio-egintza bat"];
+
 // === UPLOAD ===
 function handleUpload(input) {
+  if(typeof XLSX === "undefined") { alert("Excel fitxategiak kargatzeko Interneteko konexioa behar da (kanpoko liburutegi bat kargatzen da)."); input.value=""; return; }
   Array.from(input.files).forEach(file => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -341,7 +262,7 @@ function handleUpload(input) {
           file:file.name, denom:gv(datos,"Denominación"), area:gv(datos,"Área"),
           resp:gv(datos,"Responsable"), obj:gv(datos,"Objetivos"), objEq:gv(datos,"Objetivos igualdad"),
           budget:gv(datos,"Presupuesto"), timing:gv(datos,"Momento"),
-          exempt:gv(datos,"Exención"), normcat:gv(datos,"Tipo norma"), normname:gv(datos,"Denominación norma"),
+          exempt:gv(datos,"Exención") || (gv(datos,"Instrumento")==="acto" && ACTO_OTRO.includes((datos.find(r=>r[0]==="Exención")||[])[2]) ? "otro" : ""), obsExempt:gv(datos,"Observaciones exención"), normcat:gv(datos,"Tipo norma"), normname:gv(datos,"Denominación norma"),
           result:gv(res,"Valoración"), justif:gv(res,"Justificación"), signatory:gv(res,"Firmante"),
           d:{}, measures:[]
         };
@@ -349,15 +270,15 @@ function handleUpload(input) {
           const row = dims.find(r=>r[0]===name);
           entry.d["d"+(i+1)] = row ? {diag:row[1]||"",gap:row[2]||"",prev:row[3]||"",expl:row[4]||""} : {diag:"",gap:"",prev:"",expl:""};
         });
-        meds.forEach(r => { if(r[0]&&r[0]!=="MEDIDAS"&&r[0]!=="Grupo"&&r[1]!=="Sin medidas") entry.measures.push({group:r[0],option:r[1],article:r[2]||"",dim:r[3]||""}); });
+        meds.forEach(r => { if(r[0]&&r[0]!=="MEDIDAS"&&r[0]!=="Grupo"&&r[1]!=="Sin medidas") entry.measures.push({group:r[0],option:opcion(r[0],r[1]),article:r[2]||"",dim:r[3]||""}); });
         // Read Normativa sheet
         const norm = wb.Sheets["Normativa"] ? XLSX.utils.sheet_to_json(wb.Sheets["Normativa"],{header:1}) : [];
         entry.mandatesTrans = [];
         entry.mandatesSect = [];
         entry.legalExpl = "";
         norm.forEach(r => {
-          if(r[0]==="Transversal" && r[4]==="Sí") entry.mandatesTrans.push({id:r[1],art:r[2],short:r[3]});
-          if(r[0]==="Sectorial" && r[4]==="Sí") entry.mandatesSect.push({id:r[1],art:r[2],short:r[3]});
+          if(r[0]==="Transversal" && r[4]==="Sí") entry.mandatesTrans.push(mandato(r[1],r[2],r[3]));
+          if(r[0]==="Sectorial" && r[4]==="Sí") entry.mandatesSect.push(mandato(r[1],r[2],r[3]));
           if(r[0]==="Explicación cumplimiento") entry.legalExpl = r[1]||"";
         });
         data.push(entry);
@@ -371,9 +292,9 @@ function handleUpload(input) {
 
 function renderTable() {
   if(!data.length) { document.getElementById("cons-table").innerHTML=""; document.getElementById("cons-actions").style.display="none"; return; }
-  let html = `<table><tr><th>Fitxategia</th><th>Denominación</th><th>Área</th><th>Resultado</th><th>Medidas</th><th></th></tr>`;
-  data.forEach((d,i) => {
-    html += `<tr><td style="font-size:10px">${d.file}</td><td>${d.denom}</td><td>${d.area}</td><td>${d.result||"—"}</td><td>${d.measures.length}</td><td><button class="btn btn-primary" style="padding:4px 12px;font-size:11px" onclick="selectEpig(${i})">Egiaztatu</button></td></tr>`;
+  let html = `<table><tr><th>Fitxategia</th><th>Izendapena</th><th>Area</th><th>Emaitza</th><th>Neurriak</th><th></th></tr>`;
+  escObj(data).forEach((d,i) => {
+    html += `<tr><td style="font-size:10px">${d.file}</td><td>${d.denom}</td><td>${d.area}</td><td>${lbl("result",d.result)||"—"}</td><td>${d.measures.length}</td><td><button class="btn btn-primary" style="padding:4px 12px;font-size:11px" onclick="selectEpig(${i})">Egiaztatu</button></td></tr>`;
   });
   html += `</table>`;
   document.getElementById("cons-table").innerHTML = html;
@@ -385,15 +306,21 @@ function clearAll() { data=[]; sel=-1; renderTable(); }
 function exportConsolidated() {
   const wb = XLSX.utils.book_new();
   const rows = [["Fitxategia","Izendapena","Area","Mota","Emaitza","Neurriak"]];
-  data.forEach(d => rows.push([d.file,d.denom,d.area,d.normcat,d.result,d.measures.length]));
+  data.forEach(d => rows.push([d.file,d.denom,d.area,lbl("normcat",d.normcat),lbl("result",d.result),d.measures.length]));
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws["!cols"]=[{wch:20},{wch:35},{wch:15},{wch:15},{wch:10},{wch:8}];
   XLSX.utils.book_append_sheet(wb,ws,"Kontsolidatua");
-  XLSX.writeFile(wb,"Consolidado_EPIG.xlsx");
+  XLSX.writeFile(wb,"EPIG_kontsolidatua.xlsx");
 }
 
 // === SELECT & CONFIGURE ===
 function selectEpig(idx) {
+  if(idx !== sel) {
+    // Las observaciones y la decisión son de cada evaluación: no se arrastran a la siguiente
+    document.getElementById("pro-obs").value = "";
+    document.querySelectorAll('input[name="decision"]').forEach(r => r.checked = false);
+    document.getElementById("report-content").innerHTML = "";
+  }
   sel = idx;
   const d = data[idx];
   document.getElementById("step2-denom").textContent = d.denom || d.file;
@@ -410,9 +337,13 @@ function selectEpig(idx) {
 // === GENERATE NARRATIVE REPORT ===
 function runVerification() {
   if(sel<0) return;
-  const d = data[sel];
-  const isExempt = d.exempt && d.exempt !== "NO" && d.exempt !== "";
-  const resultLabels = {POS:"POSITIBOA",NEG_O:"NEGATIBOA HUTSEGITEAGATIK",NEG_A:"NEGATIBOA ERAGIN KALTEGARRIAGATIK"};
+  // Al volver a generar el informe se conservan las observaciones ya escritas
+  const obsPrev = {};
+  ["d1","d2","d3","d4"].forEach(dk => { obsPrev[dk] = document.getElementById("obs-"+dk)?.value || ""; });
+  const d = escObj(data[sel]);
+  const isExempt = !!d.exempt && !["NO","empleo","traslado"].includes(d.exempt);
+  const justifEx = [d.justif, d.obsExempt].filter(Boolean).join(" ");
+  const resultLabels = LBL.result;
   let report = "";
 
   // --- INTRODUCCIÓN ---
@@ -420,7 +351,7 @@ function runVerification() {
   const introStruct = isExempt ? t("n_introStructExempt") : t("n_introStructFull");
   report += `<div class="narrative ok" contenteditable="true">
     
-    <p>${t("n_introP1")} <em>"${d.denom}"</em>, ${t("n_introP2")} ${d.area||"(no especificada)"}${introResp}.</p>
+    <p>${t("n_introP1")} <em>"${d.denom}"</em>, ${t("n_introP2")} ${d.area||"(zehaztu gabe)"}${introResp}.</p>
     <p>${t("n_introP4")}</p>
     <p>${t("n_introStruct")} ${introStruct}${t("n_introStructEnd")}</p>
   </div>`;
@@ -429,7 +360,7 @@ function runVerification() {
   report += `<h3>${t("n_datosTitle")}</h3>`;
   let datosNarr = `<span class="dim-label">${t("n_datosLabel")}</span>`;
   datosNarr += `<p>${t("n_datosCorresponde")} "${d.denom}"`;
-  if(d.normcat) datosNarr += `, ${t("n_datosClasificada")} ${d.normcat}`;
+  if(d.normcat) datosNarr += `, ${t("n_datosClasificada")} ${lbl("normcat",d.normcat)}`;
   if(d.normname) datosNarr += ` (${d.normname})`;
   datosNarr += `.</p>`;
   const cv = [];
@@ -446,8 +377,8 @@ function runVerification() {
   if(isExempt) {
     report += `<h3>${t("n_exTitle")}</h3>`;
     let exNarr = `<span class="dim-label">${t("n_exMotivo")}</span>`;
-    exNarr += `<p>${t("n_exAcoge")} "${d.exempt}".</p>`;
-    if(d.justif && d.justif.trim().length > 50) {
+    exNarr += `<p>${t("n_exAcoge")} "${lbl("exempt",d.exempt)}".</p>`;
+    if(justifEx.trim().length > 50) {
       exNarr += `<span class="dim-label">${t("n_exValLabel")}</span>`;
       exNarr += `<p>${t("n_exAdecuada")}</p>`;
       exNarr += `<span class="dim-label">${t("n_exOblig")}</span>`;
@@ -456,7 +387,7 @@ function runVerification() {
       exNarr += `<span class="dim-label">${t("n_exValLabel")}</span>`;
       exNarr += `<p>${t("n_exInsuf")}</p>`;
     }
-    report += `<div class="narrative ${d.justif && d.justif.trim().length > 50 ? "ok" : "warn"}" contenteditable="true">${exNarr}</div>`;
+    report += `<div class="narrative ${justifEx.trim().length > 50 ? "ok" : "warn"}" contenteditable="true">${exNarr}</div>`;
 
     // Firmante
     if(d.signatory) {
@@ -471,9 +402,9 @@ function runVerification() {
 
     const dimDescs = {
       d1: { dataKw:/(mujer|hombre|%|porcentaje|dato|datu|emakume|gizon|segregaci|brecha)/i, noDataKey:"n_amplDatosNo1" },
-      d2: { dataKw:/(composici|representaci|40|equilibr|osaera|ordezkaritza|órgano|comisión|junta)/i, noDataKey:"n_amplDatosNo2" },
-      d3: { dataKw:/(recurso|presupuest|gasto|subvenci|horario|tiempo|transporte|vivienda|baliabide|aurrekontu)/i, noDataKey:"n_amplDatosNo3" },
-      d4: { dataKw:/(estereotip|rol|cuidado|división sexual|androcent|sexis|zaintza)/i, noDataKey:"n_amplDatosNo4" }
+      d2: { dataKw:/(composici|representaci|40|equilibr|osaera|ordezkaritza|órgano|comisión|junta|orekat|organo|batzorde|epaimahai)/i, noDataKey:"n_amplDatosNo2" },
+      d3: { dataKw:/(recurso|presupuest|gasto|subvenci|horario|tiempo|transporte|vivienda|baliabide|aurrekontu|gastu|dirulaguntz|ordutegi|denbora|garraio|etxebizitza)/i, noDataKey:"n_amplDatosNo3" },
+      d4: { dataKw:/(estereotip|rol|cuidado|división sexual|androcent|sexis|zaintza|zainket|lanaren banaketa sexual)/i, noDataKey:"n_amplDatosNo4" }
     };
 
     ["d1","d2","d3","d4"].forEach((dk,i) => {
@@ -488,7 +419,7 @@ function runVerification() {
       }
 
       let narr = "";
-      const hasDiag = dim.diag && dim.diag.trim().length > 10 && !/^no aplica\.?$/i.test(dim.diag.trim());
+      const hasDiag = dim.diag && dim.diag.trim().length > 10 && !/^(no aplica|ez da aplikagarria|ez dagokio)\.?$/i.test(dim.diag.trim());
       const diagLen = dim.diag ? dim.diag.trim().length : 0;
       const hasData = hasDiag && info.dataKw.test(dim.diag);
       const hasGap = dim.gap === "si";
@@ -509,7 +440,7 @@ function runVerification() {
       } else {
         narr += `<p>${t("n_amplOk")}`;
         if(hasData) narr += ` ${t("n_amplDatosOk")}`;
-        else narr += ` Hala ere, ${t(info.noDataKey)}`;
+        else narr += ` Hala ere, ${t(info.noDataKey).replace(/^./, c => c.toLowerCase())}`;
         narr += `</p>`;
         if(!hasData && level === "ok") level = "warn";
       }
@@ -551,7 +482,7 @@ function runVerification() {
       // Medidas
       narr += `<span class="dim-label">${t("n_medLabel")}</span>`;
       if(dimMeasures.length > 0) {
-        narr += `<p>Se identifican ${dimMeasures.length} medida/s en esta dimensión: ${dimMeasures.map(m => m.option + (m.article ? " ("+m.article+")" : "")).join("; ")}.</p>`;
+        narr += `<p>Dimentsio honetan ${dimMeasures.length===1 ? "neurri bat" : dimMeasures.length+" neurri"} identifikatu ${dimMeasures.length===1 ? "da" : "dira"}: ${dimMeasures.map(m => m.option + (m.article ? " ("+m.article+")" : "")).join("; ")}.</p>`;
       } else if(hasGap) {
         narr += `<p>${t("n_medNoConArrakala")}</p>`;
         if(level === "ok") level = "warn";
@@ -573,19 +504,19 @@ function runVerification() {
       report += `<div class="narrative fail" contenteditable="true">${medNarr}</div>`;
     } else {
       medNarr = `<span class="dim-label">${t("n_medGlobalLabel")}</span>`;
-      medNarr += `<p>${t("n_medTotal")} ${d.measures.length} ${t("n_medMedidas")}</p>`;
+      medNarr += `<p>Txostenak guztira ${d.measures.length} neurri identifikatzen ditu.</p>`;
       const byGroup = {};
       d.measures.forEach(m => { if(!byGroup[m.group]) byGroup[m.group]=[]; byGroup[m.group].push(m); });
-      for(const [g,ms] of Object.entries(byGroup)) medNarr += `<p><strong>${t("grupo")||"Taldea"} ${g}:</strong> ${ms.map(m=>m.option).join(", ")}.</p>`;
+      for(const [g,ms] of Object.entries(byGroup)) medNarr += `<p><strong>Taldea ${g}:</strong> ${ms.map(m=>m.option).join(", ")}.</p>`;
       const groups = new Set(d.measures.map(m=>m.group));
       if(groups.size === 1 && d.measures.length > 1) {
         medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>${t("n_medPocoDiv")}</p>`;
         report += `<div class="narrative warn" contenteditable="true">${medNarr}</div>`;
       } else if(d.measures.length<=2) {
-        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Se identifican pocas medidas (${d.measures.length}). Se recomienda ampliar el análisis para incorporar un abanico más amplio de medidas correctoras.</p>`;
+        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Neurri gutxi identifikatu dira (${d.measures.length}). Analisia zabaltzea gomendatzen da, zuzentzeko neurri gehiago sartzeko.</p>`;
         report += `<div class="narrative warn" contenteditable="true">${medNarr}</div>`;
       } else {
-        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Las medidas abarcan ${groups.size} talde ezberdin, eta horrek ikuspegiaren aniztasun egokia adierazten du.</p>`;
+        medNarr += `<span class="dim-label">${t("n_medDiversidad")}</span><p>Neurriek ${groups.size} talde ezberdin hartzen dituzte, eta horrek ikuspegiaren aniztasun egokia adierazten du.</p>`;
         report += `<div class="narrative ok" contenteditable="true">${medNarr}</div>`;
       }
     }
@@ -615,7 +546,7 @@ function runVerification() {
         if(!hasA4) normNarr += `<p>${t("n_normNoA4")}</p>`;
       }
       if(sectMarked.length > 0) {
-        normNarr += `<span class="dim-label">Sektore-aginduak:</span>`;
+        normNarr += `<span class="dim-label">Sektore-mandatuak:</span>`;
         normNarr += `<p>${t("n_normSectHay")} ${sectMarked.map(m => m.short + " (" + m.art + ")").join("; ")}.</p>`;
       }
       if(d.legalExpl && d.legalExpl.trim().length > 20) {
@@ -636,10 +567,10 @@ function runVerification() {
         resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>${t("n_resPosSinMed")}</p>`;
         report += `<div class="narrative fail" contenteditable="true">${resNarr}</div>`;
       } else if(d.result === "POS") {
-        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>El resultado positivo es coherente con las ${d.measures.length} medidas identificadas.</p>`;
+        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>Emaitza positiboa koherentea da identifikatutako ${d.measures.length===1?"neurriarekin":d.measures.length+" neurriekin"}.</p>`;
         report += `<div class="narrative ok" contenteditable="true">${resNarr}</div>`;
       } else {
-        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>Emaitza negatiboa koherentea da zuzentzeko neurrien gabezia edo eskasitasunarekin.</p>`;
+        resNarr += `<span class="dim-label">${t("n_resCohLabel")}</span><p>Emaitza negatiboa koherentea da zuzentzeko neurrien gabezia edo eskasiarekin.</p>`;
         report += `<div class="narrative ${d.measures.length > 0 ? "warn" : "ok"}" contenteditable="true">${resNarr}</div>`;
       }
     }
@@ -651,22 +582,23 @@ function runVerification() {
     if(d.signatory) {
       report += `<div class="narrative ok" contenteditable="true"><span class="dim-label">${t("n_firmaLabel")}</span><p>${t("n_firmaOk")} ${d.signatory}.</p></div>`;
     } else {
-      report += `<div class="narrative warn" contenteditable="true"><span class="dim-label">${t("n_firmaLabel")}</span><p>El informe no incluye la identificación de la persona firmante.</p></div>`;
+      report += `<div class="narrative warn" contenteditable="true"><span class="dim-label">${t("n_firmaLabel")}</span><p>Txostenak ez du sinatzailea identifikatzen.</p></div>`;
     }
   }
 
-  report += `<p class="edit-hint">✏️ Recuerde: puede editar cualquier párrafo haciendo clic sobre él antes de descargar el informe.</p>`;
+  report += `<p class="edit-hint">✏️ Gogoratu: edozein paragrafo edita dezakezu, gainean klik eginda, txostena deskargatu aurretik.</p>`;
   document.getElementById("report-content").innerHTML = report;
+  ["d1","d2","d3","d4"].forEach(dk => { const el = document.getElementById("obs-"+dk); if(el) el.value = obsPrev[dk]; });
   goStep(3);
 }
 
 // === EXPORT FUNCTIONS ===
 function getReportHTML(forDoc) {
-  const d = data[sel];
+  const d = escObj(data[sel]);
   const obs = document.getElementById("pro-obs").value;
   const decision = document.querySelector('input[name="decision"]:checked')?.value || "";
   const signatory = document.getElementById("pro-signatory").value;
-  const decLabels = {"validado":"✓ VALIDADO","validado-obs":"✓ VALIDADO CON OBSERVACIONES","correcciones":"⟲ REQUIERE CORRECCIONES","no-validado":"✗ NO VALIDADO"};
+  const decLabels = {"validado":"✓ BALIOZTATUA","validado-obs":"✓ BALIOZTATUA OHARREKIN","correcciones":"⟲ ZUZENKETAK BEHAR DITU","no-validado":"✗ EZ BALIOZTATUA"};
   const decColors = {"validado":"#c6f6d5","validado-obs":"#feebc8","correcciones":"#fed7d7","no-validado":"#2D2D2D"};
   const decTextColors = {"validado":"#276749","validado-obs":"#975a16","correcciones":"#9b2c2c","no-validado":"#fff"};
 
@@ -676,7 +608,7 @@ function getReportHTML(forDoc) {
   let dimObs = "";
   ["d1","d2","d3","d4"].forEach(dk => {
     const el = document.getElementById("obs-"+dk);
-    if(el && el.value.trim()) dimObs += `<h3 style="color:#C62270;font-size:11pt">${DN_ES[dk]}</h3><p>${el.value}</p>`;
+    if(el && el.value.trim()) dimObs += `<h3 style="color:#C62270;font-size:11pt">${DN_ES[dk]}</h3><p>${escHTML(el.value).replace(/\n/g,"<br>")}</p>`;
   });
   // Remove textarea elements from exported content
   reportBody = reportBody.replace(/<div style="margin:4px[^>]*>.*?<\/textarea><\/div>/gs, "");
@@ -693,7 +625,7 @@ function getReportHTML(forDoc) {
   } else {
     h += `<!DOCTYPE html><html><head><meta charset="utf-8">`;
   }
-  h += `<title>Informe de verificación EPIG — ${d.denom}</title>
+  h += `<title>EPIG egiaztapen-txostena — ${d.denom}</title>
     <style>
     body{font-family:'Century Gothic','Segoe UI',sans-serif;font-size:10.5pt;color:#2D2D2D;margin:40px;line-height:1.65}
     .hdr{background:linear-gradient(135deg,#7B2D8E,#C62270,#D85A30);padding:20px 28px;color:#fff;margin:-40px -40px 24px -40px}
@@ -720,13 +652,13 @@ function getReportHTML(forDoc) {
   if(dimObs || obs) {
     h += `<h2>Egiaztatzailearen ohar profesionalak</h2>`;
     if(dimObs) h += dimObs;
-    if(obs) h += `<h3>Ohar orokorrak</h3><p>${obs.replace(/\n/g,"<br>")}</p>`;
+    if(obs) h += `<h3>Ohar orokorrak</h3><p>${escHTML(obs).replace(/\n/g,"<br>")}</p>`;
   }
   if(decision) {
     h += `<h2>Erabakia</h2>`;
     h += `<div class="decision" style="background:${decColors[decision]||"#e2e8f0"};color:${decTextColors[decision]||"#2D2D2D"}">${decLabels[decision]||decision}</div>`;
   }
-  if(signatory) h += `<div style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><strong>Egiaztatzailea:</strong> ${signatory}</div>`;
+  if(signatory) h += `<div style="margin-top:40px;padding-top:16px;border-top:2px solid #D9B3E3"><strong>Egiaztatzailea:</strong> ${escHTML(signatory)}</div>`;
   h += `<div class="ft">Red Kuorum, S.L.-ren laguntza teknikoarekin egindako tresna Arabako Foru Aldundiarentzat, Arabako Lurralde Historikoan genero-ikuspegiaren transbertsaltasunaren estrategia ezartzeko aholkularitza-proiektuaren esparruan, 2026.</div>`;
   h += `</body></html>`;
   return h;
@@ -745,7 +677,7 @@ function downloadFile(content, filename, mimeType) {
 }
 
 function getFileStem() {
-  return "Verificacion_EPIG_"+(data[sel]?.denom||"informe").substring(0,25).replace(/[^a-zA-ZáéíóúñÁÉÍÓÚÑ0-9 ]/g,"").replace(/ /g,"_");
+  return "EPIG_egiaztapena_"+(data[sel]?.denom||"txostena").substring(0,25).replace(/[^a-zA-ZáéíóúñÁÉÍÓÚÑ0-9 ]/g,"").replace(/ /g,"_");
 }
 
 // PDF nabigatzailearen inprimaketaren bidez (PDF gisa gorde). Konexiorik gabe eta fitxategi lokaletan funtzionatzen du.
@@ -753,7 +685,7 @@ function exportPDF() {
   try {
     const content = getReportHTML("pdf");
     const w = window.open("", "_blank");
-    if(!w) { alert("Nabigatzaileak txostenaren leihoa blokeatu du. Baimendu leiho gainerakorrak fitxategi honetarako, edo erabili «Word deskargatu»."); return; }
+    if(!w) { alert("Nabigatzaileak txostenaren leihoa blokeatu du. Baimendu leiho gainerakorrak fitxategi honetarako, edo erabili «Worda deskargatu»."); return; }
     w.document.open(); w.document.write(content); w.document.close();
     let printed = false;
     const doPrint = () => { if(printed) return; printed = true; try { w.focus(); w.print(); } catch(e){} };
@@ -763,7 +695,7 @@ function exportPDF() {
 }
 
 function exportWord() {
-  try { downloadFile(getReportHTML("word"), getFileStem()+".doc", "application/msword"); }
+  try { downloadFile("\ufeff"+getReportHTML("word"), getFileStem()+".doc", "application/msword"); }
   catch(e) { console.error("exportWord:", e); alert("Ezin izan da Worda sortu: " + e.message); }
 }
 
@@ -776,28 +708,28 @@ function exportExcel() {
   ["d1","d2","d3","d4"].forEach(dk => {
     const dim = d.d[dk];
     rows.push([DN_ES[dk]]);
-    rows.push(["Aplikagarria",dimApplies[dk]?"Sí":"No"]);
+    rows.push(["Aplikagarria",dimApplies[dk]?"Bai":"Ez"]);
     rows.push(["Diagnostikoa",dim.diag]);
-    rows.push(["Arrakala",dim.gap]);rows.push(["Laguntzen du",dim.prev]);
+    rows.push(["Arrakala",lbl("yn",dim.gap)]);rows.push(["Laguntzen du",lbl("yn",dim.prev)]);
     rows.push(["Neurrien eragin aurreikusia",dim.expl]);
     rows.push(["Egiaztatzailearen oharrak",document.getElementById("obs-"+dk)?.value||""]);
     rows.push([]);
   });
-  rows.push(["CUMPLIMIENTO NORMATIVO"]);
+  rows.push(["ARAU-BETETZEA"]);
   if(d.mandatesTrans && d.mandatesTrans.length > 0) {
-    rows.push(["Mandatos transversales marcados", d.mandatesTrans.map(m=>m.short+" ("+m.art+")").join("; ")]);
+    rows.push(["Markatutako zeharkako mandatuak", d.mandatesTrans.map(m=>m.short+" ("+m.art+")").join("; ")]);
   } else {
-    rows.push(["Mandatos transversales marcados", "Ninguno"]);
+    rows.push(["Markatutako zeharkako mandatuak", "Bat ere ez"]);
   }
   if(d.mandatesSect && d.mandatesSect.length > 0) {
-    rows.push(["Mandatos sectoriales marcados", d.mandatesSect.map(m=>m.short+" ("+m.art+")").join("; ")]);
+    rows.push(["Markatutako sektore-mandatuak", d.mandatesSect.map(m=>m.short+" ("+m.art+")").join("; ")]);
   }
-  if(d.legalExpl) rows.push(["Explicación cumplimiento", d.legalExpl]);
+  if(d.legalExpl) rows.push(["Betetzearen azalpena", d.legalExpl]);
   rows.push([]);
-  rows.push(["Adierazitako emaitza",d.result],["Justifikazioa",d.justif],[]);
+  rows.push(["Adierazitako emaitza",lbl("result",d.result)],["Justifikazioa",d.justif],[]);
   rows.push(["EGIAZTAPEN PROFESIONALA"]);
   rows.push(["Ohar orokorrak",document.getElementById("pro-obs").value]);
-  rows.push(["Erabakia",document.querySelector('input[name="decision"]:checked')?.value||""]);
+  rows.push(["Erabakia",document.querySelector('input[name="decision"]:checked')?.nextElementSibling.textContent.replace(/^\S+\s/,"")||""]);
   rows.push(["Egiaztapenaren sinatzailea",document.getElementById("pro-signatory").value]);
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws["!cols"]=[{wch:25},{wch:70}];
@@ -834,7 +766,7 @@ function loadVerifState() {
     const state = JSON.parse(saved);
     if(state.data && state.data.length > 0) {
       data = state.data;
-      sel = state.sel || -1;
+      sel = state.sel ?? -1;
       if(state.dimApplies) dimApplies = state.dimApplies;
       renderTable();
     }
